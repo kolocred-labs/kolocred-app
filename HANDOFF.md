@@ -10,6 +10,8 @@ Owner accounts: the GitHub organization `kolocred-labs` has two owners, **OTimil
 
 M3 is done: every screen in `docs/SCREENS.md` marked M3 works against the testnet contracts. Checked from the web build on 2026-12-04: set up an account, created circle `CAT3P4G2ZV6EUYCV7FJP4SEJVUOMGFTVSM2SYGWH2ZYZWJK4JEZ4U2IH`, joined, started, paid round 1 on time, closed it with one member missed, and read the record. Lender access needs the credit API's M2 (Pafekzy, branch `m2-credit-api`); its client is tested against a fake API that checks SEP-10 and SEP-53 as the spec says.
 
+The web build is live at https://kolocred-app.vercel.app (Vercel account `otimileyin`, project `kolocred-app`), published from `npx expo export --platform web` with the `.env.example` values. To republish: export, then run `vercel deploy --prod` from the export folder linked to that project. Share links there use that address.
+
 ## Done in the last session
 
 - Decisions: the key on the phone; own navigation; circles listed on the phone; testnet XLM; reading circle storage directly.
@@ -22,9 +24,8 @@ M3 is done: every screen in `docs/SCREENS.md` marked M3 works against the testne
 
 ## Next step
 
-1. Publish the web build on Vercel (account `otimileyin`) and put its address in the README and in share links.
-2. Once the credit API is hosted, set `EXPO_PUBLIC_CREDIT_API_URL`, register a test lender and grant a consent from the app.
-3. M4 Launch: Wave issues for this repo (see "Open questions"), threat model links, readiness check.
+1. Once the credit API is hosted, set `EXPO_PUBLIC_CREDIT_API_URL`, register a test lender and grant a consent from the app.
+2. M4 Launch: Wave issues for this repo (see "Open questions"), threat model links, readiness check.
 
 ## Open questions
 
