@@ -8,13 +8,13 @@ Last updated: 2026-12-04
 
 Owner accounts: the GitHub organization `kolocred-labs` has two owners, **OTimileyin** and **Pafekzy**. Work done by agents for OTimileyin is committed as `OTimileyin <279148355+OTimileyin@users.noreply.github.com>`; Pafekzy commits his own work under his own account. No AI co-author lines; merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
 
-M0 bootstrap is done: `docs/SCREENS.md` and `docs/DESIGN.md` are complete, the Expo app shows the welcome screen with an example contribution card, the `lib/` modules have tests, and CI runs lint, typecheck, tests, a web bundle, `npm audit` and a gitleaks scan.
+M3 is done: every screen in `docs/SCREENS.md` marked M3 works against the testnet contracts. Checked from the web build on 2026-12-04: set up an account, created circle `CAT3P4G2ZV6EUYCV7FJP4SEJVUOMGFTVSM2SYGWH2ZYZWJK4JEZ4U2IH`, joined, started, paid round 1 on time, closed it with one member missed, and read the record. Lender access needs the credit API's M2 (Pafekzy, branch `m2-credit-api`); its client is tested against a fake API that checks SEP-10 and SEP-53 as the spec says.
 
 ## Done in the last session
 
-- Screens spec (every screen with reads, writes and milestone; error messages for `circle` and `factory`; configuration) and design (contribution card, palette with contrast).
-- `lib/format.ts`, `lib/stellar.ts` (factory and record ids), `lib/errors.ts`, `lib/theme.ts`, `messages/en.json`, `App.tsx`, icons.
-- Decisions: Expo and test stack, visual identity, per-contract error messages, licence.
+- Decisions: the key on the phone; own navigation; circles listed on the phone; testnet XLM; reading circle storage directly.
+- `lib/keys.ts` (SEP-53 signing), `lib/circle.ts`, `lib/stellar.ts` reads and transactions, `lib/saved-circles.ts`, `lib/credit-api.ts`, `lib/time.ts`, generated clients in `lib/contracts/`.
+- All M3 screens, CI Android bundle, README, ARCHITECTURE, CHANGELOG.
 
 ## In progress
 
@@ -22,18 +22,21 @@ M0 bootstrap is done: `docs/SCREENS.md` and `docs/DESIGN.md` are complete, the E
 
 ## Next step
 
-M3 waits for the contracts' M1 (testnet ids) and the credit API's M2. First decide where the member's key lives (on the phone behind its lock, as the owners' other Expo app does, or a wallet app through SEP-7) and record it in `docs/DECISIONS.md`; then Expo Router screens in the order of `docs/SCREENS.md`.
+1. Publish the web build on Vercel (account `otimileyin`) and put its address in the README and in share links.
+2. Once the credit API is hosted, set `EXPO_PUBLIC_CREDIT_API_URL`, register a test lender and grant a consent from the app.
+3. M4 Launch: Wave issues for this repo (see "Open questions"), threat model links, readiness check.
 
 ## Open questions
 
-- Which repos or issues Pafekzy takes on, so two people never change the same files at once.
-- Key custody for members (above).
+- Good Wave issues: revoke consent (`DELETE /consents/:id`), key backup and recovery, SEP-7 signing for members with a wallet app, rebuild My circles from the credit API's index, a reminder a day before a round closes, component tests for screens, IBM Plex Mono bundled, a QR code for share links.
 
 ## Things that will bite you
 
-- Savings circles are already well covered in Drips Wave (Ajosave, OpenAjo, CircleUp, Moistello, EsuStellar and others). KoloCred stands out on the record and consented lender access: the record and consent screens matter more than circle features.
-- Use npm 10 (`npx npm@10 install`) when changing dependencies, so the lockfile stays version 3 and CI's `npm ci` accepts it.
-- `circle` and `factory` error codes overlap; always pass the contract to `contractErrorMessage`.
+- Use npm 10 (`npx npm@10 install`) when changing dependencies, so the lockfile stays version 3.
+- `circle` and `factory` error codes overlap, and in `join` and `contribute` codes 10 and 13 come from the asset contract: see `PAYMENT_OVERRIDES` in `lib/stellar.ts`.
+- `lib/circle.ts` depends on the circle's storage layout in `kolocred-contracts/SPEC.md`. A contract change to storage must update it.
+- The phone's clock decides when Close the round appears; the ledger's clock may be a few seconds behind, so an early press shows "This round is still open".
+- Fast Refresh in development resets the screen stack to My circles.
 
 ## Do not change without asking
 

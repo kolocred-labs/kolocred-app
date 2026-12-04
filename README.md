@@ -2,7 +2,7 @@
 
 The mobile app of **KoloCred**, for members and organizers of savings circles (Ajo, Esusu, chama, tontine) on Stellar.
 
-Members save with people they know: everyone pays the same USDC amount each round and one member takes the pot. The app keeps the contribution card on chain, where nobody can change it afterwards, and lets the member choose which lender may see their savings record.
+Members save with people they know: everyone pays the same amount each round and one member takes the pot. The app keeps the contribution card on chain, where nobody can change it afterwards, and lets the member choose which lender may see their savings record.
 
 ## What makes KoloCred different
 
@@ -14,10 +14,30 @@ Other savings-circle apps run the circle. KoloCred also keeps the **record**: ev
 | --- | --- |
 | M0 bootstrap: screens spec, design, Expo project, welcome screen, CI | done |
 | M1 contracts, M2 credit API | in their repos |
-| M3 this app: create, join, contribute, record and consents on a phone against testnet | planned |
+| M3 this app: create, join, contribute, record and consents against testnet | done |
 | M4 Wave-ready | planned |
 
-The M0 app shows the welcome screen with an example contribution card. Testnet only. See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
+Testnet only. See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
+
+## What works
+
+Against the contracts on testnet (ids in [`.env.example`](.env.example)):
+
+- **Set up:** the app makes a Stellar key on the phone, kept behind the phone's screen lock, and funds it with Friendbot. No name, phone number or ID.
+- **Create a circle:** contribution, members in payout order, round length and late period; the app shows the circle's share link.
+- **Join:** open a share link or paste the address, check the rules and pay one contribution as collateral.
+- **Circle detail:** the contribution card (paid on time, late, missed per member and round), whose turn it is, the pot, your collateral and debt; start, pay, close the round and withdraw. It refreshes every 10 seconds.
+- **My savings record:** on time, late, missed, total saved, circles completed and defaulted, read from the record contract.
+- **Lender access** and **Who read my record:** grant a lender access with a consent signed on the phone (SEP-53) after SEP-10 sign-in, and see each read. These need [`kolocred-credit-api`](https://github.com/kolocred-labs/kolocred-credit-api) running; without it the screens say so.
+
+Circles on testnet save in XLM so anyone can try one with Friendbot's test XLM ([`docs/DECISIONS.md`](docs/DECISIONS.md)).
+
+### Try a circle in ten minutes
+
+1. Run the app (below) and press **Get started**.
+2. **Create a circle** with 3 members: you and two testnet accounts you control (for example `stellar keys generate friend-1 --network testnet --fund`). Choose 3-minute rounds and a 1-minute late period.
+3. Have the two accounts join: `stellar contract invoke --id <circle> --source-account friend-1 --network testnet -- join --member <friend-1 address>`, or open the share link in a second browser profile.
+4. Join in the app, **Start the circle**, pay, and watch the card fill in. Close each round once its late period ends.
 
 ## Quick start
 
@@ -27,7 +47,7 @@ Requirements: Node.js 22 or later and npm 10. To run on a phone, install Expo Go
 git clone https://github.com/kolocred-labs/kolocred-app.git
 cd kolocred-app
 npm ci
-cp .env.example .env   # testnet defaults; contract ids stay empty until the contracts' M1
+cp .env.example .env   # testnet contracts and defaults
 npm start              # scan the QR code with Expo Go, or press w for the web version
 ```
 
@@ -39,7 +59,8 @@ The same checks run in CI on every pull request:
 npm run lint
 npm run typecheck
 npm test
-npx expo export --platform web   # bundles the app, catching import and asset errors
+npx expo export --platform web       # bundles the app, catching import and asset errors
+npx expo export --platform android --output-dir dist/android   # the native bundle, with Hermes
 ```
 
 ## Contributing

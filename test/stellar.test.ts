@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { TESTNET_PASSPHRASE, readNetworkConfig } from "@/lib/stellar";
+import { KeyUnavailableError } from "@/lib/keys";
+import { TESTNET_PASSPHRASE, TESTNET_XLM, TxFailure, assetCode, isAccountId, isContractId, readNetworkConfig, toTxFailure } from "@/lib/stellar";
+import messages from "@/messages/en.json";
 
 const FACTORY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const RECORD = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
@@ -11,6 +13,7 @@ describe("readNetworkConfig", () => {
       rpcUrl: "https://soroban-testnet.stellar.org",
       passphrase: TESTNET_PASSPHRASE,
       contracts: null,
+      asset: { contract: TESTNET_XLM, code: "XLM" },
     });
   });
 
@@ -62,5 +65,52 @@ describe("readNetworkConfig", () => {
     expect(() =>
       readNetworkConfig({ EXPO_PUBLIC_FACTORY_CONTRACT_ID: FACTORY, EXPO_PUBLIC_RECORD_CONTRACT_ID: "C123" }),
     ).toThrow(/RECORD_CONTRACT_ID is not a contract id/);
+  });
+});
+
+describe("asset settings", () => {
+  it("reads a configured asset", () => {
+    const config = readNetworkConfig({ EXPO_PUBLIC_ASSET_CONTRACT_ID: RECORD, EXPO_PUBLIC_ASSET_CODE: "USDC" });
+    expect(config.asset).toEqual({ contract: RECORD, code: "USDC" });
+  });
+
+  it("refuses a bad asset id or code", () => {
+    expect(() => readNetworkConfig({ EXPO_PUBLIC_ASSET_CONTRACT_ID: "XLM" })).toThrow(/ASSET_CONTRACT_ID/);
+    expect(() => readNetworkConfig({ EXPO_PUBLIC_ASSET_CODE: "NOT A CODE" })).toThrow(/ASSET_CODE/);
+  });
+
+  it("names the configured asset and calls any other one units", () => {
+    const config = readNetworkConfig({});
+    expect(assetCode(config, TESTNET_XLM)).toBe("XLM");
+    expect(assetCode(config, RECORD)).toBe(messages.circle.units);
+  });
+});
+
+describe("address checks", () => {
+  it("tells account and contract ids apart and checks the account checksum", () => {
+    expect(isAccountId("GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H")).toBe(true);
+    expect(isAccountId("GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2A")).toBe(false);
+    expect(isAccountId(FACTORY)).toBe(false);
+    expect(isContractId(FACTORY)).toBe(true);
+  });
+});
+
+describe("toTxFailure", () => {
+  it("turns a contract error into that contract's message", () => {
+    const failure = toTxFailure(new Error("HostError: Error(Contract, #8)"), "circle");
+    expect(failure).toBeInstanceOf(TxFailure);
+    expect(failure.code).toBe(8);
+    expect(failure.message).toBe(messages.errors.circle["8"]);
+    expect(toTxFailure(new Error("Error(Contract, #3)"), "factory").message).toBe(messages.errors.factory["3"]);
+  });
+
+  it("uses the asset's message where the asset raised the code", () => {
+    const failure = toTxFailure(new Error("Error(Contract, #10)"), "circle", { 10: messages.circle.notEnough });
+    expect(failure.message).toBe(messages.circle.notEnough);
+  });
+
+  it("says so when signing was cancelled, and is generic for network failures", () => {
+    expect(toTxFailure(new KeyUnavailableError("cancelled"), "circle").message).toBe(messages.keys.cancelled);
+    expect(toTxFailure(new Error("socket hang up"), "circle").message).toBe(messages.tx.failed);
   });
 });

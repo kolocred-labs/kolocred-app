@@ -89,7 +89,10 @@
       }
     ],
     "privacyTitle": "Your details stay with you",
-    "privacyBody": "KoloCred never asks for your name, phone number or ID. The record holds only your address, amounts and whether you paid on time."
+    "privacyBody": "KoloCred never asks for your name, phone number or ID. The record holds only your address, amounts and whether you paid on time.",
+    "start": "Get started",
+    "open": "Open my circles",
+    "unconfigured": "This build is not connected to the KoloCred contracts. Set the contract ids in .env (see .env.example)."
   },
   "errors": {
     "circle": {
@@ -114,5 +117,202 @@
       "5": "Rounds must last between 1 minute and 90 days, with a late period shorter than a round."
     },
     "fallback": "Something went wrong (error {code}). Try again; if it keeps happening, tell the circle's organizer."
+  },
+  "keys": {
+    "unlockPrompt": "Unlock your KoloCred key to sign",
+    "noLock": "Set a screen lock (PIN, fingerprint or face) on this phone first. KoloCred keeps your key behind it.",
+    "cancelled": "Signing was cancelled, so nothing was sent.",
+    "missing": "Your KoloCred key is not on this phone any more."
+  },
+  "tx": {
+    "preparing": "Checking with the KoloCred contract…",
+    "signing": "Unlock your key to sign.",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Done.",
+    "failed": "The network did not accept this. Check your connection and try again."
+  },
+  "circle": {
+    "units": "units",
+    "notACircle": "This is not a KoloCred circle on this network. Check the link or address.",
+    "notEnough": "You do not have enough to pay this. Add funds to your account and try again.",
+    "noTrustline": "Your account cannot hold this circle's asset yet.",
+    "share": "Share link",
+    "shareHint": "Send this to the members. They open it in KoloCred to join.",
+    "rename": "Name on this phone",
+    "save": "Save name",
+    "forget": "Remove from this phone",
+    "rules": "Rules",
+    "rulesBody": "{amount} per round, {rounds} rounds. Rounds last {round}; payments are late for {grace} after each due time.",
+    "organizer": "Organizer",
+    "you": "You",
+    "card": "Contribution card",
+    "turn": "Round {round}: {who} receives the pot",
+    "pot": "Pot so far: {amount}",
+    "onTimeUntil": "On time until {time}",
+    "lateUntil": "Late until {time}",
+    "closable": "This round has closed. Anyone can close it to pay the pot.",
+    "notStarted": "Waiting for everyone to join: {joined} of {of}.",
+    "finished": "This circle has finished.",
+    "yourMoney": "Your money in this circle",
+    "collateral": "Collateral: {amount}",
+    "debt": "Owed from missed rounds: {amount}",
+    "claimable": "Ready to withdraw: {amount}",
+    "notMember": "You are not on this circle's member list.",
+    "join": "Join and pay collateral",
+    "contribute": "Pay this round",
+    "start": "Start the circle",
+    "startHint": "Everyone has joined. Round 1 starts when you start the circle.",
+    "close": "Close the round",
+    "withdraw": "Withdraw {amount}",
+    "joined": "Joined",
+    "notJoined": "Not joined yet",
+    "status": {
+      "on_time": "Paid on time",
+      "late": "Paid late",
+      "missed": "Missed",
+      "due": "Not paid yet"
+    },
+    "turnYou": "Round {round}: you receive the pot",
+    "loading": "Reading the circle from the network…"
+  },
+  "nav": {
+    "back": "Back"
+  },
+  "setup": {
+    "title": "Set up KoloCred on this phone",
+    "lead": "KoloCred makes a Stellar account for you on this phone. Its key stays here, behind your screen lock, and is used only when you confirm a payment or a consent.",
+    "points": [
+      "No name, phone number or ID is asked for.",
+      "This is testnet: the account gets free test XLM from Friendbot to try a circle.",
+      "If you lose this phone, you lose this account. Backups come in a later version."
+    ],
+    "webNote": "In this web preview the key is kept in your browser's storage. Use it for testing only.",
+    "create": "Create my account",
+    "creating": "Making your key and funding your account…",
+    "failed": "The account could not be set up: {reason}"
+  },
+  "home": {
+    "title": "My circles",
+    "account": "Your address",
+    "balance": "Balance: {amount}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "empty": "No circles on this phone yet. Create one, or open one from the link the organizer sent you.",
+    "create": "Create a circle",
+    "openLabel": "Open a circle",
+    "openHint": "Paste the circle's link or address.",
+    "open": "Open",
+    "openInvalid": "That is not a circle link or address.",
+    "record": "My savings record",
+    "consents": "Lender access",
+    "unnamed": "Circle {short}",
+    "forming": "Forming: {joined} of {of} joined",
+    "round": "Round {round} of {rounds}",
+    "finished": "Finished",
+    "paid": "You have paid this round",
+    "owe": "You have not paid this round",
+    "turn": "Your turn to receive the pot",
+    "loadFailed": "Could not load this circle. Pull to try again.",
+    "refresh": "Refresh"
+  },
+  "create": {
+    "title": "Create a circle",
+    "lead": "You are the organizer. The rules cannot be changed after the circle is created.",
+    "name": "Name (kept on your phone only)",
+    "namePlaceholder": "Market Ajo",
+    "contribution": "Contribution per round ({code})",
+    "contributionHint": "Each member also pays one contribution as collateral when joining.",
+    "members": "Members, in payout order",
+    "membersHint": "One Stellar address (G…) per line. The first receives the pot of round 1. You are first unless you move yourself.",
+    "round": "Round length",
+    "grace": "Late period after each due time",
+    "units": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days"
+    },
+    "summary": "{members} members, {rounds} rounds of {amount}. Each member puts down {amount} as collateral.",
+    "submit": "Create circle",
+    "done": "Circle created. Share its link with the members so they can join.",
+    "invalidAmount": "Enter an amount greater than zero, with at most 7 decimals.",
+    "invalidMember": "Line {line} is not a Stellar address.",
+    "invalidTime": "Enter a whole number for the round length and the late period.",
+    "notIncluded": "Your own address is not in the list. Add it if you are saving in this circle too."
+  },
+  "join": {
+    "title": "Join {name}",
+    "lead": "Check the rules before you join. They are fixed in the circle's contract.",
+    "contribution": "Contribution each round",
+    "collateral": "Collateral, paid now",
+    "collateralHint": "If you miss a round, it is paid from your collateral. What is left comes back to you when the circle finishes.",
+    "rounds": "Rounds",
+    "yourTurn": "Your turn to receive the pot",
+    "yourTurnValue": "Round {round}",
+    "roundLength": "Round length",
+    "grace": "Late period",
+    "members": "Members who have joined",
+    "balance": "Your balance: {amount}",
+    "confirm": "Join and pay {amount}",
+    "done": "You have joined. The organizer starts the circle once everyone has."
+  },
+  "contribute": {
+    "title": "Pay round {round}",
+    "amount": "Amount",
+    "onTime": "On time: you have until {time}.",
+    "late": "Late: the due time has passed. You can still pay until {time}, and it is recorded as late.",
+    "closed": "This round has closed.",
+    "balance": "Your balance: {amount}",
+    "confirm": "Pay {amount}",
+    "done": "Paid. Your contribution is on your record."
+  },
+  "record": {
+    "title": "My savings record",
+    "lead": "Written by the circles you saved in. Nobody can edit it, not even KoloCred.",
+    "onTime": "On time",
+    "late": "Late",
+    "missed": "Missed",
+    "saved": "Saved through circles",
+    "completed": "Circles completed",
+    "defaulted": "Circles with unpaid debt",
+    "byCircle": "By circle",
+    "empty": "No rounds on your record yet.",
+    "share": "Share with a lender"
+  },
+  "consents": {
+    "title": "Lender access",
+    "lead": "A lender you approve can read your savings record until the date you choose. You can see each time they looked.",
+    "noApi": "The credit API is not connected in this build, so lenders cannot be given access yet. Your record is still kept on-chain.",
+    "unreachable": "Could not reach the credit API. Try again later.",
+    "active": "Can read your record",
+    "past": "Past access",
+    "none": "No lender can read your record.",
+    "until": "Until {date}",
+    "revoked": "Taken back {date}",
+    "expired": "Ended {date}",
+    "grantTitle": "Give a lender access",
+    "lender": "Lender's Stellar address",
+    "days": "For how many days (1 to 365)",
+    "preview": "You will sign this:",
+    "grant": "Sign and give access",
+    "granted": "Access given.",
+    "invalidLender": "Enter the lender's Stellar address (G…).",
+    "invalidDays": "Enter a number of days from 1 to 365.",
+    "log": "Who read my record",
+    "revokeNote": "Taking access back early is coming in a later version."
+  },
+  "log": {
+    "title": "Who read my record",
+    "empty": "No lender has asked for your record.",
+    "allowed": "Read your record",
+    "refused": "Refused: no access",
+    "at": "{time}"
+  },
+  "time": {
+    "in": "in {span}",
+    "ago": "{span} ago",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} days",
+    "seconds": "{n} s"
   }
 }

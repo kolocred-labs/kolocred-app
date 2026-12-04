@@ -34,6 +34,9 @@ jobs:
       # Bundles the app for the web target, which catches import and asset errors
       # without a native toolchain.
       - run: npx expo export --platform web
+      # Bundles for Android with Hermes too: the Stellar SDK and the phone-only
+      # modules (secure store, async storage) must also resolve for a native build.
+      - run: npx expo export --platform android --output-dir dist/android
 
   audit:
     name: dependency audit

@@ -2,4 +2,4 @@
 const { defineConfig } = require("eslint/config");
 const expoConfig = require("eslint-config-expo/flat");
 
-module.exports = defineConfig([expoConfig, { ignores: ["dist/*", ".expo/*", "coverage/*"] }]);
+module.exports = defineConfig([expoConfig, { ignores: ["dist/*", ".expo/*", "coverage/*", "lib/contracts/*"] }]);

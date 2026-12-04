@@ -16,14 +16,14 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 | Screen | What it shows | What the member can do | Reads | Writes | M |
 | --- | --- | --- | --- | --- | --- |
 | Welcome | What KoloCred is, an example savings record, how a circle works, privacy | nothing yet (example only) | | | M0 |
-| Set up | Whether this phone has a KoloCred account | create an account on testnet, funded by Friendbot | Horizon account | | M3 |
-| My circles | Each circle: name, contribution, round `r of n`, next due time, whether this member has paid this round | open a circle; create a circle | `circle.config`, `round`, `paid`, `due_at` for each circle found in the member's history | | M3 |
-| Create circle | Form: name, contribution in USDC, members (address or a share link), payout order, round length, grace | create | | `factory.create_circle` | M3 |
-| Join | The circle's rules: contribution, collateral (one contribution), number of rounds, payout order, round length and grace | join and pay the collateral | `circle.config`, `members` | `circle.join` | M3 |
-| Circle detail | Round timeline (paid, late, missed per member), who receives the pot this round and when, pot so far, this member's collateral and any debt | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
-| Contribute | The amount, the round, whether it is on time or late now, the balance after | confirm and pay | `circle.due_at`, USDC balance | `circle.contribute` | M3 |
-| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each entry with its circle and round | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
-| Consents | Lenders who can read the record, each with its expiry; past consents | grant (pick a lender, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
+| Set up | Whether this phone has a KoloCred account | create an account on testnet, funded by Friendbot | RPC account entry | | M3 |
+| My circles | Each circle saved on this phone: its name, contribution, round `r of n` or "Forming" or "Finished", and whether this member has paid this round | open a circle; create a circle; open a circle by its address or share link | `circle.config`, `status`, `round`, `paid` for each saved circle | | M3 |
+| Create circle | Form: name, contribution, members' addresses in payout order (this member first by default), round length, late period | create; then share the circle's link with the members | | `factory.create_circle` | M3 |
+| Join | The circle's rules: contribution, collateral (one contribution), number of rounds, this member's turn, round length and late period, who has joined | join and pay the collateral | `circle.config`, `status`, `member` for each member | `circle.join` | M3 |
+| Circle detail | Round timeline (paid on time, late, missed per member and round), who receives the pot this round and when, pot so far, this member's collateral and any debt, the share link | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
+| Contribute | The amount, the round, whether it is on time or late now, the member's balance | confirm and pay | `circle.due_at`, `closes_at`, the asset's `balance` | `circle.contribute` | M3 |
+| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
+| Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
 | Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
 | Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
 
@@ -35,7 +35,10 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 - **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
 - **Testnet** is the only network until the mainnet milestone; a banner on every screen says so.
 - **No personal data.** The app never asks for a name, phone number or document. Circle names are kept on the phone only.
-- **Every write** is simulated first; a contract error is shown with its message below, never as a code alone.
+- **Every write** is simulated first; a contract error is shown with its message below, never as a code alone. A write shows its state: preparing, waiting for the phone's lock, sent, confirmed.
+- **Circles on this phone.** The app keeps the address and name of each circle the member created, joined or opened. Nothing else knows the name. A circle is opened from its share link (`?circle=C…` on the web) or by pasting its address.
+- **Refresh.** An open circle re-reads its state every 10 seconds while the app is in the foreground.
+- **Credit API not set.** When `EXPO_PUBLIC_CREDIT_API_URL` is empty or the API cannot be reached, Consents and Who read my record say so; circles and the record keep working.
 
 ## Contract error messages
 
@@ -78,8 +81,10 @@ Public values, built into the app by Expo (`EXPO_PUBLIC_` variables). None of th
 | `EXPO_PUBLIC_STELLAR_RPC_URL` | `https://soroban-testnet.stellar.org` | Stellar RPC, `https` only | M0 |
 | `EXPO_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | testnet passphrase | Must match the network | M0 |
 | `EXPO_PUBLIC_FACTORY_CONTRACT_ID`, `EXPO_PUBLIC_RECORD_CONTRACT_ID` | empty | From `deployments/testnet.json` in `kolocred-contracts`; both or neither | M0 |
-| `EXPO_PUBLIC_CREDIT_API_URL` | empty | The credit API, `https` only | M3 |
+| `EXPO_PUBLIC_ASSET_CONTRACT_ID` | testnet XLM (`CDLZFC3S…CYSC`) | The Stellar Asset Contract new circles save in | M3 |
+| `EXPO_PUBLIC_ASSET_CODE` | `XLM` | The code shown next to amounts | M3 |
+| `EXPO_PUBLIC_CREDIT_API_URL` | empty | The credit API, `https` only (`http://localhost` allowed for development) | M3 |
 
-## Open for M3
+## Decided for M3
 
-- Where the member's key lives (on the phone behind its lock, or a wallet app through SEP-7) is decided in `docs/DECISIONS.md` before the first write screen.
+- The member's key lives on the phone, behind its lock; circles on testnet save in XLM. See `docs/DECISIONS.md`.
