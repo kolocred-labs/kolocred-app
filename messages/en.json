@@ -114,5 +114,18 @@
       "5": "Rounds must last between 1 minute and 90 days, with a late period shorter than a round."
     },
     "fallback": "Something went wrong (error {code}). Try again; if it keeps happening, tell the circle's organizer."
+  },
+  "keys": {
+    "unlockPrompt": "Unlock your KoloCred key to sign",
+    "noLock": "Set a screen lock (PIN, fingerprint or face) on this phone first. KoloCred keeps your key behind it.",
+    "cancelled": "Signing was cancelled, so nothing was sent.",
+    "missing": "Your KoloCred key is not on this phone any more."
+  },
+  "tx": {
+    "preparing": "Checking with the KoloCred contract…",
+    "signing": "Unlock your key to sign.",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Done.",
+    "failed": "The network did not accept this. Check your connection and try again."
   }
 }
