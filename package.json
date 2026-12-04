@@ -18,6 +18,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@stellar/stellar-sdk": "17.4.0",
     "buffer": "6.0.3",
     "expo": "~58.1.0",
