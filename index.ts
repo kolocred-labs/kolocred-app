@@ -1,3 +1,6 @@
+// Must stay first: the Stellar SDK needs these globals when it loads.
+import './lib/polyfills';
+
 import { registerRootComponent } from 'expo';
 
 import App from './App';
