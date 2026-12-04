@@ -127,5 +127,11 @@
     "submitted": "Sent. Waiting for the network to confirm…",
     "confirmed": "Done.",
     "failed": "The network did not accept this. Check your connection and try again."
+  },
+  "circle": {
+    "units": "units",
+    "notACircle": "This is not a KoloCred circle on this network. Check the link or address.",
+    "notEnough": "You do not have enough to pay this. Add funds to your account and try again.",
+    "noTrustline": "Your account cannot hold this circle's asset yet."
   }
 }
