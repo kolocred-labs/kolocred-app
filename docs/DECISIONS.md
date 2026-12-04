@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-05: Circle screens read the circle's storage
+
+- Status: accepted
+- Context: a circle screen needs the config, status, round, pot, every member's money and the contribution card. Through the contract's views that is one simulation per value, and one per member and round for the card: 30 or more requests for a five-member circle, every 10 seconds.
+- Decision: `lib/stellar.ts` reads the circle's instance storage and its `Paid(member, round)` entries with `getLedgerEntries`: two requests for any circle. `lib/circle.ts` decodes them and derives missed rounds the way the contract's `paid` view does. A contract whose storage does not decode, or whose record is not this app's record contract, is refused as "not a KoloCred circle".
+- Consequences: the storage layout in `kolocred-contracts/SPEC.md` is part of what the app depends on. A contract change to circle storage must update `lib/circle.ts` in the same release; `test/circle.test.ts` holds the layout the app expects.
+
 ## 2026-12-05: Circles on testnet save in XLM
 
 - Status: accepted
