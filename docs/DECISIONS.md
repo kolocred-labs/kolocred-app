@@ -2,6 +2,38 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-05: Circles on testnet save in XLM
+
+- Status: accepted
+- Context: the contracts accept any Stellar Asset Contract. The test USDC in `kolocred-contracts/deployments/testnet.json` is issued by the owners' admin key, so a visitor to the web preview could not get any.
+- Options: a faucet for the test USDC run by the owners; testnet XLM, which Friendbot gives every new account.
+- Decision: the app creates circles in testnet XLM through its Stellar Asset Contract, set by `EXPO_PUBLIC_ASSET_CONTRACT_ID` and `EXPO_PUBLIC_ASSET_CODE`. Circles in another asset still open and work; amounts show that circle's code when it is the configured asset, and the raw unit otherwise.
+- Reason: anyone can try a full circle in a few minutes with no help from the owners.
+- Consequences: the record's `saved` adds up amounts in whatever asset each circle used. That is fine on testnet; mainnet needs one asset per record or a per-asset total (a contracts issue).
+
+## 2026-12-05: Circles are found from the phone's own list
+
+- Status: accepted
+- Context: My circles needs the member's circles. The factory's `circle_created` event names the organizer but not the members, and Stellar RPC keeps events for about a week only.
+- Options: scan events (misses older circles and invited members); ask the credit API (needs it running); keep a list on the phone.
+- Decision: the phone keeps each circle the member created, joined or opened, with the name they gave it. A circle is added by its share link or address. The list holds no key and nothing secret.
+- Consequences: a member on a new phone opens their circles again from the share links. Rebuilding the list from the credit API's index is a Wave issue.
+
+## 2026-12-05: Own navigation, no router
+
+- Status: accepted (supersedes the `app/` (Expo Router) row in `docs/ARCHITECTURE.md`)
+- Decision: a small stack in `components/Navigation.tsx`, with Android's back button, as in the owners' other Expo app. Screens live in `screens/`.
+- Reason: nine screens, no deep links on the phone yet; a router adds a dependency and file-based routing the app does not need. The web preview reads `?circle=` itself.
+
+## 2026-12-05: The member's key lives on the phone, behind its lock
+
+- Status: accepted
+- Context: every circle action and every consent is signed by the member. Members in the target markets mostly do not have a Stellar wallet app.
+- Options: a wallet app through SEP-7 links (most members would have to install and learn one first); the key made and kept on the phone.
+- Decision: Set up makes a key on the phone and stores it with `expo-secure-store` (Android Keystore, iOS Keychain), readable only after the phone's fingerprint, face or PIN check. The secret is read only to sign, never shown or sent. The web build keeps it in the browser's `localStorage` and is a testnet preview only.
+- Reason: a member can join a circle in one step; it is the same choice the owners made in their other Expo app, which has run on a real phone.
+- Consequences: losing the phone loses the account. A backup and recovery screen, and SEP-7 signing for members who do have a wallet, are Wave issues. Signing code takes the key store as a parameter so it is tested without a phone.
+
 ## 2026-12-04: Expo SDK 58, Vitest for library tests, web target for CI
 
 - Status: accepted
