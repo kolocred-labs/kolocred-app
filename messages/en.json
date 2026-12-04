@@ -1,0 +1,118 @@
+{
+  "site": {
+    "name": "KoloCred",
+    "testnetBanner": "Testnet only. KoloCred is being built and tested: no real money moves."
+  },
+  "welcome": {
+    "title": "Your Ajo, on a record lenders can trust",
+    "lead": "Save with people you know, as you always have: everyone pays the same amount each round and one member takes the pot. KoloCred keeps the contribution card for you, and nobody can change it afterwards. When you need a loan, you choose which lender can see it.",
+    "exampleLabel": "Example of a savings record",
+    "exampleCircle": "Market Women Ajo",
+    "exampleCircleDetail": "5 members, {amount} each week",
+    "exampleRound": "Round 4 of 5",
+    "exampleTurn": "Ada receives the pot this round",
+    "exampleContribution": "100000000",
+    "exampleSaved": "1500000000",
+    "exampleSavedLabel": "Saved through circles",
+    "exampleMembers": [
+      {
+        "name": "You",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "late",
+          "due"
+        ]
+      },
+      {
+        "name": "Ada",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Bisi",
+        "rounds": [
+          "on_time",
+          "missed",
+          "on_time",
+          "due"
+        ]
+      },
+      {
+        "name": "Chidi",
+        "rounds": [
+          "late",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Ngozi",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "due"
+        ]
+      }
+    ],
+    "exampleSummary": "Paid on time in 14 of 15 rounds, 3 circles completed",
+    "exampleNote": "This is an example. Circles work once the KoloCred contracts are live on testnet.",
+    "status": {
+      "on_time": "Paid on time",
+      "late": "Paid late",
+      "missed": "Missed",
+      "due": "Not paid yet"
+    },
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Start a circle",
+        "body": "Invite 3 to 20 people by their Stellar address, and agree the amount, the order of payouts and how long each round lasts."
+      },
+      {
+        "title": "Everyone puts down one contribution",
+        "body": "Each member pays one contribution as collateral when joining. If someone misses a round, it is paid from their collateral, so the member whose turn it is still gets the pot."
+      },
+      {
+        "title": "Every payment goes on your record",
+        "body": "On time, late or missed: each round is written to your savings record. It cannot be edited or deleted, not even by KoloCred."
+      },
+      {
+        "title": "You decide who sees it",
+        "body": "Give a lender access for as long as you choose, and take it back at any time. You can see every time a lender looked."
+      }
+    ],
+    "privacyTitle": "Your details stay with you",
+    "privacyBody": "KoloCred never asks for your name, phone number or ID. The record holds only your address, amounts and whether you paid on time."
+  },
+  "errors": {
+    "circle": {
+      "2": "You are not on this circle's member list. Ask the organizer to invite your address.",
+      "3": "You have already joined this circle.",
+      "4": "This circle has already started, so it cannot be joined or started again.",
+      "5": "Not everyone has joined yet. The circle can start once every member has paid their collateral.",
+      "6": "You are not a member of this circle.",
+      "7": "This circle has not started yet. The organizer starts it once everyone has joined.",
+      "8": "You have already paid for this round.",
+      "9": "This round has closed. A missed payment is taken from your collateral.",
+      "10": "This round is still open. It can be closed after its late period ends.",
+      "11": "This circle has finished. You can withdraw what is left of your collateral.",
+      "12": "You can withdraw once the last round is closed.",
+      "13": "There is nothing left for you to withdraw from this circle."
+    },
+    "factory": {
+      "1": "A circle needs at least 3 members.",
+      "2": "A circle can have at most 20 members.",
+      "3": "The same address is in the member list twice.",
+      "4": "Enter a contribution greater than zero.",
+      "5": "Rounds must last between 1 minute and 90 days, with a late period shorter than a round."
+    },
+    "fallback": "Something went wrong (error {code}). Try again; if it keeps happening, tell the circle's organizer."
+  }
+}
