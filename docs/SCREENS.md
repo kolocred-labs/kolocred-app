@@ -1,9 +1,85 @@
 # kolocred-app specification
 
-The public surface of this repo. Change this file first, in its own commit, then the code, then the tests. Never renumber an error code or change an event's fields after a version is tagged.
+The public surface of this repo: the screens, what each one reads and does, and the messages a member sees. Change this file first, in its own commit, then the code, then the tests.
 
-Seeded from the KoloCred project plan on 2026-11-28. Milestone M0 expands it with the exact types, storage keys and error codes; later milestones keep it in step with the code.
+The **M** column says which milestone builds each part. "Issue" marks parts left for contributors as Wave issues.
 
-## App: `kolocred-app` (React Native + Expo)
+## Who uses the app
 
-Screens: my circles; create circle (invite by address or share link); circle detail with round timeline, who has paid, next payout; contribute; my savings record; consents (grant, list, revoke).
+- **Member:** saves in a circle with people they know (Ajo, Esusu, chama, tontine). Wants to see whose turn it is, pay on time, and use their record to get a loan.
+- **Organizer:** a member who creates the circle, invites the others and starts it.
+
+Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/kolocred-labs/kolocred-credit-api).
+
+## Screens
+
+| Screen | What it shows | What the member can do | Reads | Writes | M |
+| --- | --- | --- | --- | --- | --- |
+| Welcome | What KoloCred is, an example savings record, how a circle works, privacy | nothing yet (example only) | | | M0 |
+| Set up | Whether this phone has a KoloCred account | create an account on testnet, funded by Friendbot | Horizon account | | M3 |
+| My circles | Each circle: name, contribution, round `r of n`, next due time, whether this member has paid this round | open a circle; create a circle | `circle.config`, `round`, `paid`, `due_at` for each circle found in the member's history | | M3 |
+| Create circle | Form: name, contribution in USDC, members (address or a share link), payout order, round length, grace | create | | `factory.create_circle` | M3 |
+| Join | The circle's rules: contribution, collateral (one contribution), number of rounds, payout order, round length and grace | join and pay the collateral | `circle.config`, `members` | `circle.join` | M3 |
+| Circle detail | Round timeline (paid, late, missed per member), who receives the pot this round and when, pot so far, this member's collateral and any debt | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
+| Contribute | The amount, the round, whether it is on time or late now, the balance after | confirm and pay | `circle.due_at`, USDC balance | `circle.contribute` | M3 |
+| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each entry with its circle and round | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
+| Consents | Lenders who can read the record, each with its expiry; past consents | grant (pick a lender, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
+| Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
+| Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
+
+## Shared behaviour
+
+- **Amounts** are `bigint` in the asset's smallest unit (7 decimals; 1 USDC = 10,000,000) and never pass through floating point. Shown with at least two decimals and the asset code: `"10.00 USDC"`. Typed amounts accept a comma or a point as the decimal separator.
+- **Addresses** are shown shortened in lists (`GABC…WXYZ`) and in groups of four where a member compares them (`GABC DEFG …`).
+- **Times** are shown in the phone's time zone, with the time left: "Due Friday 14:00 (in 2 days)". A round shows "On time until …", then "Late until …", then "Closed".
+- **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
+- **Testnet** is the only network until the mainnet milestone; a banner on every screen says so.
+- **No personal data.** The app never asks for a name, phone number or document. Circle names are kept on the phone only.
+- **Every write** is simulated first; a contract error is shown with its message below, never as a code alone.
+
+## Contract error messages
+
+`circle` errors (`CircleError` in `kolocred-contracts/SPEC.md`) a member's own actions can cause:
+
+| Code | Name | Message |
+| --- | --- | --- |
+| 2 | `NotInvited` | You are not on this circle's member list. Ask the organizer to invite your address. |
+| 3 | `AlreadyJoined` | You have already joined this circle. |
+| 4 | `AlreadyStarted` | This circle has already started, so it cannot be joined or started again. |
+| 5 | `NotAllJoined` | Not everyone has joined yet. The circle can start once every member has paid their collateral. |
+| 6 | `NotMember` | You are not a member of this circle. |
+| 7 | `NotStarted` | This circle has not started yet. The organizer starts it once everyone has joined. |
+| 8 | `AlreadyPaidThisRound` | You have already paid for this round. |
+| 9 | `RoundClosed` | This round has closed. A missed payment is taken from your collateral. |
+| 10 | `RoundNotOver` | This round is still open. It can be closed after its late period ends. |
+| 11 | `CircleFinished` | This circle has finished. You can withdraw what is left of your collateral. |
+| 12 | `CircleNotFinished` | You can withdraw once the last round is closed. |
+| 13 | `NothingToWithdraw` | There is nothing left for you to withdraw from this circle. |
+
+`factory` errors (`FactoryError`) when creating a circle:
+
+| Code | Name | Message |
+| --- | --- | --- |
+| 1 | `TooFewMembers` | A circle needs at least 3 members. |
+| 2 | `TooManyMembers` | A circle can have at most 20 members. |
+| 3 | `DuplicateMember` | The same address is in the member list twice. |
+| 4 | `InvalidAmount` | Enter a contribution greater than zero. |
+| 5 | `InvalidSchedule` | Rounds must last between 1 minute and 90 days, with a late period shorter than a round. |
+
+Any other code shows: "Something went wrong (error N). Try again; if it keeps happening, tell the circle's organizer."
+
+## Configuration
+
+Public values, built into the app by Expo (`EXPO_PUBLIC_` variables). None of them is a secret.
+
+| Variable | Default | Meaning | M |
+| --- | --- | --- | --- |
+| `EXPO_PUBLIC_STELLAR_NETWORK` | `testnet` | Only `testnet` is accepted | M0 |
+| `EXPO_PUBLIC_STELLAR_RPC_URL` | `https://soroban-testnet.stellar.org` | Stellar RPC, `https` only | M0 |
+| `EXPO_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | testnet passphrase | Must match the network | M0 |
+| `EXPO_PUBLIC_FACTORY_CONTRACT_ID`, `EXPO_PUBLIC_RECORD_CONTRACT_ID` | empty | From `deployments/testnet.json` in `kolocred-contracts`; both or neither | M0 |
+| `EXPO_PUBLIC_CREDIT_API_URL` | empty | The credit API, `https` only | M3 |
+
+## Open for M3
+
+- Where the member's key lives (on the phone behind its lock, or a wallet app through SEP-7) is decided in `docs/DECISIONS.md` before the first write screen.
