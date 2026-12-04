@@ -171,7 +171,9 @@
       "late": "Paid late",
       "missed": "Missed",
       "due": "Not paid yet"
-    }
+    },
+    "turnYou": "Round {round}: you receive the pot",
+    "loading": "Reading the circle from the network…"
   },
   "nav": {
     "back": "Back"

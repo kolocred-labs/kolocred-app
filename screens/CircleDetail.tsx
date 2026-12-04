@@ -48,7 +48,7 @@ export function CircleDetail({ address }: { address: string }) {
     return (
       <Screen onBack={back}>
         <Heading>{title}</Heading>
-        {error && <Text style={s.error}>{error}</Text>}
+        {error ? <Text style={s.error}>{error}</Text> : <Text style={s.waiting}>{t.loading}</Text>}
       </Screen>
     );
   }
@@ -81,7 +81,9 @@ export function CircleDetail({ address }: { address: string }) {
         )}
         {circle.status === "active" && (
           <>
-            <Text style={[s.body, { fontWeight: "600" }]}>{t.turn.replace("{round}", String(circle.round)).replace("{who}", label(recipient(circle, circle.round) ?? ""))}</Text>
+            <Text style={[s.body, { fontWeight: "600" }]}>{recipient(circle, circle.round) === me
+                ? t.turnYou.replace("{round}", String(circle.round))
+                : t.turn.replace("{round}", String(circle.round)).replace("{who}", label(recipient(circle, circle.round) ?? ""))}</Text>
             <Text style={s.muted}>{t.pot.replace("{amount}", money(circle.pot))}</Text>
             {current.kind === "on_time" && <Text style={s.ok}>{t.onTimeUntil.replace("{time}", when(current.until, now))}</Text>}
             {current.kind === "late" && <Text style={s.waiting}>{t.lateUntil.replace("{time}", when(current.until, now))}</Text>}

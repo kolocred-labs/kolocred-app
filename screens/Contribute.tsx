@@ -35,7 +35,7 @@ export function Contribute({ address }: { address: string }) {
   }, [config, circle, signer, tx.state]);
 
   if (!circle) {
-    return <Screen onBack={back}>{error && <Text style={s.error}>{error}</Text>}</Screen>;
+    return <Screen onBack={back}>{error ? <Text style={s.error}>{error}</Text> : <Text style={s.waiting}>{messages.circle.loading}</Text>}</Screen>;
   }
 
   const code = assetCode(config, circle.asset);

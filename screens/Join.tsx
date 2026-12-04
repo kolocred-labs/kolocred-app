@@ -34,7 +34,7 @@ export function Join({ address }: { address: string }) {
     return (
       <Screen onBack={back}>
         <Heading>{t.title.replace("{name}", name)}</Heading>
-        {error && <Text style={s.error}>{error}</Text>}
+        {error ? <Text style={s.error}>{error}</Text> : <Text style={s.waiting}>{messages.circle.loading}</Text>}
       </Screen>
     );
   }
