@@ -19,6 +19,10 @@ Other savings-circle apps run the circle. KoloCred also keeps the **record**: ev
 
 Testnet only. See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
 
+## Try it
+
+**[kolocred-app.vercel.app](https://kolocred-app.vercel.app)**: the web build against testnet. It keeps your key in the browser, so use it for testing only.
+
 ## What works
 
 Against the contracts on testnet (ids in [`.env.example`](.env.example)):
