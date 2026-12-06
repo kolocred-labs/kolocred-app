@@ -69,7 +69,7 @@ npx expo export --platform android --output-dir dist/android   # the native bund
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Change `docs/SCREENS.md` first, in its own commit, then the code and tests. Colours and sizes come from `lib/theme.ts` only ([`docs/DESIGN.md`](docs/DESIGN.md)). Report security problems privately through the Security tab ([`SECURITY.md`](SECURITY.md)).
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Change `docs/SCREENS.md` first, in its own commit, then the code and tests. Colours and sizes come from `lib/theme.ts` only ([`docs/DESIGN.md`](docs/DESIGN.md)). Report security problems privately through the Security tab ([`SECURITY.md`](SECURITY.md)); known attacks and open problems are in the [threat model](https://github.com/kolocred-labs/kolocred-contracts/blob/main/docs/THREAT_MODEL.md).
 
 ## Documents
 
