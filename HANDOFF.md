@@ -2,21 +2,23 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-06
 
 ## Status
 
 Owner accounts: the GitHub organization `kolocred-labs` has two owners, **OTimileyin** and **Pafekzy**. Work done by agents for OTimileyin is committed as `OTimileyin <279148355+OTimileyin@users.noreply.github.com>`; Pafekzy commits his own work under his own account. No AI co-author lines; merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
 
-M3 is done: every screen in `docs/SCREENS.md` marked M3 works against the testnet contracts. Checked from the web build on 2026-12-04: set up an account, created circle `CAT3P4G2ZV6EUYCV7FJP4SEJVUOMGFTVSM2SYGWH2ZYZWJK4JEZ4U2IH`, joined, started, paid round 1 on time, closed it with one member missed, and read the record. Lender access needs the credit API's M2 (Pafekzy, branch `m2-credit-api`); its client is tested against a fake API that checks SEP-10 and SEP-53 as the spec says.
+M3 is done: every screen in `docs/SCREENS.md` marked M3 works against the testnet contracts. Checked from the web build on 2026-12-04: set up an account, created circle `CAT3P4G2ZV6EUYCV7FJP4SEJVUOMGFTVSM2SYGWH2ZYZWJK4JEZ4U2IH`, joined, started, paid round 1 on time, closed it with one member missed, and read the record. Lender access needs the credit API hosted (its M2 is merged); its client is tested against a fake API that checks SEP-10 and SEP-53 as the spec says.
 
 The web build is live at https://kolocred-app.vercel.app (Vercel account `otimileyin`, project `kolocred-app`), published from `npx expo export --platform web` with the `.env.example` values. To republish: export, then run `vercel deploy --prod` from the export folder linked to that project. Share links there use that address.
 
+Launch (M4, `docs/standards/11-wave-launch.md` Part B): drips-wave-readiness READY, 100%. Threat model: [`docs/THREAT_MODEL.md`](https://github.com/kolocred-labs/kolocred-contracts/blob/main/docs/THREAT_MODEL.md). Application answers: `wave-orgs/kolocred/drips-application-answers.txt` (beside the repos). Live app: https://kolocred-app.vercel.app. The owner applies at drips.network/wave; agents never submit.
+
 ## Done in the last session
 
-- Decisions: the key on the phone; own navigation; circles listed on the phone; testnet XLM; reading circle storage directly.
-- `lib/keys.ts` (SEP-53 signing), `lib/circle.ts`, `lib/stellar.ts` reads and transactions, `lib/saved-circles.ts`, `lib/credit-api.ts`, `lib/time.ts`, generated clients in `lib/contracts/`.
-- All M3 screens, CI Android bundle, README, ARCHITECTURE, CHANGELOG.
+- 12 Wave issues (#1-#12); #1 (key backup) and #5 (wallet signing) close open problems in the threat model.
+- SECURITY.md and README link the threat model; package metadata; `.gitignore` covers Rust and wasm output.
+- The credit API's M2 is merged in `kolocred-credit-api` (2026-12-05), not hosted yet.
 
 ## In progress
 
@@ -24,8 +26,8 @@ The web build is live at https://kolocred-app.vercel.app (Vercel account `otimil
 
 ## Next step
 
-1. Once the credit API is hosted, set `EXPO_PUBLIC_CREDIT_API_URL`, register a test lender and grant a consent from the app.
-2. M4 Launch: Wave issues for this repo (see "Open questions"), threat model links, readiness check.
+1. Once the credit API is hosted (it needs CORS for this web build's origin), set `EXPO_PUBLIC_CREDIT_API_URL`, register a test lender, grant a consent from the app and republish the web build.
+2. Review and merge contributors' pull requests locally with `--no-ff`.
 
 ## Open questions
 
