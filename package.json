@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "KoloCred mobile app for members and organizers of savings circles: circles, contributions, the savings record and lender consents.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kolocred-labs/kolocred-app.git"
+  },
+  "homepage": "https://kolocred-app.vercel.app",
+  "bugs": {
+    "url": "https://github.com/kolocred-labs/kolocred-app/issues"
+  },
   "private": true,
   "main": "index.ts",
   "engines": {
