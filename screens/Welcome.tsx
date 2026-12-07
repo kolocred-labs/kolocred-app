@@ -13,9 +13,10 @@ const t = messages.welcome;
 export function Welcome() {
   const { s, p } = useStyles();
   const styles = makeStyles(p);
-  const { session } = useMember();
+  const { session, config } = useMember();
+  const code = config.asset.code;
   const { go, reset } = useNavigation();
-  const contribution = formatAmount(BigInt(t.exampleContribution), "USDC");
+  const contribution = formatAmount(BigInt(t.exampleContribution), code);
 
   return (
     <Screen>
@@ -37,7 +38,7 @@ export function Welcome() {
         <ContributionCard rows={t.exampleMembers.map((member) => ({ label: member.name, cells: member.rounds as Cell[], highlight: member.name === "You" }))} />
         <View style={styles.divider} />
         <Text style={s.small}>{t.exampleSavedLabel}</Text>
-        <Text style={styles.figure}>{formatAmount(BigInt(t.exampleSaved), "USDC")}</Text>
+        <Text style={styles.figure}>{formatAmount(BigInt(t.exampleSaved), code)}</Text>
         <Text style={s.body}>{t.exampleSummary}</Text>
       </Card>
 
