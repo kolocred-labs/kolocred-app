@@ -52,17 +52,20 @@ export function paletteFor(scheme: string | null | undefined): Palette {
 /** The status of one member in one round, as drawn on the contribution card. */
 export type RoundStatus = "on_time" | "late" | "missed" | "due";
 
-/** Colour and symbol for each status; the word comes from messages/en.json. */
-export function statusStyle(status: RoundStatus, p: Palette): { color: string; symbol: string } {
+/** The mark drawn for a status: see components/StatusIcon.tsx. */
+export type StatusIcon = "tick" | "clock" | "cross";
+
+/** Colour and mark for each status; the word comes from messages/en.json. */
+export function statusStyle(status: RoundStatus, p: Palette): { color: string; icon: StatusIcon | null } {
   switch (status) {
     case "on_time":
-      return { color: p.green, symbol: "✓" };
+      return { color: p.green, icon: "tick" };
     case "late":
-      return { color: p.ochre, symbol: "◷" };
+      return { color: p.ochre, icon: "clock" };
     case "missed":
-      return { color: p.red, symbol: "✕" };
+      return { color: p.red, icon: "cross" };
     case "due":
-      return { color: p.muted, symbol: "" };
+      return { color: p.muted, icon: null };
   }
 }
 

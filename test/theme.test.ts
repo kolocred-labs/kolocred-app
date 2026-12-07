@@ -41,11 +41,11 @@ describe("palettes", () => {
 });
 
 describe("statusStyle", () => {
-  it("gives every paid or missed status a symbol, so colour is never the only cue", () => {
+  it("gives every paid or missed status its own mark, so colour is never the only cue", () => {
     const p = palettes.light;
-    expect(statusStyle("on_time", p)).toEqual({ color: p.green, symbol: "✓" });
-    expect(statusStyle("late", p).symbol).not.toBe("");
-    expect(statusStyle("missed", p)).toEqual({ color: p.red, symbol: "✕" });
-    expect(statusStyle("due", p).color).toBe(p.muted);
+    expect(statusStyle("on_time", p)).toEqual({ color: p.green, icon: "tick" });
+    expect(statusStyle("late", p)).toEqual({ color: p.ochre, icon: "clock" });
+    expect(statusStyle("missed", p)).toEqual({ color: p.red, icon: "cross" });
+    expect(statusStyle("due", p)).toEqual({ color: p.muted, icon: null });
   });
 });
