@@ -134,8 +134,8 @@ function makeStyles(p: Palette) {
     members: { minHeight: 120, paddingVertical: space.sm, textAlignVertical: "top" },
     units: { flexDirection: "row", gap: space.sm, marginTop: space.sm },
     unit: { alignItems: "center", borderColor: p.line, borderRadius: radius.control, borderWidth: 1, flex: 1, justifyContent: "center", minHeight: minTouch },
-    unitSelected: { backgroundColor: p.indigo, borderColor: p.indigo },
+    unitSelected: { backgroundColor: p.button, borderColor: p.button },
     unitText: { color: p.ink, fontSize: fontSize.body },
-    unitTextSelected: { color: p.onIndigo, fontWeight: "600" },
+    unitTextSelected: { color: p.onButton, fontWeight: "600" },
   });
 }

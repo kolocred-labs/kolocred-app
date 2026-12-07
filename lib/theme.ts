@@ -12,6 +12,9 @@ export interface Palette {
   muted: string;
   indigo: string;
   onIndigo: string;
+  /** Fill of the primary button; `onButton` is its text. */
+  button: string;
+  onButton: string;
   green: string;
   ochre: string;
   red: string;
@@ -26,6 +29,8 @@ export const palettes: Readonly<Record<"light" | "dark", Palette>> = {
     muted: "#55526A",
     indigo: "#2F3B8C",
     onIndigo: "#FFFFFF",
+    button: "#2F3B8C",
+    onButton: "#FFFFFF",
     green: "#1E6B3B",
     ochre: "#8A5600",
     red: "#A6322A",
@@ -38,6 +43,8 @@ export const palettes: Readonly<Record<"light" | "dark", Palette>> = {
     muted: "#B3B1C7",
     indigo: "#A3ADF5",
     onIndigo: "#121320",
+    button: "#5260D0",
+    onButton: "#FFFFFF",
     green: "#72D195",
     ochre: "#EBB65C",
     red: "#F48E81",

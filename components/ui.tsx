@@ -49,8 +49,8 @@ function makeStyles(p: Palette, gutter: number) {
     mono: { color: p.ink, fontFamily: MONO },
     card: { backgroundColor: p.card, borderColor: p.line, borderRadius: radius.card, borderWidth: 1, marginTop: space.xl, padding: space.lg },
     button: { alignItems: "center", borderRadius: radius.card, justifyContent: "center", marginTop: space.md, minHeight: minTouch, paddingHorizontal: space.lg, paddingVertical: space.sm },
-    primary: { backgroundColor: p.indigo },
-    primaryText: { color: p.onIndigo, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
+    primary: { backgroundColor: p.button },
+    primaryText: { color: p.onButton, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
     outline: { borderColor: p.line, borderWidth: 1 },
     outlineText: { color: p.ink, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
     danger: { borderColor: p.red, borderWidth: 1 },
@@ -146,7 +146,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
       onPress={onPress}
       style={[s.button, s[variant], off && s.disabled]}
     >
-      {busy ? <ActivityIndicator color={variant === "primary" ? p.onIndigo : p.ink} /> : <Text style={s[`${variant}Text`]}>{label}</Text>}
+      {busy ? <ActivityIndicator color={variant === "primary" ? p.onButton : p.ink} /> : <Text style={s[`${variant}Text`]}>{label}</Text>}
     </Pressable>
   );
 }

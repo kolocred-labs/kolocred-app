@@ -27,8 +27,15 @@ describe("palettes", () => {
       }
     });
 
-    it(`${name}: button text passes WCAG AA on indigo`, () => {
+    it(`${name}: text passes WCAG AA on indigo and on the primary button`, () => {
       expect(contrast(p.onIndigo, p.indigo)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(p.onButton, p.button)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`${name}: the primary button stands out from both backgrounds (3:1)`, () => {
+      for (const bg of [p.paper, p.card]) {
+        expect(contrast(p.button, bg), `${p.button} on ${bg}`).toBeGreaterThanOrEqual(3);
+      }
     });
   }
 

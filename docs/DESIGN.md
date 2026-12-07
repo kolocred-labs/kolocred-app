@@ -26,11 +26,12 @@ All text and interactive colours pass WCAG 2.2 AA (4.5:1) against both backgroun
 | `ink` | body text, headings, amounts | `#1B1A2B` | `#EEEDF5` | 15.4 / 14.3 |
 | `muted` | secondary text, labels | `#55526A` | `#B3B1C7` | 6.8 / 7.9 |
 | `indigo` | primary actions, links, "Your turn" | `#2F3B8C` | `#A3ADF5` | 8.9 / 7.8 |
+| `button` | primary button and selected chip fill | `#2F3B8C` | `#5260D0` | white text 9.9 / 5.3 |
 | `green` | paid on time | `#1E6B3B` | `#72D195` | 5.9 / 8.9 |
 | `ochre` | paid late, due soon, testnet banner | `#8A5600` | `#EBB65C` | 5.6 / 9.0 |
 | `red` | missed, errors | `#A6322A` | `#F48E81` | 6.1 / 7.1 |
 
-Text on an `indigo` button is `onIndigo`: white in light mode (9.9:1), `paper` in dark mode (8.6:1). Status always has its word and a shape (tick, clock, cross) as well as its colour, so nothing depends on colour vision.
+The primary button is filled with `button`: `#2F3B8C` in light mode and a deeper `#5260D0` in dark mode, so it reads as indigo ink rather than a pale lavender. Its text is `onButton`, white in both (9.9:1 light, 5.3:1 dark), and the fill stands at least 3:1 from both backgrounds (changed 2026-12-07). `onIndigo` remains the text colour on other indigo fills. Status always has its word and a shape (tick, clock, cross) as well as its colour, so nothing depends on colour vision.
 
 ## Type
 
