@@ -4,7 +4,7 @@ import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
-import { Button, Card, Heading, MONO, Screen, TxLine, useStyles } from "@/components/ui";
+import { Button, Card, Heading, MONO_SEMIBOLD, Screen, TxLine, useStyles } from "@/components/ui";
 import { phase } from "@/lib/circle";
 import { formatAmount } from "@/lib/format";
 import { assetCode, contribute, nowSecs, readBalance } from "@/lib/stellar";
@@ -49,7 +49,7 @@ export function Contribute({ address }: { address: string }) {
       <Heading>{t.title.replace("{round}", String(circle.round))}</Heading>
       <Card>
         <Text style={s.small}>{t.amount}</Text>
-        <Text style={{ color: p.ink, fontFamily: MONO, fontSize: fontSize.figure, fontWeight: "600" }}>{amount}</Text>
+        <Text style={{ color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure }}>{amount}</Text>
         {current.kind === "on_time" && <Text style={s.ok}>{t.onTime.replace("{time}", when(current.until, now))}</Text>}
         {current.kind === "late" && <Text style={s.waiting}>{t.late.replace("{time}", when(current.until, now))}</Text>}
         {!open && <Text style={s.error}>{t.closed}</Text>}

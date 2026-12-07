@@ -1,3 +1,4 @@
+import { IBMPlexMono_400Regular, IBMPlexMono_600SemiBold, useFonts } from "@expo-google-fonts/ibm-plex-mono";
 import { StatusBar } from "expo-status-bar";
 import { Platform, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -70,6 +71,10 @@ function Start() {
 
 export default function App() {
   const scheme = useColorScheme();
+  // Amounts and addresses are set in IBM Plex Mono (docs/DESIGN.md). If the
+  // font cannot load, the app still opens with the platform font.
+  const [fontsLoaded, fontError] = useFonts({ IBMPlexMono_400Regular, IBMPlexMono_600SemiBold });
+  if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />

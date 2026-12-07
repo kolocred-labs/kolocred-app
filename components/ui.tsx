@@ -6,7 +6,6 @@
 import { useMemo } from "react";
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -22,7 +21,10 @@ import type { TxState } from "@/lib/stellar";
 import { fontSize, minTouch, paletteFor, radius, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
 
-export const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
+/** IBM Plex Mono, bundled and loaded in App.tsx before the first screen. */
+export const MONO = "IBMPlexMono_400Regular";
+/** The semibold cut, for figures: a custom family needs its own face per weight. */
+export const MONO_SEMIBOLD = "IBMPlexMono_600SemiBold";
 
 function makeStyles(p: Palette, gutter: number) {
   return StyleSheet.create({

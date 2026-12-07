@@ -38,7 +38,7 @@ The primary button is filled with `button`: `#2F3B8C` in light mode and a deeper
 | Family | Use |
 | --- | --- |
 | System sans (Roboto on Android, San Francisco on iOS) | everything except amounts; no download, follows the system font size |
-| IBM Plex Mono, bundled with the app in M3 (`expo-font`) | amounts, addresses, round numbers; until then the platform monospace |
+| IBM Plex Mono 400 and 600, bundled with the app (`@expo-google-fonts/ibm-plex-mono`, loaded in `App.tsx` before the first screen) | amounts, addresses, round numbers; the platform font if it fails to load |
 
 Scale (dp, before the system font scale): 14 small, 16 body, 18 lead, 22 heading 2, 28 heading 1, 40 figure. Weights 400 and 600. Body line height 1.5 × size.
 

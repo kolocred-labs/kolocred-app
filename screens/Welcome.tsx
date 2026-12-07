@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { ContributionCard } from "@/components/ContributionCard";
 import { useMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
-import { Button, Card, Heading, MONO, Screen, useStyles } from "@/components/ui";
+import { Button, Card, Heading, MONO, MONO_SEMIBOLD, Screen, useStyles } from "@/components/ui";
 import type { Cell } from "@/lib/circle";
 import { formatAmount } from "@/lib/format";
 import { fontSize, space, type Palette } from "@/lib/theme";
@@ -71,7 +71,7 @@ function makeStyles(p: Palette) {
     roundRow: { marginBottom: space.md, marginTop: space.lg },
     turn: { color: p.indigo, fontSize: fontSize.body, fontWeight: "600", marginTop: space.xs },
     divider: { backgroundColor: p.line, height: 1, marginVertical: space.lg },
-    figure: { color: p.ink, fontFamily: MONO, fontSize: fontSize.figure, fontWeight: "600", marginVertical: space.xs },
+    figure: { color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure, marginVertical: space.xs },
     step: { flexDirection: "row", gap: space.md, marginBottom: space.lg },
     stepNumber: { color: p.indigo, fontFamily: MONO, fontSize: fontSize.small, paddingTop: 3 },
     stepText: { flex: 1 },

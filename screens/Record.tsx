@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { ContributionCard } from "@/components/ContributionCard";
 import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
-import { Button, Card, Heading, MONO, Screen, useStyles } from "@/components/ui";
+import { Button, Card, Heading, MONO_SEMIBOLD, Screen, useStyles } from "@/components/ui";
 import { contributionCard } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { readCircle, readPaid, readSummary, type RecordSummary } from "@/lib/stellar";
@@ -110,8 +110,8 @@ function makeStyles(p: Palette) {
   return StyleSheet.create({
     figures: { flexDirection: "row", justifyContent: "space-between" },
     figureBox: { alignItems: "center", flex: 1 },
-    figure: { fontFamily: MONO, fontSize: fontSize.figure, fontWeight: "600" },
+    figure: { fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure },
     divider: { backgroundColor: p.line, height: 1, marginVertical: space.lg },
-    saved: { color: p.ink, fontFamily: MONO, fontSize: fontSize.h1, fontWeight: "600", marginBottom: space.sm },
+    saved: { color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.h1, marginBottom: space.sm },
   });
 }
