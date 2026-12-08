@@ -1,8 +1,16 @@
 # kolocred-app
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/kolocred-labs/.github/main/brand/kolocred-labs-logo.svg" alt="KoloCred Labs logo" width="180" />
+</p>
+
 The mobile app of **KoloCred**, for members and organizers of savings circles (Ajo, Esusu, chama, tontine) on Stellar.
 
 Members save with people they know: everyone pays the same amount each round and one member takes the pot. The app keeps the contribution card on chain, where nobody can change it afterwards, and lets the member choose which lender may see their savings record.
+
+## Owner's Stellar education profile
+
+[Pafekzy's public Stellar Quest education NFT profile](https://quest.stellar.org/profile/1287193992890683463) is included as an external education reference for this Stellar project. Verify any NFT or education details on the linked page; this link does not imply an endorsement, audit, or additional credential.
 
 ## What makes KoloCred different
 

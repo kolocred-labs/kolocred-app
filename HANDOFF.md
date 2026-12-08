@@ -2,7 +2,7 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-08
 
 ## Status
 
@@ -19,6 +19,7 @@ Launch (M4, `docs/standards/11-wave-launch.md` Part B): drips-wave-readiness REA
 - 12 Wave issues (#1-#12); #1 (key backup) and #5 (wallet signing) close open problems in the threat model.
 - SECURITY.md and README link the threat model; package metadata; `.gitignore` covers Rust and wasm output.
 - The credit API's M2 is merged in `kolocred-credit-api` (2026-12-05), not hosted yet.
+- README now carries the organization logo and a factual link to the owner's public Stellar Quest education NFT profile.
 
 ## In progress
 
