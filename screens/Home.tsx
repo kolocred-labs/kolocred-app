@@ -8,7 +8,7 @@ import { Button, Card, Field, Heading, MONO, Screen, useStyles } from "@/compone
 import { owesThisRound, recipient } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { circleFromLink, type SavedCircle } from "@/lib/saved-circles";
-import { assetCode, readBalance } from "@/lib/stellar";
+import { readBalance } from "@/lib/stellar";
 import { fontSize, minTouch, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
 
@@ -81,16 +81,16 @@ export function Home() {
 function CircleRow({ saved, onPress }: { saved: SavedCircle; onPress: () => void }) {
   const { s, p } = useStyles();
   const styles = makeStyles(p);
-  const { config, signer } = useReadyMember();
+  const { signer } = useReadyMember();
   const { loaded, error } = useCircle(saved.address, false);
   const circle = loaded?.circle;
   const name = saved.name || t.unnamed.replace("{short}", shortAddress(saved.address));
 
   let line = "";
   let state: string | null = null;
-  if (circle) {
-    const code = assetCode(config, circle.asset);
-    const amount = formatAmount(circle.contribution, code);
+  const asset = loaded?.asset;
+  if (circle && asset) {
+    const amount = formatAmount(circle.contribution, asset.symbol, asset.decimals);
     if (circle.status === "forming") line = `${amount} · ${t.forming.replace("{joined}", String(circle.joined.size)).replace("{of}", String(circle.members.length))}`;
     else if (circle.status === "finished") line = `${amount} · ${t.finished}`;
     else {
@@ -105,6 +105,7 @@ function CircleRow({ saved, onPress }: { saved: SavedCircle; onPress: () => void
       <Text style={styles.name}>{name}</Text>
       <Text style={[s.small, { fontFamily: MONO }]}>{shortAddress(saved.address)}</Text>
       {circle && <Text style={s.muted}>{line}</Text>}
+      {asset?.fallback && <Text style={s.small}>{messages.circle.assetFallback.replace("{code}", asset.symbol)}</Text>}
       {state && <Text style={state === t.owe ? styles.owe : styles.ok}>{state}</Text>}
       {!circle && error && <Text style={s.error}>{error}</Text>}
     </Pressable>

@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useMember } from "@/components/MemberSession";
 import { usePoll } from "@/components/usePoll";
 import type { CircleState, Outcome } from "@/lib/circle";
-import { NotACircleError, readCircle, readPaid } from "@/lib/stellar";
+import { NotACircleError, readAssetMetadata, readCircle, readPaid, type AssetMetadata } from "@/lib/stellar";
 import messages from "@/messages/en.json";
 
 export interface LoadedCircle {
   circle: CircleState;
   paid: Map<string, Outcome>;
+  asset: AssetMetadata;
 }
 
 /**
@@ -23,8 +24,11 @@ export function useCircle(address: string, withCard = true) {
   const load = useCallback(async () => {
     try {
       const circle = await readCircle(config, address);
-      const paid = withCard ? await readPaid(config, circle) : new Map<string, Outcome>();
-      setLoaded({ circle, paid });
+      const [paid, asset] = await Promise.all([
+        withCard ? readPaid(config, circle) : Promise.resolve(new Map<string, Outcome>()),
+        readAssetMetadata(config, circle.asset),
+      ]);
+      setLoaded({ circle, paid, asset });
       setError(null);
     } catch (failure) {
       setError(failure instanceof NotACircleError ? failure.message : messages.home.loadFailed);

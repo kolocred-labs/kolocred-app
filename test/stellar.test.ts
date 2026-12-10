@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { KeyUnavailableError } from "@/lib/keys";
-import { TESTNET_PASSPHRASE, TESTNET_XLM, TxFailure, assetCode, isAccountId, isContractId, readNetworkConfig, toTxFailure } from "@/lib/stellar";
+import {
+  TESTNET_PASSPHRASE,
+  TESTNET_XLM,
+  TxFailure,
+  assetCode,
+  clearAssetMetadataCache,
+  isAccountId,
+  isContractId,
+  readAssetMetadata,
+  readNetworkConfig,
+  toTxFailure,
+} from "@/lib/stellar";
 import messages from "@/messages/en.json";
 
 const FACTORY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
@@ -112,5 +123,41 @@ describe("toTxFailure", () => {
   it("says so when signing was cancelled, and is generic for network failures", () => {
     expect(toTxFailure(new KeyUnavailableError("cancelled"), "circle").message).toBe(messages.keys.cancelled);
     expect(toTxFailure(new Error("socket hang up"), "circle").message).toBe(messages.tx.failed);
+  });
+});
+
+describe("readAssetMetadata", () => {
+  it("reads symbol and decimals from a non-XLM token contract and caches them for the session", async () => {
+    clearAssetMetadataCache();
+    const config = readNetworkConfig({});
+    let calls = 0;
+    const reader = async (_contract: string, method: string) => {
+      calls += 1;
+      if (method === "symbol") return "USDC:GISSUER";
+      if (method === "decimals") return 6;
+      return null;
+    };
+    const first = await readAssetMetadata(config, RECORD, reader);
+    const second = await readAssetMetadata(config, RECORD, reader);
+    expect(first).toEqual({ symbol: "USDC", decimals: 6, fallback: false });
+    expect(second).toEqual(first);
+    expect(calls).toBe(2);
+  });
+
+  it("maps native Stellar Asset Contract symbol to XLM", async () => {
+    clearAssetMetadataCache();
+    const config = readNetworkConfig({});
+    const meta = await readAssetMetadata(config, TESTNET_XLM, async (_contract, method) => (method === "symbol" ? "native" : 7));
+    expect(meta).toEqual({ symbol: "XLM", decimals: 7, fallback: false });
+  });
+
+  it("falls back to configured code with fallback=true when the contract read fails", async () => {
+    clearAssetMetadataCache();
+    const config = readNetworkConfig({});
+    const failing = async () => {
+      throw new Error("RPC down");
+    };
+    expect(await readAssetMetadata(config, TESTNET_XLM, failing)).toEqual({ symbol: "XLM", decimals: 7, fallback: true });
+    expect(await readAssetMetadata(config, RECORD, failing)).toEqual({ symbol: messages.circle.units, decimals: 7, fallback: true });
   });
 });
