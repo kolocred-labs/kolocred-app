@@ -314,5 +314,23 @@
     "hours": "{n} h",
     "days": "{n} days",
     "seconds": "{n} s"
+  },
+  "qr": {
+    "show": "Show QR",
+    "hide": "Hide QR",
+    "imageLabel": "QR code for this circle's share link",
+    "scan": "Scan QR",
+    "scanTitle": "Scan a circle QR code",
+    "scanHint": "Point your camera at the organizer's QR code, or paste the link below.",
+    "allowCamera": "Open camera to scan",
+    "requestingCamera": "Waiting for camera permission…",
+    "scanning": "Camera open. Point it at a KoloCred circle QR code…",
+    "cameraDenied": "Camera permission was refused. Open your phone or browser settings, allow camera access for KoloCred, and try again — or paste the circle link below.",
+    "cameraUnavailable": "Camera QR scanning is not available in this browser or build. Paste the circle link or address below instead.",
+    "pasteLabel": "Or paste circle link or address",
+    "pasteHint": "Works with a KoloCred share link (?circle=C…) or a bare contract address.",
+    "useLink": "Open circle",
+    "notACircle": "That QR code is not a KoloCred circle link. Ask the organizer for the circle's QR code or share link.",
+    "closeScanner": "Close scanner"
   }
 }
