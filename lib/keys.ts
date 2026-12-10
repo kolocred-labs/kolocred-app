@@ -18,6 +18,10 @@ export interface KeyStore {
 /** What screens need to sign the member's transactions and consents. */
 export interface MemberSigner {
   address: string;
+  /** Whether the signer is a local key on this phone or an external wallet. */
+  kind?: "local" | "wallet";
+  /** Whether this signer can produce SEP-53 message signatures (false for wallets without SEP-53). */
+  canSignMessage?: boolean;
   signTransaction: (xdr: string, opts?: { networkPassphrase?: string; address?: string }) => Promise<{ signedTxXdr: string; signerAddress?: string }>;
   /** A SEP-53 signature over `message`, base64. */
   signMessage: (message: string) => Promise<string>;
@@ -67,6 +71,8 @@ export async function loadMemberSigner(store: KeyStore, passphrase: string): Pro
 
   return {
     address,
+    kind: "local",
+    canSignMessage: true,
     async signTransaction(xdr) {
       const keypair = await unlock();
       const transaction = TransactionBuilder.fromXDR(xdr, passphrase);

@@ -122,12 +122,13 @@
     "unlockPrompt": "Unlock your KoloCred key to sign",
     "noLock": "Set a screen lock (PIN, fingerprint or face) on this phone first. KoloCred keeps your key behind it.",
     "cancelled": "Signing was cancelled, so nothing was sent.",
-    "missing": "Your KoloCred key is not on this phone any more."
+    "missing": "Your KoloCred key is not on this phone any more.",
+    "walletNoSignMessage": "Your connected wallet does not support SEP-53 message signing."
   },
   "tx": {
-    "preparing": "Checking with the KoloCred contract…",
+    "preparing": "Checking with the KoloCred contract\u2026",
     "signing": "Unlock your key to sign.",
-    "submitted": "Sent. Waiting for the network to confirm…",
+    "submitted": "Sent. Waiting for the network to confirm\u2026",
     "confirmed": "Done.",
     "failed": "The network did not accept this. Check your connection and try again."
   },
@@ -173,7 +174,7 @@
       "due": "Not paid yet"
     },
     "turnYou": "Round {round}: you receive the pot",
-    "loading": "Reading the circle from the network…"
+    "loading": "Reading the circle from the network\u2026"
   },
   "nav": {
     "back": "Back"
@@ -188,8 +189,21 @@
     ],
     "webNote": "In this web preview the key is kept in your browser's storage. Use it for testing only.",
     "create": "Create my account",
-    "creating": "Making your key and funding your account…",
-    "failed": "The account could not be set up: {reason}"
+    "creating": "Making your key and funding your account\u2026",
+    "failed": "The account could not be set up: {reason}",
+    "walletTitle": "Or use a Stellar wallet you already have",
+    "walletLead": "KoloCred keeps only your public address and never creates or stores a secret key on this device.",
+    "connectFreighter": "Connect Freighter wallet",
+    "freighterMissing": "Freighter was not detected in this browser. Install Freighter or use a SEP-7 wallet link below.",
+    "walletAddressLabel": "Your Stellar address (SEP-7 wallet)",
+    "walletAddressHint": "Paste your public address (G\u2026) to sign transactions in your wallet app via web+stellar:tx links.",
+    "connectSep7": "Use my wallet",
+    "invalidWalletAddress": "Enter a valid Stellar public address (G\u2026).",
+    "sep7PromptTitle": "Sign in your Stellar wallet",
+    "sep7PromptBody": "Your wallet link was opened. Paste the signed transaction XDR (or callback link) returned by your wallet below.",
+    "sep7PasteLabel": "Signed transaction XDR",
+    "sep7Submit": "Submit signed transaction",
+    "sep7Cancel": "Cancel signing"
   },
   "home": {
     "title": "My circles",
@@ -223,7 +237,7 @@
     "contribution": "Contribution per round ({code})",
     "contributionHint": "Each member also pays one contribution as collateral when joining.",
     "members": "Members, in payout order",
-    "membersHint": "One Stellar address (G…) per line. The first receives the pot of round 1. You are first unless you move yourself.",
+    "membersHint": "One Stellar address (G\u2026) per line. The first receives the pot of round 1. You are first unless you move yourself.",
     "round": "Round length",
     "grace": "Late period after each due time",
     "units": {
@@ -295,10 +309,11 @@
     "preview": "You will sign this:",
     "grant": "Sign and give access",
     "granted": "Access given.",
-    "invalidLender": "Enter the lender's Stellar address (G…).",
+    "invalidLender": "Enter the lender's Stellar address (G\u2026).",
     "invalidDays": "Enter a number of days from 1 to 365.",
     "log": "Who read my record",
-    "revokeNote": "Taking access back early is coming in a later version."
+    "revokeNote": "Taking access back early is coming in a later version.",
+    "walletNoSep53": "Your connected wallet does not support SEP-53 message signing, so lender access consents are unavailable for this account. Your on-chain savings record still works normally."
   },
   "log": {
     "title": "Who read my record",
