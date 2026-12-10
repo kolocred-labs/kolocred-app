@@ -32,6 +32,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 - **Amounts** are `bigint` in the asset's smallest unit (7 decimals; 1 USDC = 10,000,000) and never pass through floating point. Shown with at least two decimals and the asset code: `"10.00 USDC"`. Typed amounts accept a comma or a point as the decimal separator.
 - **Addresses** are shown shortened in lists (`GABC…WXYZ`) and in groups of four where a member compares them (`GABC DEFG …`).
 - **Times** are shown in the phone's time zone, with the time left: "Due Friday 14:00 (in 2 days)". A round shows "On time until …", then "Late until …", then "Closed".
+- **Accessibility.** Every interactive control meets a 48 dp minimum touch target with an explicit `accessibilityLabel`, rows wrap cleanly at the largest system font scale (200%+), and screen readers announce amounts with their asset code (e.g. `"50 XLM"`). See `docs/ACCESSIBILITY.md`.
 - **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
 - **Testnet** is the only network until the mainnet milestone; a banner on every screen says so.
 - **No personal data.** The app never asks for a name, phone number or document. Circle names are kept on the phone only.

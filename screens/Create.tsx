@@ -132,8 +132,8 @@ function Duration(props: { label: string; value: string; onChange: (value: strin
 function makeStyles(p: Palette) {
   return StyleSheet.create({
     members: { minHeight: 120, paddingVertical: space.sm, textAlignVertical: "top" },
-    units: { flexDirection: "row", gap: space.sm, marginTop: space.sm },
-    unit: { alignItems: "center", borderColor: p.line, borderRadius: radius.control, borderWidth: 1, flex: 1, justifyContent: "center", minHeight: minTouch },
+    units: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.sm },
+    unit: { alignItems: "center", borderColor: p.line, borderRadius: radius.control, borderWidth: 1, flexGrow: 1, justifyContent: "center", minHeight: minTouch, minWidth: 96, paddingHorizontal: space.sm, paddingVertical: space.xs },
     unitSelected: { backgroundColor: p.button, borderColor: p.button },
     unitText: { color: p.ink, fontSize: fontSize.body },
     unitTextSelected: { color: p.onButton, fontWeight: "600" },
