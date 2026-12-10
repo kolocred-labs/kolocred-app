@@ -173,7 +173,8 @@
       "due": "Not paid yet"
     },
     "turnYou": "Round {round}: you receive the pot",
-    "loading": "Reading the circle from the network…"
+    "loading": "Reading the circle from the network…",
+    "assetFallback": "Could not read this token's symbol from the network; showing {code}."
   },
   "nav": {
     "back": "Back"

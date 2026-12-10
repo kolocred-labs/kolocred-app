@@ -7,7 +7,7 @@ import { useTx } from "@/components/useTx";
 import { Button, Card, Heading, MONO_SEMIBOLD, Screen, TxLine, useStyles } from "@/components/ui";
 import { phase } from "@/lib/circle";
 import { formatAmount } from "@/lib/format";
-import { assetCode, contribute, nowSecs, readBalance } from "@/lib/stellar";
+import { contribute, nowSecs, readBalance } from "@/lib/stellar";
 import { when } from "@/lib/time";
 import { fontSize, space } from "@/lib/theme";
 import messages from "@/messages/en.json";
@@ -38,8 +38,8 @@ export function Contribute({ address }: { address: string }) {
     return <Screen onBack={back}>{error ? <Text style={s.error}>{error}</Text> : <Text style={s.waiting}>{messages.circle.loading}</Text>}</Screen>;
   }
 
-  const code = assetCode(config, circle.asset);
-  const amount = formatAmount(circle.contribution, code);
+  const { asset } = loaded;
+  const amount = formatAmount(circle.contribution, asset.symbol, asset.decimals);
   const current = phase(circle, now);
   const open = current.kind === "on_time" || current.kind === "late";
   const paid = tx.state === "confirmed" && !tx.error;
@@ -50,10 +50,11 @@ export function Contribute({ address }: { address: string }) {
       <Card>
         <Text style={s.small}>{t.amount}</Text>
         <Text style={{ color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure }}>{amount}</Text>
+        {asset.fallback && <Text style={[s.small, { marginTop: space.xs }]}>{messages.circle.assetFallback.replace("{code}", asset.symbol)}</Text>}
         {current.kind === "on_time" && <Text style={s.ok}>{t.onTime.replace("{time}", when(current.until, now))}</Text>}
         {current.kind === "late" && <Text style={s.waiting}>{t.late.replace("{time}", when(current.until, now))}</Text>}
         {!open && <Text style={s.error}>{t.closed}</Text>}
-        {balance !== null && <Text style={[s.muted, { marginTop: space.md }]}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
+        {balance !== null && <Text style={[s.muted, { marginTop: space.md }]}>{t.balance.replace("{amount}", formatAmount(balance, asset.symbol, asset.decimals))}</Text>}
       </Card>
       {!paid && (
         <Button

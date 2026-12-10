@@ -12,6 +12,7 @@ import { Client as CircleClient } from "@/lib/contracts/circle";
 import { Client as FactoryClient } from "@/lib/contracts/factory";
 import { Client as RecordClient } from "@/lib/contracts/record";
 import { contractErrorCode, contractErrorMessage, type ErrorSource } from "@/lib/errors";
+import { STELLAR_DECIMALS } from "@/lib/format";
 import { KeyUnavailableError, type MemberSigner } from "@/lib/keys";
 import messages from "@/messages/en.json";
 
@@ -233,6 +234,58 @@ async function simulateRead(config: NetworkConfig, contract: string, method: str
 export async function readBalance(config: NetworkConfig, asset: string, holder: string): Promise<bigint> {
   const value = await simulateRead(config, asset, "balance", [new Address(holder).toScVal()]);
   return typeof value === "bigint" ? value : 0n;
+}
+
+export interface AssetMetadata {
+  symbol: string;
+  decimals: number;
+  /** True when reading the token contract failed and we fell back to config. */
+  fallback: boolean;
+}
+
+const assetMetadataCache = new Map<string, AssetMetadata>();
+
+/** Clears the session cache of token metadata (used in tests). */
+export function clearAssetMetadataCache(): void {
+  assetMetadataCache.clear();
+}
+
+export function fallbackAssetMetadata(config: NetworkConfig, asset: string): AssetMetadata {
+  return {
+    symbol: assetCode(config, asset),
+    decimals: STELLAR_DECIMALS,
+    fallback: true,
+  };
+}
+
+/**
+ * Reads `symbol()` and `decimals()` from a circle's token contract once per
+ * session (simulated, like `readBalance`). Falls back to the configured code
+ * with `fallback: true` if either read fails.
+ */
+export async function readAssetMetadata(
+  config: NetworkConfig,
+  asset: string,
+  read: (contract: string, method: string, args: xdr.ScVal[]) => Promise<unknown> = (contract, method, args) =>
+    simulateRead(config, contract, method, args),
+): Promise<AssetMetadata> {
+  const key = `${config.rpcUrl}:${asset}`;
+  const cached = assetMetadataCache.get(key);
+  if (cached) return cached;
+  try {
+    const [rawSymbol, rawDecimals] = await Promise.all([read(asset, "symbol", []), read(asset, "decimals", [])]);
+    const rawText = typeof rawSymbol === "string" ? rawSymbol.trim() : "";
+    const symbol = rawText === "native" ? "XLM" : (rawText.split(":")[0]?.trim() ?? "");
+    const decimals = typeof rawDecimals === "number" ? rawDecimals : typeof rawDecimals === "bigint" ? Number(rawDecimals) : NaN;
+    if (!symbol || !Number.isInteger(decimals) || decimals < 0 || decimals > 18) {
+      return fallbackAssetMetadata(config, asset);
+    }
+    const meta: AssetMetadata = { symbol, decimals, fallback: false };
+    assetMetadataCache.set(key, meta);
+    return meta;
+  } catch {
+    return fallbackAssetMetadata(config, asset);
+  }
 }
 
 export interface RecordSummary {

@@ -6,7 +6,7 @@ import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
 import { Button, Card, Heading, Screen, TxLine, useStyles } from "@/components/ui";
 import { formatAmount, shortAddress } from "@/lib/format";
-import { assetCode, joinCircle, readBalance } from "@/lib/stellar";
+import { joinCircle, readBalance } from "@/lib/stellar";
 import { span } from "@/lib/time";
 import { fontSize, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
@@ -39,8 +39,8 @@ export function Join({ address }: { address: string }) {
     );
   }
 
-  const code = assetCode(config, circle.asset);
-  const amount = formatAmount(circle.contribution, code);
+  const { asset } = loaded;
+  const amount = formatAmount(circle.contribution, asset.symbol, asset.decimals);
   const turn = circle.members.indexOf(signer.address) + 1;
   const rows: [string, string][] = [
     [t.contribution, amount],
@@ -71,11 +71,12 @@ export function Join({ address }: { address: string }) {
           </View>
         ))}
         <Text style={[s.small, { marginTop: space.md }]}>{t.collateralHint}</Text>
+        {asset.fallback && <Text style={[s.small, { marginTop: space.xs }]}>{messages.circle.assetFallback.replace("{code}", asset.symbol)}</Text>}
       </Card>
       <Text style={[s.body, { marginTop: space.lg }]}>
         {t.members}: {circle.joined.size} / {circle.members.length}
       </Text>
-      {balance !== null && <Text style={s.muted}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
+      {balance !== null && <Text style={s.muted}>{t.balance.replace("{amount}", formatAmount(balance, asset.symbol, asset.decimals))}</Text>}
       <Button label={t.confirm.replace("{amount}", amount)} onPress={() => void join()} busy={tx.busy} disabled={turn === 0 || circle.status !== "forming"} />
       <TxLine state={tx.state} error={tx.error} done={t.done} />
     </Screen>
