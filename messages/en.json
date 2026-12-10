@@ -125,9 +125,9 @@
     "missing": "Your KoloCred key is not on this phone any more."
   },
   "tx": {
-    "preparing": "Checking with the KoloCred contract…",
+    "preparing": "Checking with the KoloCred contract\u2026",
     "signing": "Unlock your key to sign.",
-    "submitted": "Sent. Waiting for the network to confirm…",
+    "submitted": "Sent. Waiting for the network to confirm\u2026",
     "confirmed": "Done.",
     "failed": "The network did not accept this. Check your connection and try again."
   },
@@ -173,7 +173,7 @@
       "due": "Not paid yet"
     },
     "turnYou": "Round {round}: you receive the pot",
-    "loading": "Reading the circle from the network…"
+    "loading": "Reading the circle from the network\u2026"
   },
   "nav": {
     "back": "Back"
@@ -188,7 +188,7 @@
     ],
     "webNote": "In this web preview the key is kept in your browser's storage. Use it for testing only.",
     "create": "Create my account",
-    "creating": "Making your key and funding your account…",
+    "creating": "Making your key and funding your account\u2026",
     "failed": "The account could not be set up: {reason}"
   },
   "home": {
@@ -223,7 +223,7 @@
     "contribution": "Contribution per round ({code})",
     "contributionHint": "Each member also pays one contribution as collateral when joining.",
     "members": "Members, in payout order",
-    "membersHint": "One Stellar address (G…) per line. The first receives the pot of round 1. You are first unless you move yourself.",
+    "membersHint": "One Stellar address (G\u2026) per line. The first receives the pot of round 1. You are first unless you move yourself.",
     "round": "Round length",
     "grace": "Late period after each due time",
     "units": {
@@ -295,7 +295,7 @@
     "preview": "You will sign this:",
     "grant": "Sign and give access",
     "granted": "Access given.",
-    "invalidLender": "Enter the lender's Stellar address (G…).",
+    "invalidLender": "Enter the lender's Stellar address (G\u2026).",
     "invalidDays": "Enter a number of days from 1 to 365.",
     "log": "Who read my record",
     "revokeNote": "Taking access back early is coming in a later version."
@@ -314,5 +314,19 @@
     "hours": "{n} h",
     "days": "{n} days",
     "seconds": "{n} s"
+  },
+  "reminders": {
+    "title": "Payment reminders",
+    "promptBody": "Get a local reminder a day and an hour before each round is due so you never miss a payment. No server or push tokens are used.",
+    "enable": "Turn on reminders",
+    "decline": "Not now",
+    "disable": "Turn off reminders",
+    "enabledState": "Reminders are on for rounds lasting an hour or longer.",
+    "declinedState": "Reminders are off. You can turn them on whenever you like.",
+    "shortRoundNote": "Testnet circles with rounds shorter than an hour do not trigger reminders.",
+    "dayBeforeTitle": "Payment due tomorrow",
+    "dayBeforeBody": "Round {round} of {circle} is due in 24 hours.",
+    "hourBeforeTitle": "Payment due in 1 hour",
+    "hourBeforeBody": "Round {round} of {circle} is due in 1 hour."
   }
 }
