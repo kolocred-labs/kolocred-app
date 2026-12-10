@@ -8,7 +8,8 @@ import { Button, Card, Field, Heading, MONO, Screen, useStyles } from "@/compone
 import { owesThisRound, recipient } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { circleFromLink, type SavedCircle } from "@/lib/saved-circles";
-import { assetCode, readBalance } from "@/lib/stellar";
+import { discoverVerifiedCircles } from "@/lib/credit-api";
+import { assetCode, readBalance, readCircle } from "@/lib/stellar";
 import { fontSize, minTouch, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
 
@@ -16,11 +17,15 @@ const t = messages.home;
 
 export function Home() {
   const { s } = useStyles();
-  const { config, signer, circles } = useReadyMember();
+  const { config, signer, circles, creditApi, rememberCircle } = useReadyMember();
   const { go } = useNavigation();
   const [balance, setBalance] = useState<bigint | null>(null);
   const [link, setLink] = useState("");
   const [linkError, setLinkError] = useState<string | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [found, setFound] = useState<string[] | null>(null);
+  const [findStatus, setFindStatus] = useState<string | null>(null);
+  const [findError, setFindError] = useState<string | null>(null);
 
   const loadBalance = useCallback(async () => {
     try {
@@ -47,6 +52,36 @@ export function Home() {
     go({ name: "circle", address });
   };
 
+  const findCircles = async () => {
+    if (!creditApi) return;
+    setFinding(true);
+    setFindError(null);
+    setFindStatus(null);
+    setFound(null);
+    try {
+      const existing = new Set(circles.map((item) => item.address));
+      const verified = await discoverVerifiedCircles(creditApi, (addr) => readCircle(config, addr), existing);
+      if (verified.length === 0) {
+        setFindStatus(t.findNone);
+      } else {
+        setFound(verified);
+      }
+    } catch {
+      setFindError(t.findFailed);
+    } finally {
+      setFinding(false);
+    }
+  };
+
+  const addFoundCircles = async () => {
+    if (!found || found.length === 0) return;
+    for (const address of found) {
+      await rememberCircle(address, "");
+    }
+    setFindStatus(t.foundAdded.replace("{count}", String(found.length)));
+    setFound(null);
+  };
+
   return (
     <Screen>
       <Heading>{t.title}</Heading>
@@ -62,6 +97,29 @@ export function Home() {
       {circles.map((saved) => (
         <CircleRow key={saved.address} saved={saved} onPress={() => go({ name: "circle", address: saved.address })} />
       ))}
+
+      {creditApi && (
+        <>
+          <Button label={finding ? t.findingCircles : t.findCircles} variant="outline" onPress={() => void findCircles()} busy={finding} />
+          {found && found.length > 0 && (
+            <Card>
+              <Text style={s.body}>{t.foundCircles.replace("{count}", String(found.length))}</Text>
+              {found.map((addr) => (
+                <Text key={addr} style={[s.small, { fontFamily: MONO, marginTop: space.xs }]}>
+                  {t.unnamed.replace("{short}", shortAddress(addr))}
+                </Text>
+              ))}
+              <Button label={t.addFoundCircles.replace("{count}", String(found.length))} onPress={() => void addFoundCircles()} />
+            </Card>
+          )}
+          {findStatus && <Text style={[s.muted, { marginTop: space.sm }]}>{findStatus}</Text>}
+          {findError && (
+            <Text accessibilityRole="alert" style={s.error}>
+              {findError}
+            </Text>
+          )}
+        </>
+      )}
 
       <Button label={t.create} onPress={() => go({ name: "create" })} />
       <Button label={t.record} variant="outline" onPress={() => go({ name: "record" })} />
