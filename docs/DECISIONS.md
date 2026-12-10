@@ -2,6 +2,14 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-10: Local-only payment reminders with zero new dependencies
+
+- Status: accepted
+- Context: most missed Ajo payments are forgotten rather than refused. A reminder 24 hours and 1 hour before `dueAt` prevents accidental collateral loss without requiring any backend server or push tokens.
+- Options: (a) run a server push service (violates no-personal-data / no-server rule); (b) schedule local-only reminders from pure contract state (`dueAt` and `owesThisRound`) through a pluggable `ReminderBackend` adapter.
+- Decision: implement pure reminder planning in `lib/reminders.ts` (24h and 1h before `dueAt` for active circles where the member still owes; rounds shorter than 1 hour such as 5-minute testnet circles get no reminder). Store reminder preference (`unset | enabled | declined`) locally in AsyncStorage; prompt once after the member's first join with an explanation, respect refusal without prompting again, and provide a toggle in My record. Provide a zero-dependency local `ReminderBackend` (Web Notifications API on web, graceful no-op fallback where native notification plugins are not installed).
+- Consequences: no server, no push tokens, no new dependencies; native Expo Notifications can be plugged into `ReminderBackend` without changing scheduling logic or tests.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted
