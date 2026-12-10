@@ -16,13 +16,14 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 | Screen | What it shows | What the member can do | Reads | Writes | M |
 | --- | --- | --- | --- | --- | --- |
 | Welcome | What KoloCred is, an example savings record, how a circle works, privacy | nothing yet (example only) | | | M0 |
-| Set up | Whether this phone has a KoloCred account | create an account on testnet, funded by Friendbot | RPC account entry | | M3 |
+| Set up | Whether this phone has a KoloCred account | create an account on testnet (funded by Friendbot), or restore an existing account from a 24-word SEP-5 recovery phrase | RPC account entry | | M3 |
 | My circles | Each circle saved on this phone: its name, contribution, round `r of n` or "Forming" or "Finished", and whether this member has paid this round | open a circle; create a circle; open a circle by its address or share link | `circle.config`, `status`, `round`, `paid` for each saved circle | | M3 |
 | Create circle | Form: name, contribution, members' addresses in payout order (this member first by default), round length, late period | create; then share the circle's link with the members | | `factory.create_circle` | M3 |
 | Join | The circle's rules: contribution, collateral (one contribution), number of rounds, this member's turn, round length and late period, who has joined | join and pay the collateral | `circle.config`, `status`, `member` for each member | `circle.join` | M3 |
 | Circle detail | Round timeline (paid on time, late, missed per member and round), who receives the pot this round and when, pot so far, this member's collateral and any debt, the share link | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
 | Contribute | The amount, the round, whether it is on time or late now, the member's balance | confirm and pay | `circle.due_at`, `closes_at`, the asset's `balance` | `circle.contribute` | M3 |
-| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
+| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents); open Back up key | `record.summary`, `record.outcome` | | M3 |
+| Back up key | After the phone's lock check, the 24-word SEP-5 recovery phrase (`m/44'/148'/0'`) — or the secret key for legacy random-key accounts — cleared immediately on leaving or backgrounding | confirm three words (or last 4 characters for legacy keys) to mark the key backed up | secure store (locked) | secure store (backed-up flag) | M3 |
 | Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
 | Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
 | Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
