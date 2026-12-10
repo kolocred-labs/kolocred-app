@@ -173,7 +173,13 @@
       "due": "Not paid yet"
     },
     "turnYou": "Round {round}: you receive the pot",
-    "loading": "Reading the circle from the network…"
+    "loading": "Reading the circle from the network…",
+    "pastRounds": "Past rounds",
+    "pastRoundsCount": "{count} finished rounds",
+    "showPastRounds": "Show past rounds",
+    "hidePastRounds": "Hide past rounds",
+    "pastRoundRecipient": "Round {round}: {who} received the pot",
+    "pastRoundRecipientYou": "Round {round}: you received the pot"
   },
   "nav": {
     "back": "Back"

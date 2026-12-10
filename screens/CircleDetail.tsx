@@ -6,7 +6,7 @@ import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
 import { Button, Card, Field, Heading, MONO, Screen, TxLine, useStyles } from "@/components/ui";
-import { contributionCard, owesThisRound, phase, recipient } from "@/lib/circle";
+import { contributionCard, owesThisRound, pastRounds, phase, recipient, type Outcome } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { shareLink } from "@/lib/saved-circles";
 import { assetCode, closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
@@ -32,6 +32,7 @@ export function CircleDetail({ address }: { address: string }) {
   const [name, setName] = useState<string | null>(null);
   const shownName = name ?? saved?.name ?? "";
   const [now, setNow] = useState(nowSecs());
+  const [pastOpen, setPastOpen] = useState<boolean | null>(null);
 
   // Opening a circle keeps it on this phone, so it shows in My circles.
   useEffect(() => {
@@ -62,6 +63,9 @@ export function CircleDetail({ address }: { address: string }) {
   const current = phase(circle, now);
   const label = (member: string) => (member === me ? t.you : shortAddress(member));
   const rows = contributionCard(circle, paid).map((row) => ({ label: label(row.member), cells: row.cells, highlight: row.member === me }));
+  const history = pastRounds(circle, paid);
+  const showPast = pastOpen ?? history.length <= 3;
+  const outcomeStyle = (outcome: Outcome) => (outcome === "on_time" ? s.ok : outcome === "late" ? s.waiting : s.error);
 
   const act = async (send: Parameters<typeof tx.run>[0]) => {
     const done = await tx.run(send);
@@ -118,6 +122,33 @@ export function CircleDetail({ address }: { address: string }) {
           <Text style={s.body}>{t.collateral.replace("{amount}", money(mine.collateral))}</Text>
           {mine.debt > 0n && <Text style={s.error}>{t.debt.replace("{amount}", money(mine.debt))}</Text>}
           {mine.claimable > 0n && <Text style={s.ok}>{t.claimable.replace("{amount}", money(mine.claimable))}</Text>}
+        </Card>
+      )}
+
+      {history.length > 0 && (
+        <Card label={t.pastRounds}>
+          <Text style={s.small}>{t.pastRounds}</Text>
+          <Text style={s.muted}>{t.pastRoundsCount.replace("{count}", String(history.length))}</Text>
+          <Button
+            label={showPast ? t.hidePastRounds : t.showPastRounds}
+            variant="outline"
+            onPress={() => setPastOpen(!showPast)}
+          />
+          {showPast &&
+            history.map((item) => (
+              <View key={item.round} style={{ marginTop: space.md }}>
+                <Text style={[s.body, { fontWeight: "600" }]}>
+                  {item.recipient === me
+                    ? t.pastRoundRecipientYou.replace("{round}", String(item.round))
+                    : t.pastRoundRecipient.replace("{round}", String(item.round)).replace("{who}", label(item.recipient))}
+                </Text>
+                {item.outcomes.map(({ member, outcome }) => (
+                  <Text key={member} style={s.small}>
+                    {label(member)} · <Text style={outcomeStyle(outcome)}>{t.status[outcome]}</Text>
+                  </Text>
+                ))}
+              </View>
+            ))}
         </Card>
       )}
 
