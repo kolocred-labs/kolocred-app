@@ -175,6 +175,12 @@ export class CreditApi {
     return toConsent(raw);
   }
 
+  /** Revokes an active consent by id using the member's SEP-10 session. */
+  async revoke(id: string): Promise<Consent> {
+    const raw = await this.request<RawConsent>(`/consents/${encodeURIComponent(id)}`, { method: "DELETE" });
+    return toConsent(raw);
+  }
+
   async accessLog(): Promise<AccessEntry[]> {
     const body = await this.request<{ entries: AccessEntry[] }>(`/members/${encodeURIComponent(this.signer.address)}/access-log`);
     return body.entries;

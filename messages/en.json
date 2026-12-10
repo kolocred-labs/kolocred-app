@@ -298,7 +298,13 @@
     "invalidLender": "Enter the lender's Stellar address (G…).",
     "invalidDays": "Enter a number of days from 1 to 365.",
     "log": "Who read my record",
-    "revokeNote": "Taking access back early is coming in a later version."
+    "revoke": "Revoke access",
+    "revokeConfirm": "Take back access from {lender}? They will no longer be able to read your savings record.",
+    "revokeYes": "Yes, revoke access",
+    "revokeCancel": "Cancel",
+    "revokedDone": "Access taken back.",
+    "alreadyRevoked": "This access was already taken back.",
+    "notFound": "This access record could not be found."
   },
   "log": {
     "title": "Who read my record",

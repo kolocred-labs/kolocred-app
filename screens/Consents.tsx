@@ -16,7 +16,12 @@ const DAY_MS = 86_400_000;
 
 function failureText(error: unknown): string {
   if (error instanceof KeyUnavailableError) return messages.keys.cancelled;
-  if (error instanceof CreditApiError) return error.code === "UNREACHABLE" ? t.unreachable : error.message;
+  if (error instanceof CreditApiError) {
+    if (error.code === "UNREACHABLE") return t.unreachable;
+    if (error.code === "ALREADY_REVOKED") return t.alreadyRevoked;
+    if (error.code === "NOT_FOUND") return t.notFound;
+    return error.message;
+  }
   return t.unreachable;
 }
 
@@ -30,6 +35,9 @@ export function Consents() {
   const [days, setDays] = useState("30");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [revokingId, setRevokingId] = useState<string | null>(null);
+  const [revokedDone, setRevokedDone] = useState(false);
   // The screen's clock: when it opened, for the expiry and for what is still active.
   const [openedAt] = useState(() => Date.now());
 
@@ -62,6 +70,7 @@ export function Consents() {
     if (!validDays) return setError(t.invalidDays);
     setBusy(true);
     setDone(false);
+    setRevokedDone(false);
     setError(null);
     try {
       await creditApi.grant(lender.trim(), expiresAt);
@@ -72,6 +81,24 @@ export function Consents() {
       setError(failureText(failure));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const revoke = async (consent: Consent) => {
+    if (!creditApi) return;
+    setRevokingId(consent.id);
+    setDone(false);
+    setRevokedDone(false);
+    setError(null);
+    try {
+      await creditApi.revoke(consent.id);
+      setConfirmingId(null);
+      setRevokedDone(true);
+      await load();
+    } catch (failure) {
+      setError(failureText(failure));
+    } finally {
+      setRevokingId(null);
     }
   };
 
@@ -92,13 +119,36 @@ export function Consents() {
             {t.active}
           </Text>
           {consents && active.length === 0 && <Text style={s.muted}>{t.none}</Text>}
-          {active.map((consent) => (
-            <Card key={consent.id}>
-              <Text style={[s.body, { fontFamily: MONO }]}>{shortAddress(consent.lender)}</Text>
-              <Text style={s.ok}>{t.until.replace("{date}", day(consent.expiresAt))}</Text>
-            </Card>
-          ))}
-          {active.length > 0 && <Text style={[s.small, { marginTop: space.sm }]}>{t.revokeNote}</Text>}
+          {active.map((consent) => {
+            const lenderShort = shortAddress(consent.lender);
+            const isConfirming = confirmingId === consent.id;
+            const isRevoking = revokingId === consent.id;
+            return (
+              <Card key={consent.id}>
+                <Text style={[s.body, { fontFamily: MONO }]}>{lenderShort}</Text>
+                <Text style={s.ok}>{t.until.replace("{date}", day(consent.expiresAt))}</Text>
+                {!isConfirming ? (
+                  <Button
+                    label={t.revoke}
+                    variant="outline"
+                    onPress={() => {
+                      setConfirmingId(consent.id);
+                      setError(null);
+                      setRevokedDone(false);
+                    }}
+                    disabled={revokingId !== null}
+                  />
+                ) : (
+                  <View style={{ marginTop: space.md }}>
+                    <Text style={s.body}>{t.revokeConfirm.replace("{lender}", lenderShort)}</Text>
+                    <Button label={t.revokeYes} variant="danger" onPress={() => void revoke(consent)} busy={isRevoking} />
+                    <Button label={t.revokeCancel} variant="outline" onPress={() => setConfirmingId(null)} disabled={isRevoking} />
+                  </View>
+                )}
+              </Card>
+            );
+          })}
+          {revokedDone && <Text style={[s.ok, { marginTop: space.sm }]}>{t.revokedDone}</Text>}
 
           <Text accessibilityRole="header" style={s.h2}>
             {t.grantTitle}
