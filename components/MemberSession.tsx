@@ -9,7 +9,9 @@ import { CreditApi, readCreditApiUrl } from "@/lib/credit-api";
 import { createMemberKey, loadMemberSigner, type MemberSigner } from "@/lib/keys";
 import { platformKeyStore } from "@/lib/keystore";
 import { forgetCircle, listCircles, saveCircle, type SavedCircle, type TextStore } from "@/lib/saved-circles";
-import { appConfig, fundTestnetAccount, type NetworkConfig } from "@/lib/stellar";
+import { appConfig, fundTestnetAccount, nowSecs, readCircle, type NetworkConfig } from "@/lib/stellar";
+import { createLocalReminderBackend, loadReminderPreference, saveReminderPreference, syncReminders, type CircleReminderInput, type ReminderPreference } from "@/lib/reminders";
+import messages from "@/messages/en.json";
 
 export type Session =
   | { status: "loading" }
@@ -27,6 +29,9 @@ interface SessionContext {
   forget: (address: string) => Promise<void>;
   /** `null` when this build has no credit API configured. */
   creditApi: CreditApi | null;
+  reminderPref: ReminderPreference;
+  setReminderPreference: (pref: ReminderPreference) => Promise<void>;
+  rescheduleReminders: () => Promise<void>;
 }
 
 const Context = createContext<SessionContext | null>(null);
@@ -38,6 +43,17 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
   const store = useMemo(() => platformKeyStore(), []);
   const [session, setSession] = useState<Session>(config.contracts ? { status: "loading" } : { status: "unconfigured" });
   const [circles, setCircles] = useState<SavedCircle[]>([]);
+  const [reminderPref, setReminderPrefState] = useState<ReminderPreference>("unset");
+  const reminderBackend = useMemo(
+    () =>
+      createLocalReminderBackend((item) => ({
+        title: item.kind === "day_before" ? messages.reminders.dayBeforeTitle : messages.reminders.hourBeforeTitle,
+        body: (item.kind === "day_before" ? messages.reminders.dayBeforeBody : messages.reminders.hourBeforeBody)
+          .replace("{round}", String(item.round))
+          .replace("{circle}", item.circleName),
+      })),
+    [],
+  );
 
   useEffect(() => {
     if (!config.contracts) return;
@@ -51,6 +67,11 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
     listCircles(circleStore)
       .then((list) => {
         if (current) setCircles(list);
+      })
+      .catch(() => undefined);
+    loadReminderPreference(circleStore)
+      .then((pref) => {
+        if (current) setReminderPrefState(pref);
       })
       .catch(() => undefined);
     return () => {
@@ -79,9 +100,49 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
   const signer = session.status === "ready" ? session.signer : null;
   const creditApi = useMemo(() => (apiUrl && signer ? new CreditApi(apiUrl, signer, config.passphrase) : null), [apiUrl, signer, config]);
 
+  const rescheduleReminders = useCallback(async () => {
+    if (!signer) return;
+    if (reminderPref !== "enabled") {
+      await syncReminders(reminderBackend, reminderPref, [], signer.address, nowSecs());
+      return;
+    }
+    const inputs: CircleReminderInput[] = [];
+    for (const saved of circles) {
+      try {
+        const circle = await readCircle(config, saved.address);
+        inputs.push({ circle, name: saved.name || saved.address.slice(0, 6) });
+      } catch {
+        // Unreachable circles are skipped and retried on the next reschedule.
+      }
+    }
+    await syncReminders(reminderBackend, reminderPref, inputs, signer.address, nowSecs());
+  }, [signer, reminderPref, reminderBackend, circles, config]);
+
+  const setReminderPreference = useCallback(async (pref: ReminderPreference) => {
+    const saved = await saveReminderPreference(circleStore, pref);
+    setReminderPrefState(saved);
+  }, []);
+
+  useEffect(() => {
+    if (signer && reminderPref === "enabled") {
+      void rescheduleReminders();
+    }
+  }, [signer, reminderPref, circles, rescheduleReminders]);
+
   const value = useMemo(
-    () => ({ config, session, createAccount, circles, rememberCircle, forget, creditApi }),
-    [config, session, createAccount, circles, rememberCircle, forget, creditApi],
+    () => ({
+      config,
+      session,
+      createAccount,
+      circles,
+      rememberCircle,
+      forget,
+      creditApi,
+      reminderPref,
+      setReminderPreference,
+      rescheduleReminders,
+    }),
+    [config, session, createAccount, circles, rememberCircle, forget, creditApi, reminderPref, setReminderPreference, rescheduleReminders],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

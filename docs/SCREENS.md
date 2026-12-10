@@ -25,7 +25,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 | My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
 | Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
 | Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
-| Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
+| Reminder | Local notifications 1 day and 1 hour before `dueAt` for active circles where this member still owes (rounds shorter than 1 hour get no reminder; no server or push tokens) | enable or decline after first join; toggle on/off in My savings record | `circle` state (`dueAt`, `owesThisRound`) | local notification schedule & preference | M3 |
 
 ## Shared behaviour
 

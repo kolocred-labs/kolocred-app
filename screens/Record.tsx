@@ -21,7 +21,7 @@ interface CircleLine {
 export function Record() {
   const { s, p } = useStyles();
   const styles = makeStyles(p);
-  const { config, signer, circles } = useReadyMember();
+  const { config, signer, circles, reminderPref, setReminderPreference } = useReadyMember();
   const { back, go } = useNavigation();
   const [summary, setSummary] = useState<RecordSummary | null>(null);
   const [lines, setLines] = useState<CircleLine[]>([]);
@@ -100,6 +100,19 @@ export function Record() {
           </Card>
         </>
       )}
+
+      <Card label={messages.reminders.title}>
+        <Text style={[s.body, { fontWeight: "600" }]}>{messages.reminders.title}</Text>
+        <Text style={[s.muted, { marginTop: space.xs }]}>
+          {reminderPref === "enabled" ? messages.reminders.enabledState : messages.reminders.declinedState}
+        </Text>
+        <Text style={[s.small, { marginTop: space.xs }]}>{messages.reminders.shortRoundNote}</Text>
+        <Button
+          label={reminderPref === "enabled" ? messages.reminders.disable : messages.reminders.enable}
+          variant="outline"
+          onPress={() => void setReminderPreference(reminderPref === "enabled" ? "declined" : "enabled")}
+        />
+      </Card>
 
       <Button label={t.share} onPress={() => go({ name: "consents" })} />
     </Screen>
