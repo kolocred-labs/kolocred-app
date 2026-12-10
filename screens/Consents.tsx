@@ -84,9 +84,14 @@ export function Consents() {
       <Heading>{t.title}</Heading>
       <Text style={s.lead}>{t.lead}</Text>
 
-      {!creditApi && <Text style={[s.muted, { marginTop: space.lg }]}>{t.noApi}</Text>}
+      {signer.canSignMessage === false && (
+        <Text accessibilityRole="alert" style={[s.muted, { marginTop: space.lg }]}>
+          {t.walletNoSep53}
+        </Text>
+      )}
+      {signer.canSignMessage !== false && !creditApi && <Text style={[s.muted, { marginTop: space.lg }]}>{t.noApi}</Text>}
 
-      {creditApi && (
+      {signer.canSignMessage !== false && creditApi && (
         <>
           <Text accessibilityRole="header" style={s.h2}>
             {t.active}
