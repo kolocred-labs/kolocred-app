@@ -2,6 +2,14 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-10: External wallet signing via Freighter (web) and SEP-7 links
+
+- Status: accepted
+- Context: some members already keep their funds in a Stellar wallet app (such as Freighter on web or LOBSTR/Solar on mobile) and do not want a second secret key generated on the device.
+- Options: (a) add a third-party wallet-kit dependency; (b) talk directly to Freighter's browser extension API on web and build standard SEP-7 `web+stellar:tx` URIs for mobile wallets with zero new dependencies.
+- Decision: support an external wallet `MemberSigner` in `lib/wallet.ts` storing only the member's public `G…` address in app storage (never creating or storing a secret key). On web, Freighter is supported via `window.freighterApi`; on phones (and as a fallback), `signTransaction` builds a SEP-7 `web+stellar:tx` URI, opens it via `Linking.openURL`, and accepts the signed transaction XDR via callback or paste. For consents (SEP-53), `MemberSigner.canSignMessage` indicates whether the wallet can sign arbitrary messages; if not, Lender access explains that message signing is unavailable for that wallet.
+- Consequences: zero new dependencies and zero key-handling libraries added; wallet members can join, contribute, close rounds and withdraw without KoloCred ever holding a secret key.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted
