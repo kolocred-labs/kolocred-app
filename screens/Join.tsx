@@ -9,12 +9,12 @@ import { formatAmount, shortAddress } from "@/lib/format";
 import { assetCode, joinCircle, readBalance } from "@/lib/stellar";
 import { span } from "@/lib/time";
 import { fontSize, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.join;
+import { useMessages } from "@/components/I18nProvider";
 
 export function Join({ address }: { address: string }) {
   const { s, p } = useStyles();
+  const messages = useMessages();
+  const t = messages.join;
   const styles = makeStyles(p);
   const { config, signer, circles, rememberCircle } = useReadyMember();
   const { back, replace } = useNavigation();

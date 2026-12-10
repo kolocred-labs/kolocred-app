@@ -8,9 +8,7 @@ import { formatAmount, parseAmount } from "@/lib/format";
 import { createCircle, isAccountId } from "@/lib/stellar";
 import { toSeconds, type TimeUnit } from "@/lib/time";
 import { fontSize, minTouch, radius, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.create;
+import { useMessages } from "@/components/I18nProvider";
 const UNITS: TimeUnit[] = ["minutes", "hours", "days"];
 
 /** The member list from the text field: one address per line, blank lines ignored. */
@@ -28,6 +26,7 @@ function readMembers(text: string): { members: string[] } | { badLine: number } 
 
 export function Create() {
   const { s, p } = useStyles();
+  const t = useMessages().create;
   const styles = makeStyles(p);
   const { config, signer, rememberCircle } = useReadyMember();
   const { back, replace } = useNavigation();
@@ -104,6 +103,7 @@ export function Create() {
 
 function Duration(props: { label: string; value: string; onChange: (value: string) => void; unit: TimeUnit; onUnit: (unit: TimeUnit) => void }) {
   const { p } = useStyles();
+  const t = useMessages().create;
   const styles = makeStyles(p);
   return (
     <View>

@@ -6,12 +6,11 @@ import { Button, Card, Heading, MONO, MONO_SEMIBOLD, Screen, useStyles } from "@
 import type { Cell } from "@/lib/circle";
 import { formatAmount } from "@/lib/format";
 import { fontSize, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.welcome;
+import { useMessages } from "@/components/I18nProvider";
 
 export function Welcome() {
   const { s, p } = useStyles();
+  const t = useMessages().welcome;
   const styles = makeStyles(p);
   const { session, config } = useMember();
   const code = config.asset.code;
@@ -35,7 +34,7 @@ export function Welcome() {
           <Text style={[s.small, s.mono]}>{t.exampleRound}</Text>
           <Text style={styles.turn}>{t.exampleTurn}</Text>
         </View>
-        <ContributionCard rows={t.exampleMembers.map((member) => ({ label: member.name, cells: member.rounds as Cell[], highlight: member.name === "You" }))} />
+        <ContributionCard rows={t.exampleMembers.map((member, index) => ({ label: member.name, cells: member.rounds as Cell[], highlight: index === 0 }))} />
         <View style={styles.divider} />
         <Text style={s.small}>{t.exampleSavedLabel}</Text>
         <Text style={styles.figure}>{formatAmount(BigInt(t.exampleSaved), code)}</Text>

@@ -2,6 +2,7 @@ import { IBMPlexMono_400Regular, IBMPlexMono_600SemiBold, useFonts } from "@expo
 import { StatusBar } from "expo-status-bar";
 import { Platform, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { I18nProvider } from "@/components/I18nProvider";
 import { MemberSessionProvider, useMember } from "@/components/MemberSession";
 import { NavigationProvider, useNavigation, type Route } from "@/components/Navigation";
 import { Screen } from "@/components/ui";
@@ -78,9 +79,11 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      <MemberSessionProvider>
-        <Start />
-      </MemberSessionProvider>
+      <I18nProvider>
+        <MemberSessionProvider>
+          <Start />
+        </MemberSessionProvider>
+      </I18nProvider>
     </SafeAreaProvider>
   );
 }

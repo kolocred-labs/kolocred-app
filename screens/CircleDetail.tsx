@@ -12,9 +12,7 @@ import { shareLink } from "@/lib/saved-circles";
 import { assetCode, closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
 import { span, when } from "@/lib/time";
 import { space } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.circle;
+import { useMessages } from "@/components/I18nProvider";
 
 /** The web preview's own address, for share links; phones share the address alone. */
 function webUrl(): string | undefined {
@@ -23,6 +21,8 @@ function webUrl(): string | undefined {
 
 export function CircleDetail({ address }: { address: string }) {
   const { s } = useStyles();
+  const messages = useMessages();
+  const t = messages.circle;
   const { config, signer, circles, rememberCircle, forget } = useReadyMember();
   const { back, go } = useNavigation();
   const { loaded, error, reload } = useCircle(address);

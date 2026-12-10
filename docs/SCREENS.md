@@ -22,7 +22,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 | Join | The circle's rules: contribution, collateral (one contribution), number of rounds, this member's turn, round length and late period, who has joined | join and pay the collateral | `circle.config`, `status`, `member` for each member | `circle.join` | M3 |
 | Circle detail | Round timeline (paid on time, late, missed per member and round), who receives the pot this round and when, pot so far, this member's collateral and any debt, the share link | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
 | Contribute | The amount, the round, whether it is on time or late now, the member's balance | confirm and pay | `circle.due_at`, `closes_at`, the asset's `balance` | `circle.contribute` | M3 |
-| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
+| My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, each saved circle's rounds, and the language picker | share with a lender (opens Consents); choose app language (System default, English, Yoruba, Nigerian Pidgin) | `record.summary`, `record.outcome` | local language preference | M3 |
 | Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
 | Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
 | Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
@@ -34,6 +34,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 - **Times** are shown in the phone's time zone, with the time left: "Due Friday 14:00 (in 2 days)". A round shows "On time until …", then "Late until …", then "Closed".
 - **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
 - **Testnet** is the only network until the mainnet milestone; a banner on every screen says so.
+- **Languages.** Defaults to the device language (English, Yoruba `yo`, or Nigerian Pidgin `pcm`), with an override in My savings record. Amounts, addresses, and the signed SEP-53 consent text always stay in English.
 - **No personal data.** The app never asks for a name, phone number or document. Circle names are kept on the phone only.
 - **Every write** is simulated first; a contract error is shown with its message below, never as a code alone. A write shows its state: preparing, waiting for the phone's lock, sent, confirmed.
 - **Circles on this phone.** The app keeps the address and name of each circle the member created, joined or opened. Nothing else knows the name. A circle is opened from its share link (`?circle=C…` on the web) or by pasting its address.

@@ -7,7 +7,7 @@ import { StatusIcon } from "@/components/StatusIcon";
 import { useStyles } from "@/components/ui";
 import type { Cell } from "@/lib/circle";
 import { fontSize, radius, space, statusStyle, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { useMessages } from "@/components/I18nProvider";
 
 const BOX = 36;
 
@@ -21,7 +21,7 @@ export interface CardRow {
 export function ContributionCard({ rows, currentRound }: { rows: CardRow[]; currentRound?: number }) {
   const { p } = useStyles();
   const styles = makeStyles(p);
-  const words = messages.circle.status;
+  const words = useMessages().circle.status;
   return (
     <View>
       {rows.map((row) => (

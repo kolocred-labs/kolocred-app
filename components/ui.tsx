@@ -19,7 +19,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { TxState } from "@/lib/stellar";
 import { fontSize, minTouch, paletteFor, radius, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { useMessages } from "@/components/I18nProvider";
 
 /** IBM Plex Mono, bundled and loaded in App.tsx before the first screen. */
 export const MONO = "IBMPlexMono_400Regular";
@@ -92,6 +92,7 @@ export function useStyles(): { s: Styles; p: Palette } {
 /** A screen: safe area, testnet banner, scrolling content and an optional back link. */
 export function Screen({ children, onBack }: { children: React.ReactNode; onBack?: () => void }) {
   const { s } = useStyles();
+  const messages = useMessages();
   return (
     <SafeAreaView style={s.screen} edges={["top", "left", "right"]}>
       <Text accessibilityRole="alert" style={s.banner}>
@@ -168,6 +169,7 @@ export function Field({ label, hint, ...input }: { label: string; hint?: string 
 /** One line for a transaction in progress, done, or failed. */
 export function TxLine({ state, error, done }: { state: TxState | null; error: string | null; done?: string }) {
   const { s } = useStyles();
+  const messages = useMessages();
   if (error) {
     return (
       <Text accessibilityRole="alert" style={s.error}>
