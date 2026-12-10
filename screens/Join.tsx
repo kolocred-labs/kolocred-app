@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useReadyMember } from "@/components/MemberSession";
+import { QrScanner } from "@/components/QrScanner";
 import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
@@ -21,6 +22,7 @@ export function Join({ address }: { address: string }) {
   const { loaded, error } = useCircle(address, false);
   const tx = useTx();
   const [balance, setBalance] = useState<bigint | null>(null);
+  const [scanning, setScanning] = useState(false);
   const circle = loaded?.circle;
   const saved = circles.find((item) => item.address === address);
   const name = saved?.name || shortAddress(address);
@@ -78,6 +80,16 @@ export function Join({ address }: { address: string }) {
       {balance !== null && <Text style={s.muted}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
       <Button label={t.confirm.replace("{amount}", amount)} onPress={() => void join()} busy={tx.busy} disabled={turn === 0 || circle.status !== "forming"} />
       <TxLine state={tx.state} error={tx.error} done={t.done} />
+      {!scanning && <Button label={messages.qr.scan} variant="outline" onPress={() => setScanning(true)} />}
+      {scanning && (
+        <QrScanner
+          onScanned={(scannedAddress) => {
+            setScanning(false);
+            replace({ name: "join", address: scannedAddress });
+          }}
+          onCancel={() => setScanning(false)}
+        />
+      )}
     </Screen>
   );
 }

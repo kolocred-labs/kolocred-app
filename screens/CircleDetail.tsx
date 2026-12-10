@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { ContributionCard } from "@/components/ContributionCard";
+import { QrCode } from "@/components/QrCode";
 import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
@@ -32,6 +33,7 @@ export function CircleDetail({ address }: { address: string }) {
   const [name, setName] = useState<string | null>(null);
   const shownName = name ?? saved?.name ?? "";
   const [now, setNow] = useState(nowSecs());
+  const [showQr, setShowQr] = useState(false);
 
   // Opening a circle keeps it on this phone, so it shows in My circles.
   useEffect(() => {
@@ -146,6 +148,8 @@ export function CircleDetail({ address }: { address: string }) {
           {shareLink(address, webUrl())}
         </Text>
         <Text style={[s.small, { marginTop: space.sm }]}>{t.shareHint}</Text>
+        <Button label={showQr ? messages.qr.hide : messages.qr.show} variant="outline" onPress={() => setShowQr((open) => !open)} />
+        {showQr && <QrCode value={shareLink(address, webUrl())} label={messages.qr.imageLabel} />}
       </Card>
 
       <View>

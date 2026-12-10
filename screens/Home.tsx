@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { useReadyMember } from "@/components/MemberSession";
+import { QrScanner } from "@/components/QrScanner";
 import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
 import { usePoll } from "@/components/usePoll";
@@ -21,6 +22,7 @@ export function Home() {
   const [balance, setBalance] = useState<bigint | null>(null);
   const [link, setLink] = useState("");
   const [linkError, setLinkError] = useState<string | null>(null);
+  const [scanning, setScanning] = useState(false);
 
   const loadBalance = useCallback(async () => {
     try {
@@ -69,6 +71,16 @@ export function Home() {
 
       <Field label={t.openLabel} hint={t.openHint} value={link} onChangeText={setLink} autoCapitalize="none" onSubmitEditing={open} />
       <Button label={t.open} variant="outline" onPress={open} disabled={!link.trim()} />
+      {!scanning && <Button label={messages.qr.scan} variant="outline" onPress={() => setScanning(true)} />}
+      {scanning && (
+        <QrScanner
+          onScanned={(scannedAddress) => {
+            setScanning(false);
+            go({ name: "join", address: scannedAddress });
+          }}
+          onCancel={() => setScanning(false)}
+        />
+      )}
       {linkError && (
         <Text accessibilityRole="alert" style={s.error}>
           {linkError}
