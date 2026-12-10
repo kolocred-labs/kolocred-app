@@ -39,6 +39,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 - **Circles on this phone.** The app keeps the address and name of each circle the member created, joined or opened. Nothing else knows the name. A circle is opened from its share link (`?circle=C…` on the web) or by pasting its address.
 - **Refresh.** An open circle re-reads its state every 10 seconds while the app is in the foreground.
 - **Credit API not set.** When `EXPO_PUBLIC_CREDIT_API_URL` is empty or the API cannot be reached, Consents and Who read my record say so; circles and the record keep working.
+- **Screen component tests.** The money screens (Join, Contribute, Circle detail) are covered by Vitest component tests mocked at the `lib/stellar.ts` boundary so no network calls occur.
 
 ## Contract error messages
 
