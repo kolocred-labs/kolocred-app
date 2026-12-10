@@ -6,7 +6,7 @@ import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
 import { Button, Card, Heading, MONO_SEMIBOLD, Screen, TxLine, useStyles } from "@/components/ui";
 import { phase } from "@/lib/circle";
-import { formatAmount } from "@/lib/format";
+import { formatAccessibleAmount, formatAmount } from "@/lib/format";
 import { assetCode, contribute, nowSecs, readBalance } from "@/lib/stellar";
 import { when } from "@/lib/time";
 import { fontSize, space } from "@/lib/theme";
@@ -49,11 +49,11 @@ export function Contribute({ address }: { address: string }) {
       <Heading>{t.title.replace("{round}", String(circle.round))}</Heading>
       <Card>
         <Text style={s.small}>{t.amount}</Text>
-        <Text style={{ color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure }}>{amount}</Text>
+        <Text accessibilityLabel={formatAccessibleAmount(circle.contribution, code)} style={{ color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure }}>{amount}</Text>
         {current.kind === "on_time" && <Text style={s.ok}>{t.onTime.replace("{time}", when(current.until, now))}</Text>}
         {current.kind === "late" && <Text style={s.waiting}>{t.late.replace("{time}", when(current.until, now))}</Text>}
         {!open && <Text style={s.error}>{t.closed}</Text>}
-        {balance !== null && <Text style={[s.muted, { marginTop: space.md }]}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
+        {balance !== null && <Text accessibilityLabel={t.balance.replace("{amount}", formatAccessibleAmount(balance, code))} style={[s.muted, { marginTop: space.md }]}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
       </Card>
       {!paid && (
         <Button

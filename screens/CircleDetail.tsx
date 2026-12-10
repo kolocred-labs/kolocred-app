@@ -7,7 +7,7 @@ import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
 import { Button, Card, Field, Heading, MONO, Screen, TxLine, useStyles } from "@/components/ui";
 import { contributionCard, owesThisRound, phase, recipient } from "@/lib/circle";
-import { formatAmount, shortAddress } from "@/lib/format";
+import { formatAccessibleAmount, formatAmount, shortAddress } from "@/lib/format";
 import { shareLink } from "@/lib/saved-circles";
 import { assetCode, closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
 import { span, when } from "@/lib/time";
@@ -56,6 +56,7 @@ export function CircleDetail({ address }: { address: string }) {
   const { circle, paid } = loaded;
   const code = assetCode(config, circle.asset);
   const money = (amount: bigint) => formatAmount(amount, code);
+  const spokenMoney = (amount: bigint) => formatAccessibleAmount(amount, code);
   const me = signer.address;
   const isMember = circle.members.includes(me);
   const mine = circle.joined.get(me);
@@ -84,7 +85,7 @@ export function CircleDetail({ address }: { address: string }) {
             <Text style={[s.body, { fontWeight: "600" }]}>{recipient(circle, circle.round) === me
                 ? t.turnYou.replace("{round}", String(circle.round))
                 : t.turn.replace("{round}", String(circle.round)).replace("{who}", label(recipient(circle, circle.round) ?? ""))}</Text>
-            <Text style={s.muted}>{t.pot.replace("{amount}", money(circle.pot))}</Text>
+            <Text accessibilityLabel={t.pot.replace("{amount}", spokenMoney(circle.pot))} style={s.muted}>{t.pot.replace("{amount}", money(circle.pot))}</Text>
             {current.kind === "on_time" && <Text style={s.ok}>{t.onTimeUntil.replace("{time}", when(current.until, now))}</Text>}
             {current.kind === "late" && <Text style={s.waiting}>{t.lateUntil.replace("{time}", when(current.until, now))}</Text>}
             {current.kind === "closable" && <Text style={s.waiting}>{t.closable}</Text>}
@@ -115,9 +116,9 @@ export function CircleDetail({ address }: { address: string }) {
       {mine && (
         <Card label={t.yourMoney}>
           <Text style={s.small}>{t.yourMoney}</Text>
-          <Text style={s.body}>{t.collateral.replace("{amount}", money(mine.collateral))}</Text>
-          {mine.debt > 0n && <Text style={s.error}>{t.debt.replace("{amount}", money(mine.debt))}</Text>}
-          {mine.claimable > 0n && <Text style={s.ok}>{t.claimable.replace("{amount}", money(mine.claimable))}</Text>}
+          <Text accessibilityLabel={t.collateral.replace("{amount}", spokenMoney(mine.collateral))} style={s.body}>{t.collateral.replace("{amount}", money(mine.collateral))}</Text>
+          {mine.debt > 0n && <Text accessibilityLabel={t.debt.replace("{amount}", spokenMoney(mine.debt))} style={s.error}>{t.debt.replace("{amount}", money(mine.debt))}</Text>}
+          {mine.claimable > 0n && <Text accessibilityLabel={t.claimable.replace("{amount}", spokenMoney(mine.claimable))} style={s.ok}>{t.claimable.replace("{amount}", money(mine.claimable))}</Text>}
         </Card>
       )}
 

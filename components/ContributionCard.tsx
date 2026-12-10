@@ -26,7 +26,7 @@ export function ContributionCard({ rows, currentRound }: { rows: CardRow[]; curr
     <View>
       {rows.map((row) => (
         <View key={row.label} style={styles.row}>
-          <Text numberOfLines={1} style={[styles.name, row.highlight && styles.highlight]}>
+          <Text style={[styles.name, row.highlight && styles.highlight]}>
             {row.label}
           </Text>
           <View style={styles.boxes}>
@@ -64,8 +64,8 @@ export function ContributionCard({ rows, currentRound }: { rows: CardRow[]; curr
 
 function makeStyles(p: Palette) {
   return StyleSheet.create({
-    row: { alignItems: "center", flexDirection: "row", marginBottom: space.sm },
-    name: { color: p.ink, fontSize: fontSize.body, width: 104 },
+    row: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: space.xs, marginBottom: space.sm },
+    name: { color: p.ink, flexShrink: 1, fontSize: fontSize.body, minWidth: 88 },
     highlight: { color: p.indigo, fontWeight: "600" },
     boxes: { flex: 1, flexDirection: "row", flexWrap: "wrap", gap: space.xs },
     box: { alignItems: "center", borderRadius: radius.box, borderWidth: 2, height: BOX, justifyContent: "center", width: BOX },

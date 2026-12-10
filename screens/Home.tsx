@@ -6,7 +6,7 @@ import { useCircle } from "@/components/useCircle";
 import { usePoll } from "@/components/usePoll";
 import { Button, Card, Field, Heading, MONO, Screen, useStyles } from "@/components/ui";
 import { owesThisRound, recipient } from "@/lib/circle";
-import { formatAmount, shortAddress } from "@/lib/format";
+import { formatAccessibleAmount, formatAmount, shortAddress } from "@/lib/format";
 import { circleFromLink, type SavedCircle } from "@/lib/saved-circles";
 import { assetCode, readBalance } from "@/lib/stellar";
 import { fontSize, minTouch, space, type Palette } from "@/lib/theme";
@@ -55,7 +55,7 @@ export function Home() {
         <Text selectable style={[s.body, s.mono]}>
           {signer.address}
         </Text>
-        {balance !== null && <Text style={[s.muted, { marginTop: space.sm }]}>{t.balance.replace("{amount}", formatAmount(balance, config.asset.code))}</Text>}
+        {balance !== null && <Text accessibilityLabel={t.balance.replace("{amount}", formatAccessibleAmount(balance, config.asset.code))} style={[s.muted, { marginTop: space.sm }]}>{t.balance.replace("{amount}", formatAmount(balance, config.asset.code))}</Text>}
       </Card>
 
       {circles.length === 0 && <Text style={[s.muted, { marginTop: space.xl }]}>{t.empty}</Text>}
@@ -101,7 +101,7 @@ function CircleRow({ saved, onPress }: { saved: SavedCircle; onPress: () => void
   }
 
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={name} onPress={onPress} style={styles.row}>
+    <Pressable accessibilityRole="button" accessibilityLabel={[name, line, state].filter(Boolean).join(", ")} onPress={onPress} style={styles.row}>
       <Text style={styles.name}>{name}</Text>
       <Text style={[s.small, { fontFamily: MONO }]}>{shortAddress(saved.address)}</Text>
       {circle && <Text style={s.muted}>{line}</Text>}

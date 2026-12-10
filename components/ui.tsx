@@ -40,7 +40,7 @@ function makeStyles(p: Palette, gutter: number) {
       textAlign: "center",
     },
     content: { alignSelf: "center", maxWidth: 640, paddingHorizontal: gutter, paddingVertical: space.xl, width: "100%" },
-    back: { alignSelf: "flex-start", justifyContent: "center", marginBottom: space.sm, minHeight: minTouch },
+    back: { alignSelf: "flex-start", justifyContent: "center", marginBottom: space.sm, minHeight: minTouch, minWidth: minTouch, paddingRight: space.sm },
     backText: { color: p.indigo, fontSize: fontSize.body, fontWeight: "600" },
     h1: { color: p.ink, fontSize: fontSize.h1, fontWeight: "600", lineHeight: fontSize.h1 * 1.2 },
     h2: { color: p.ink, fontSize: fontSize.h2, fontWeight: "600", marginBottom: space.md, marginTop: space.xxl },
@@ -52,11 +52,11 @@ function makeStyles(p: Palette, gutter: number) {
     card: { backgroundColor: p.card, borderColor: p.line, borderRadius: radius.card, borderWidth: 1, marginTop: space.xl, padding: space.lg },
     button: { alignItems: "center", borderRadius: radius.card, justifyContent: "center", marginTop: space.md, minHeight: minTouch, paddingHorizontal: space.lg, paddingVertical: space.sm },
     primary: { backgroundColor: p.button },
-    primaryText: { color: p.onButton, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
+    primaryText: { color: p.onButton, flexShrink: 1, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
     outline: { borderColor: p.line, borderWidth: 1 },
-    outlineText: { color: p.ink, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
+    outlineText: { color: p.ink, flexShrink: 1, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
     danger: { borderColor: p.red, borderWidth: 1 },
-    dangerText: { color: p.red, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
+    dangerText: { color: p.red, flexShrink: 1, fontSize: fontSize.body, fontWeight: "600", textAlign: "center" },
     disabled: { opacity: 0.5 },
     label: { color: p.ink, fontSize: fontSize.body, fontWeight: "600", marginTop: space.lg },
     input: {
@@ -99,7 +99,7 @@ export function Screen({ children, onBack }: { children: React.ReactNode; onBack
       </Text>
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         {onBack && (
-          <Pressable accessibilityRole="button" onPress={onBack} style={s.back}>
+          <Pressable accessibilityRole="button" accessibilityLabel={messages.nav.back} onPress={onBack} style={s.back}>
             <Text style={s.backText}>{messages.nav.back}</Text>
           </Pressable>
         )}
@@ -160,7 +160,7 @@ export function Field({ label, hint, ...input }: { label: string; hint?: string 
     <View>
       <Text style={s.label}>{label}</Text>
       {hint && <Text style={s.small}>{hint}</Text>}
-      <TextInput accessibilityLabel={label} placeholderTextColor={p.muted} style={s.input} autoCorrect={false} {...input} />
+      <TextInput accessibilityLabel={label} accessibilityHint={hint} placeholderTextColor={p.muted} style={s.input} autoCorrect={false} {...input} />
     </View>
   );
 }

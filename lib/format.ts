@@ -57,3 +57,14 @@ export function shortAddress(address: string): string {
   if (!/^[GC][A-Z2-7]{55}$/.test(address)) return address;
   return `${address.slice(0, 4)}…${address.slice(-4)}`;
 }
+
+/**
+ * Formats an amount for screen readers (TalkBack / VoiceOver) with its asset
+ * code, dropping redundant `.00` on whole numbers so `500000000n` reads as
+ * `"50 XLM"` while `125000000n` reads as `"12.50 USDC"`.
+ */
+export function formatAccessibleAmount(amount: bigint, code: string, decimals: number = STELLAR_DECIMALS): string {
+  const formatted = formatAmount(amount, undefined, decimals);
+  const spoken = formatted.endsWith(".00") ? formatted.slice(0, -3) : formatted;
+  return `${spoken} ${code}`;
+}

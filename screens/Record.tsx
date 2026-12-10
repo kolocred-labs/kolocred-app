@@ -5,7 +5,7 @@ import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { Button, Card, Heading, MONO_SEMIBOLD, Screen, useStyles } from "@/components/ui";
 import { contributionCard } from "@/lib/circle";
-import { formatAmount, shortAddress } from "@/lib/format";
+import { formatAccessibleAmount, formatAmount, shortAddress } from "@/lib/format";
 import { readCircle, readPaid, readSummary, type RecordSummary } from "@/lib/stellar";
 import { fontSize, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
@@ -71,15 +71,15 @@ export function Record() {
         <Card>
           <View style={styles.figures}>
             {figures.map(([label, value, color]) => (
-              <View key={label} style={styles.figureBox}>
+              <View key={label} accessible accessibilityLabel={`${label}: ${value}`} style={styles.figureBox}>
                 <Text style={[styles.figure, { color }]}>{value}</Text>
-                <Text style={s.small}>{label}</Text>
+                <Text style={[s.small, { textAlign: "center" }]}>{label}</Text>
               </View>
             ))}
           </View>
           <View style={styles.divider} />
           <Text style={s.small}>{t.saved}</Text>
-          <Text style={styles.saved}>{formatAmount(summary.saved, config.asset.code)}</Text>
+          <Text accessibilityLabel={`${t.saved}: ${formatAccessibleAmount(summary.saved, config.asset.code)}`} style={styles.saved}>{formatAmount(summary.saved, config.asset.code)}</Text>
           <Text style={s.body}>
             {t.completed}: {summary.circlesCompleted}
           </Text>
@@ -108,8 +108,8 @@ export function Record() {
 
 function makeStyles(p: Palette) {
   return StyleSheet.create({
-    figures: { flexDirection: "row", justifyContent: "space-between" },
-    figureBox: { alignItems: "center", flex: 1 },
+    figures: { flexDirection: "row", flexWrap: "wrap", gap: space.md, justifyContent: "space-between" },
+    figureBox: { alignItems: "center", flexGrow: 1, minWidth: 88 },
     figure: { fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure },
     divider: { backgroundColor: p.line, height: 1, marginVertical: space.lg },
     saved: { color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.h1, marginBottom: space.sm },

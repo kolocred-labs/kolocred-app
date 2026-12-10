@@ -5,7 +5,7 @@ import { useNavigation } from "@/components/Navigation";
 import { useCircle } from "@/components/useCircle";
 import { useTx } from "@/components/useTx";
 import { Button, Card, Heading, Screen, TxLine, useStyles } from "@/components/ui";
-import { formatAmount, shortAddress } from "@/lib/format";
+import { formatAccessibleAmount, formatAmount, shortAddress } from "@/lib/format";
 import { assetCode, joinCircle, readBalance } from "@/lib/stellar";
 import { span } from "@/lib/time";
 import { fontSize, space, type Palette } from "@/lib/theme";
@@ -41,6 +41,7 @@ export function Join({ address }: { address: string }) {
 
   const code = assetCode(config, circle.asset);
   const amount = formatAmount(circle.contribution, code);
+  const spokenAmount = formatAccessibleAmount(circle.contribution, code);
   const turn = circle.members.indexOf(signer.address) + 1;
   const rows: [string, string][] = [
     [t.contribution, amount],
@@ -65,8 +66,8 @@ export function Join({ address }: { address: string }) {
       <Text style={s.lead}>{t.lead}</Text>
       <Card>
         {rows.map(([label, value]) => (
-          <View key={label} style={styles.row}>
-            <Text style={s.muted}>{label}</Text>
+          <View key={label} accessible accessibilityLabel={`${label}: ${value === amount ? spokenAmount : value}`} style={styles.row}>
+            <Text style={[s.muted, styles.rowLabel]}>{label}</Text>
             <Text style={styles.value}>{value}</Text>
           </View>
         ))}
@@ -75,7 +76,7 @@ export function Join({ address }: { address: string }) {
       <Text style={[s.body, { marginTop: space.lg }]}>
         {t.members}: {circle.joined.size} / {circle.members.length}
       </Text>
-      {balance !== null && <Text style={s.muted}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
+      {balance !== null && <Text accessibilityLabel={t.balance.replace("{amount}", formatAccessibleAmount(balance, code))} style={s.muted}>{t.balance.replace("{amount}", formatAmount(balance, code))}</Text>}
       <Button label={t.confirm.replace("{amount}", amount)} onPress={() => void join()} busy={tx.busy} disabled={turn === 0 || circle.status !== "forming"} />
       <TxLine state={tx.state} error={tx.error} done={t.done} />
     </Screen>
@@ -84,7 +85,8 @@ export function Join({ address }: { address: string }) {
 
 function makeStyles(p: Palette) {
   return StyleSheet.create({
-    row: { flexDirection: "row", justifyContent: "space-between", paddingVertical: space.xs },
-    value: { color: p.ink, fontSize: fontSize.body, fontWeight: "600" },
+    row: { flexDirection: "row", flexWrap: "wrap", gap: space.xs, justifyContent: "space-between", paddingVertical: space.xs },
+    rowLabel: { flexShrink: 1 },
+    value: { color: p.ink, flexShrink: 1, fontSize: fontSize.body, fontWeight: "600" },
   });
 }
