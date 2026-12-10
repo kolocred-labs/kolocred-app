@@ -1,7 +1,7 @@
 import { Keypair, Networks, WebAuth } from "@stellar/stellar-sdk";
 import { Buffer } from "buffer";
 import { describe, expect, it } from "vitest";
-import { CreditApi, CreditApiError, consentMessage, isActive, newNonce, readCreditApiUrl, rfc3339, type Consent } from "@/lib/credit-api";
+import { CreditApi, CreditApiError, consentMessage, discoverVerifiedCircles, isActive, newNonce, readCreditApiUrl, rfc3339, type Consent } from "@/lib/credit-api";
 import { createMemberKey, loadMemberSigner, sep53Digest, type KeyStore, type MemberSigner } from "@/lib/keys";
 
 const PASSPHRASE = Networks.TESTNET;
@@ -54,6 +54,7 @@ function fakeApi(account: string) {
     }
     if (path === "/consents") return json(200, { consents: [] });
     if (path === `/members/${account}/access-log`) return json(200, { entries: [{ id: 1, lender: LENDER, route: "summary", allowed: false, reason: "NO_CONSENT", at: "2026-12-05T00:00:00Z" }] });
+    if (path === `/members/${account}/circles`) return json(200, { circles: ["CCIRCLE_VALID_1", "CCIRCLE_BAD_DEPLOYMENT", "CCIRCLE_ALREADY_SAVED", "CCIRCLE_VALID_1"] });
     return json(404, { error: { code: "NOT_FOUND", message: "Unknown route" } });
   };
   return { calls, fetcher };
@@ -123,5 +124,25 @@ describe("CreditApi", () => {
     const error = await new CreditApi("https://api.test", signer, PASSPHRASE, offline).consents().catch((e: unknown) => e);
     expect(error).toBeInstanceOf(CreditApiError);
     expect(error).toMatchObject({ code: "UNREACHABLE" });
+  });
+});
+
+describe("discoverVerifiedCircles", () => {
+  it("fetches indexed circles, verifies each via readCircle, skips invalid and already-saved ones", async () => {
+    const signer = await member();
+    const api = fakeApi(signer.address);
+    const client = new CreditApi("https://api.test", signer, PASSPHRASE, api.fetcher);
+    const checked: string[] = [];
+    const verified = await discoverVerifiedCircles(
+      client,
+      async (address) => {
+        checked.push(address);
+        if (address === "CCIRCLE_BAD_DEPLOYMENT") throw new Error("NotACircleError");
+        return { address };
+      },
+      new Set(["CCIRCLE_ALREADY_SAVED"]),
+    );
+    expect(checked).toEqual(["CCIRCLE_VALID_1", "CCIRCLE_BAD_DEPLOYMENT"]);
+    expect(verified).toEqual(["CCIRCLE_VALID_1"]);
   });
 });

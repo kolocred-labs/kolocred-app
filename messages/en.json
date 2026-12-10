@@ -213,7 +213,14 @@
     "owe": "You have not paid this round",
     "turn": "Your turn to receive the pot",
     "loadFailed": "Could not load this circle. Pull to try again.",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "findCircles": "Find my circles",
+    "findingCircles": "Checking your circles on chain…",
+    "foundCircles": "Found {count} circle(s) for your address.",
+    "addFoundCircles": "Add all ({count})",
+    "foundAdded": "Added {count} circle(s) to this phone.",
+    "findNone": "No new circles found for your address.",
+    "findFailed": "Could not check the credit API right now. Try again later."
   },
   "create": {
     "title": "Create a circle",

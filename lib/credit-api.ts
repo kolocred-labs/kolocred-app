@@ -179,4 +179,38 @@ export class CreditApi {
     const body = await this.request<{ entries: AccessEntry[] }>(`/members/${encodeURIComponent(this.signer.address)}/access-log`);
     return body.entries;
   }
+
+  /** Lists circle contract addresses indexed for this member by the credit API. */
+  async memberCircles(): Promise<string[]> {
+    const body = await this.request<{ circles: (string | { address: string })[] }>(
+      `/members/${encodeURIComponent(this.signer.address)}/circles`,
+    );
+    return body.circles
+      .map((item) => (typeof item === "string" ? item : item.address))
+      .filter((addr): addr is string => typeof addr === "string" && addr.length > 0);
+  }
+}
+
+/**
+ * Queries the credit API for the member's circles, skips any already saved on
+ * this phone, and verifies each candidate with `verify` (i.e. `readCircle`) so
+ * a bad API answer can never add a contract from another deployment.
+ */
+export async function discoverVerifiedCircles(
+  api: Pick<CreditApi, "memberCircles">,
+  verify: (address: string) => Promise<unknown>,
+  existingAddresses: ReadonlySet<string>,
+): Promise<string[]> {
+  const raw = await api.memberCircles();
+  const candidates = Array.from(new Set(raw)).filter((addr) => !existingAddresses.has(addr));
+  const verified: string[] = [];
+  for (const address of candidates) {
+    try {
+      await verify(address);
+      verified.push(address);
+    } catch {
+      // Skip contracts that fail readCircle or belong to another deployment.
+    }
+  }
+  return verified;
 }
