@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-10: SEP-5 24-word key backup and legacy random-key recovery path
+
+- Status: accepted
+- Context: losing or resetting a phone previously lost the member's Stellar account, collateral and savings record. New accounts need a standard recovery phrase, while existing accounts created with `Keypair.random()` have no phrase.
+- Decision: newly created accounts generate a 24-word BIP-39 mnemonic derived via SEP-5 (`m/44'/148'/0'`, SLIP-0010 Ed25519) using a zero-dependency pure-TypeScript implementation (`lib/sep5.ts`, `lib/bip39-words.ts`), stored in the phone's locked secure store alongside the secret. Back up key unlocks only after the phone's screen lock, clears material immediately on unmount or backgrounding, and requires confirming three words before marking backed up. Existing accounts created from a random key have no mnemonic, so Back up key shows their Stellar secret key (`S…`) behind the same lock check and screenshot/background protections, requiring confirmation of the last four characters.
+- Consequences: zero new dependencies, full SEP-5 compatibility across Stellar wallets, and a safe backup path for both new and legacy accounts.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted

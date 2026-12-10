@@ -15,7 +15,8 @@ export type Route =
   | { name: "contribute"; address: string }
   | { name: "record" }
   | { name: "consents" }
-  | { name: "log" };
+  | { name: "log" }
+  | { name: "backup" };
 
 interface NavigationContext {
   route: Route;

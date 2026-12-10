@@ -21,7 +21,7 @@ interface CircleLine {
 export function Record() {
   const { s, p } = useStyles();
   const styles = makeStyles(p);
-  const { config, signer, circles } = useReadyMember();
+  const { config, signer, circles, backedUp } = useReadyMember();
   const { back, go } = useNavigation();
   const [summary, setSummary] = useState<RecordSummary | null>(null);
   const [lines, setLines] = useState<CircleLine[]>([]);
@@ -102,6 +102,7 @@ export function Record() {
       )}
 
       <Button label={t.share} onPress={() => go({ name: "consents" })} />
+      <Button label={backedUp ? t.backupDone : t.backup} variant="outline" onPress={() => go({ name: "backup" })} />
     </Screen>
   );
 }

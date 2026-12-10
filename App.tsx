@@ -7,6 +7,7 @@ import { NavigationProvider, useNavigation, type Route } from "@/components/Navi
 import { Screen } from "@/components/ui";
 import { circleFromLink } from "@/lib/saved-circles";
 import { AccessLog } from "@/screens/AccessLog";
+import { Backup } from "@/screens/Backup";
 import { CircleDetail } from "@/screens/CircleDetail";
 import { Consents } from "@/screens/Consents";
 import { Contribute } from "@/screens/Contribute";
@@ -50,6 +51,8 @@ function Screens() {
       return ready ? <Consents /> : <Welcome />;
     case "log":
       return ready ? <AccessLog /> : <Welcome />;
+    case "backup":
+      return ready ? <Backup /> : <Welcome />;
     default:
       return <Welcome />;
   }

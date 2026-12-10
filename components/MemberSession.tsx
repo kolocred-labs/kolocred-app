@@ -6,10 +6,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { CreditApi, readCreditApiUrl } from "@/lib/credit-api";
-import { createMemberKey, loadMemberSigner, type MemberSigner } from "@/lib/keys";
+import { createMemberKey, loadMemberSigner, readBackupMaterial, restoreMemberKey, type BackupMaterial, type MemberSigner } from "@/lib/keys";
 import { platformKeyStore } from "@/lib/keystore";
 import { forgetCircle, listCircles, saveCircle, type SavedCircle, type TextStore } from "@/lib/saved-circles";
-import { appConfig, fundTestnetAccount, type NetworkConfig } from "@/lib/stellar";
+import { accountExists, appConfig, fundTestnetAccount, type NetworkConfig } from "@/lib/stellar";
 
 export type Session =
   | { status: "loading" }
@@ -22,6 +22,11 @@ interface SessionContext {
   session: Session;
   /** Makes the key, funds the testnet account and signs the member in. */
   createAccount: () => Promise<void>;
+  /** Restores an existing account from a 24-word SEP-5 recovery phrase. */
+  restoreAccount: (phrase: string) => Promise<void>;
+  backedUp: boolean;
+  readBackup: () => Promise<BackupMaterial>;
+  confirmBackedUp: () => Promise<void>;
   circles: SavedCircle[];
   rememberCircle: (address: string, name: string) => Promise<void>;
   forget: (address: string) => Promise<void>;
@@ -38,6 +43,7 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
   const store = useMemo(() => platformKeyStore(), []);
   const [session, setSession] = useState<Session>(config.contracts ? { status: "loading" } : { status: "unconfigured" });
   const [circles, setCircles] = useState<SavedCircle[]>([]);
+  const [backedUp, setBackedUp] = useState(false);
 
   useEffect(() => {
     if (!config.contracts) return;
@@ -53,6 +59,11 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
         if (current) setCircles(list);
       })
       .catch(() => undefined);
+    if (store.readBackedUp) {
+      store.readBackedUp().then((done) => {
+        if (current) setBackedUp(done);
+      }).catch(() => undefined);
+    }
     return () => {
       current = false;
     };
@@ -68,6 +79,24 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
     setSession({ status: "ready", signer });
   }, [config, store]);
 
+  const restoreAccount = useCallback(
+    async (phrase: string) => {
+      await restoreMemberKey(store, phrase, (address) => accountExists(config, address));
+      const signer = await loadMemberSigner(store, config.passphrase);
+      if (!signer) throw new Error("The restored key was not saved");
+      setBackedUp(true);
+      setSession({ status: "ready", signer });
+    },
+    [config, store],
+  );
+
+  const readBackup = useCallback(() => readBackupMaterial(store), [store]);
+
+  const confirmBackedUp = useCallback(async () => {
+    if (store.markBackedUp) await store.markBackedUp();
+    setBackedUp(true);
+  }, [store]);
+
   const rememberCircle = useCallback(async (address: string, name: string) => {
     setCircles(await saveCircle(circleStore, address, name));
   }, []);
@@ -80,8 +109,8 @@ export function MemberSessionProvider({ children }: { children: React.ReactNode 
   const creditApi = useMemo(() => (apiUrl && signer ? new CreditApi(apiUrl, signer, config.passphrase) : null), [apiUrl, signer, config]);
 
   const value = useMemo(
-    () => ({ config, session, createAccount, circles, rememberCircle, forget, creditApi }),
-    [config, session, createAccount, circles, rememberCircle, forget, creditApi],
+    () => ({ config, session, createAccount, restoreAccount, backedUp, readBackup, confirmBackedUp, circles, rememberCircle, forget, creditApi }),
+    [config, session, createAccount, restoreAccount, backedUp, readBackup, confirmBackedUp, circles, rememberCircle, forget, creditApi],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
