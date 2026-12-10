@@ -7,6 +7,7 @@ import {
   dueAt,
   owesThisRound,
   paidKey,
+  pastRounds,
   phase,
   recipient,
   roundsSoFar,
@@ -149,5 +150,69 @@ describe("helpers", () => {
     expect(owesThisRound(circle, "GSTRANGER")).toBe(false);
     expect(recipient(circle, 1)).toBe(A);
     expect(recipient(circle, 4)).toBeNull();
+  });
+});
+
+describe("pastRounds", () => {
+  it("returns no past rounds for forming circles or round 1", () => {
+    const forming = decodeCircle(CIRCLE, storage({ Status: ["Forming"], Round: 0, StartedAt: undefined }));
+    const round1 = decodeCircle(CIRCLE, storage({ Status: ["Active"], Round: 1 }));
+    expect(pastRounds(forming, new Map())).toEqual([]);
+    expect(pastRounds(round1, new Map())).toEqual([]);
+  });
+
+  it("returns finished rounds newest-first with recipient and every member's outcome", () => {
+    const circle = decodeCircle(CIRCLE, storage({ Status: ["Active"], Round: 3 }));
+    const paid = new Map<string, Outcome>([
+      [paidKey(A, 1), "on_time"],
+      [paidKey(C, 1), "late"],
+      [paidKey(A, 2), "on_time"],
+      [paidKey(B, 2), "on_time"],
+      [paidKey(C, 2), "on_time"],
+    ]);
+    expect(pastRounds(circle, paid)).toEqual([
+      {
+        round: 2,
+        recipient: B,
+        outcomes: [
+          { member: A, outcome: "on_time" },
+          { member: B, outcome: "on_time" },
+          { member: C, outcome: "on_time" },
+        ],
+      },
+      {
+        round: 1,
+        recipient: A,
+        outcomes: [
+          { member: A, outcome: "on_time" },
+          { member: B, outcome: "missed" },
+          { member: C, outcome: "late" },
+        ],
+      },
+    ]);
+  });
+
+  it("includes the final round once a 20-member circle is finished", () => {
+    const members = Array.from({ length: 20 }, (_, i) => `G${String(i).padStart(55, "A")}`);
+    const joined = Object.fromEntries(members.map((m) => [m, memberState(20)]));
+    const circle = decodeCircle(
+      CIRCLE,
+      storage({
+        Config: { asset: "CDLZ", contribution: 100n, grace_secs: 60n, members, organizer: members[0], round_secs: 180n },
+        JoinedCount: 20,
+        Members: joined,
+        Round: 20,
+        Status: ["Finished"],
+      }),
+    );
+    const paid = new Map<string, Outcome>([[paidKey(members[0]!, 20), "on_time"]]);
+    const history = pastRounds(circle, paid);
+    expect(history).toHaveLength(20);
+    expect(history[0]?.round).toBe(20);
+    expect(history[0]?.recipient).toBe(members[19]);
+    expect(history[0]?.outcomes[0]).toEqual({ member: members[0], outcome: "on_time" });
+    expect(history[0]?.outcomes[1]).toEqual({ member: members[1], outcome: "missed" });
+    // 20 members * 20 rounds = 400 Paid keys -> 2 batched getLedgerEntries requests (200/request <= 3).
+    expect(Math.ceil((members.length * roundsSoFar(circle).length) / 200)).toBeLessThanOrEqual(3);
   });
 });

@@ -207,3 +207,33 @@ export function owesThisRound(circle: CircleState, member: string): boolean {
 export function recipient(circle: CircleState, round: number): string | null {
   return circle.members[round - 1] ?? null;
 }
+
+/** One finished round's pot recipient and every member's outcome. */
+export interface PastRound {
+  round: number;
+  recipient: string;
+  outcomes: { member: string; outcome: Outcome }[];
+}
+
+/**
+ * Finished rounds in reverse chronological order (most recent first):
+ * who received each pot and each member's outcome (`on_time`, `late`, or `missed`).
+ */
+export function pastRounds(circle: CircleState, paid: ReadonlyMap<string, Outcome>): PastRound[] {
+  if (circle.status === "forming") return [];
+  const lastFinished = circle.status === "finished" ? Math.min(circle.round, circle.members.length) : Math.max(0, circle.round - 1);
+  const history: PastRound[] = [];
+  for (let round = lastFinished; round >= 1; round -= 1) {
+    const potRecipient = recipient(circle, round);
+    if (!potRecipient) continue;
+    history.push({
+      round,
+      recipient: potRecipient,
+      outcomes: circle.members.map((member) => ({
+        member,
+        outcome: paid.get(paidKey(member, round)) ?? "missed",
+      })),
+    });
+  }
+  return history;
+}
