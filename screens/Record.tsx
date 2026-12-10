@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useLocale } from "@/components/I18nProvider";
+import { LOCALE_CHOICES } from "@/lib/i18n";
 import { ContributionCard } from "@/components/ContributionCard";
 import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
@@ -7,10 +9,7 @@ import { Button, Card, Heading, MONO_SEMIBOLD, Screen, useStyles } from "@/compo
 import { contributionCard } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { readCircle, readPaid, readSummary, type RecordSummary } from "@/lib/stellar";
-import { fontSize, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.record;
+import { fontSize, minTouch, radius, space, type Palette } from "@/lib/theme";
 
 interface CircleLine {
   address: string;
@@ -20,6 +19,8 @@ interface CircleLine {
 
 export function Record() {
   const { s, p } = useStyles();
+  const { choice, messages, setChoice } = useLocale();
+  const t = messages.record;
   const styles = makeStyles(p);
   const { config, signer, circles } = useReadyMember();
   const { back, go } = useNavigation();
@@ -46,7 +47,7 @@ export function Record() {
       }
     }
     setLines(found);
-  }, [config, signer, circles]);
+  }, [config, signer, circles, messages.home.loadFailed]);
 
   useEffect(() => {
     // Reading the network is a call to an external system.
@@ -101,6 +102,31 @@ export function Record() {
         </>
       )}
 
+      <Card label={messages.language.title}>
+        <Text accessibilityRole="header" style={[s.body, { fontWeight: "600" }]}>
+          {messages.language.title}
+        </Text>
+        <View style={styles.langRow} accessibilityRole="radiogroup">
+          {LOCALE_CHOICES.map((opt) => {
+            const selected = opt === choice;
+            const label = messages.language[opt];
+            return (
+              <Pressable
+                key={opt}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                accessibilityLabel={label}
+                onPress={() => void setChoice(opt)}
+                style={[styles.langBtn, selected && styles.langBtnSelected]}
+              >
+                <Text style={[styles.langText, selected && styles.langTextSelected]}>{label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={[s.small, { marginTop: space.sm }]}>{messages.language.note}</Text>
+      </Card>
+
       <Button label={t.share} onPress={() => go({ name: "consents" })} />
     </Screen>
   );
@@ -113,5 +139,10 @@ function makeStyles(p: Palette) {
     figure: { fontFamily: MONO_SEMIBOLD, fontSize: fontSize.figure },
     divider: { backgroundColor: p.line, height: 1, marginVertical: space.lg },
     saved: { color: p.ink, fontFamily: MONO_SEMIBOLD, fontSize: fontSize.h1, marginBottom: space.sm },
+    langRow: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.sm },
+    langBtn: { alignItems: "center", borderColor: p.line, borderRadius: radius.control, borderWidth: 1, justifyContent: "center", minHeight: minTouch, paddingHorizontal: space.md, paddingVertical: space.xs },
+    langBtnSelected: { backgroundColor: p.button, borderColor: p.button },
+    langText: { color: p.ink, fontSize: fontSize.body },
+    langTextSelected: { color: p.onButton, fontWeight: "600" },
   });
 }

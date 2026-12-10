@@ -10,12 +10,12 @@ import { formatAmount } from "@/lib/format";
 import { assetCode, contribute, nowSecs, readBalance } from "@/lib/stellar";
 import { when } from "@/lib/time";
 import { fontSize, space } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.contribute;
+import { useMessages } from "@/components/I18nProvider";
 
 export function Contribute({ address }: { address: string }) {
   const { s, p } = useStyles();
+  const messages = useMessages();
+  const t = messages.contribute;
   const { config, signer } = useReadyMember();
   const { back } = useNavigation();
   const { loaded, error } = useCircle(address, false);

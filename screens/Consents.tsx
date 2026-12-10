@@ -9,19 +9,19 @@ import { KeyUnavailableError } from "@/lib/keys";
 import { isAccountId } from "@/lib/stellar";
 import { day } from "@/lib/time";
 import { space } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.consents;
+import { useMessages } from "@/components/I18nProvider";
 const DAY_MS = 86_400_000;
 
-function failureText(error: unknown): string {
-  if (error instanceof KeyUnavailableError) return messages.keys.cancelled;
-  if (error instanceof CreditApiError) return error.code === "UNREACHABLE" ? t.unreachable : error.message;
-  return t.unreachable;
+function failureText(error: unknown, cancelled: string, unreachable: string): string {
+  if (error instanceof KeyUnavailableError) return cancelled;
+  if (error instanceof CreditApiError) return error.code === "UNREACHABLE" ? unreachable : error.message;
+  return unreachable;
 }
 
 export function Consents() {
   const { s } = useStyles();
+  const messages = useMessages();
+  const t = messages.consents;
   const { config, signer, creditApi } = useReadyMember();
   const { back, go } = useNavigation();
   const [consents, setConsents] = useState<Consent[] | null>(null);
@@ -39,9 +39,9 @@ export function Consents() {
       setConsents(await creditApi.consents());
       setError(null);
     } catch (failure) {
-      setError(failureText(failure));
+      setError(failureText(failure, messages.keys.cancelled, t.unreachable));
     }
-  }, [creditApi]);
+  }, [creditApi, messages.keys.cancelled, t.unreachable]);
 
   useEffect(() => {
     // Reading the credit API is a call to an external system.
@@ -69,7 +69,7 @@ export function Consents() {
       setLender("");
       await load();
     } catch (failure) {
-      setError(failureText(failure));
+      setError(failureText(failure, messages.keys.cancelled, t.unreachable));
     } finally {
       setBusy(false);
     }

@@ -5,12 +5,12 @@ import { useNavigation } from "@/components/Navigation";
 import { Card, Heading, MONO, Screen, useStyles } from "@/components/ui";
 import { CreditApiError, type AccessEntry } from "@/lib/credit-api";
 import { shortAddress } from "@/lib/format";
-import messages from "@/messages/en.json";
-
-const t = messages.log;
+import { useMessages } from "@/components/I18nProvider";
 
 export function AccessLog() {
   const { s } = useStyles();
+  const messages = useMessages();
+  const t = messages.log;
   const { creditApi } = useReadyMember();
   const { back } = useNavigation();
   const [entries, setEntries] = useState<AccessEntry[] | null>(null);
@@ -21,7 +21,7 @@ export function AccessLog() {
     creditApi.accessLog().then(setEntries, (failure: unknown) =>
       setError(failure instanceof CreditApiError && failure.code !== "UNREACHABLE" ? failure.message : messages.consents.unreachable),
     );
-  }, [creditApi]);
+  }, [creditApi, messages.consents.unreachable]);
 
   return (
     <Screen onBack={back}>

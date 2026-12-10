@@ -10,12 +10,11 @@ import { formatAmount, shortAddress } from "@/lib/format";
 import { circleFromLink, type SavedCircle } from "@/lib/saved-circles";
 import { assetCode, readBalance } from "@/lib/stellar";
 import { fontSize, minTouch, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
-
-const t = messages.home;
+import { useMessages } from "@/components/I18nProvider";
 
 export function Home() {
   const { s } = useStyles();
+  const t = useMessages().home;
   const { config, signer, circles } = useReadyMember();
   const { go } = useNavigation();
   const [balance, setBalance] = useState<bigint | null>(null);
@@ -80,6 +79,7 @@ export function Home() {
 
 function CircleRow({ saved, onPress }: { saved: SavedCircle; onPress: () => void }) {
   const { s, p } = useStyles();
+  const t = useMessages().home;
   const styles = makeStyles(p);
   const { config, signer } = useReadyMember();
   const { loaded, error } = useCircle(saved.address, false);

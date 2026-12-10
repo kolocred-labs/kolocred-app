@@ -1,0 +1,326 @@
+{
+  "site": {
+    "name": "KoloCred",
+    "testnetBanner": "Testnet nìkan. A ṣì ń kọ́ KoloCred: kò sí owó gidi kankan tó ń lọ."
+  },
+  "welcome": {
+    "title": "Àjọ rẹ, lórí àkọsílẹ̀ tí àwọn ayánilówó lè gbẹ́kẹ̀lé",
+    "lead": "Fi owó pamọ́ pẹ̀lú àwọn ènìyàn tí o mọ̀, gẹ́gẹ́ bí o ti ń ṣe tẹ́lẹ̀: gbogbo ènìyàn ń san iye kan náà ní ìyípo kọ̀ọ̀kan, ẹnì kan sì ń gba owó àpapọ̀. KoloCred ń pa káàdì ìdáwó mọ́ fún ọ, ẹnikẹ́ni kò sì lè yí i padà lẹ́yìn náà. Nígbà tí o bá nílò àwìn, ìwọ lo máa yan ayánilówó tí ó lè rí i.",
+    "exampleLabel": "Àpẹẹrẹ àkọsílẹ̀ ìfowópamọ́",
+    "exampleCircle": "Àjọ Àwọn Obìnrin Ọjà",
+    "exampleCircleDetail": "Ọmọ ẹgbẹ́ 5, {amount} lọ́sọ̀ọ̀sẹ̀",
+    "exampleRound": "Ìyípo 4 nínú 5",
+    "exampleTurn": "Ada ló gba owó àpapọ̀ ní ìyípo yìí",
+    "exampleContribution": "100000000",
+    "exampleSaved": "1500000000",
+    "exampleSavedLabel": "Owó tí a fipamọ́ nínú àwọn àjọ",
+    "exampleMembers": [
+      {
+        "name": "Ìwọ",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "late",
+          "due"
+        ]
+      },
+      {
+        "name": "Ada",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Bisi",
+        "rounds": [
+          "on_time",
+          "missed",
+          "on_time",
+          "due"
+        ]
+      },
+      {
+        "name": "Chidi",
+        "rounds": [
+          "late",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Ngozi",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "due"
+        ]
+      }
+    ],
+    "exampleSummary": "San lásìkò ní ìyípo 14 nínú 15, àjọ 3 parí",
+    "exampleNote": "Àpẹẹrẹ nìyí. Àwọn àjọ yóò ṣiṣẹ́ nígbà tí àwọn àdéhùn KoloCred bá wà lórí testnet.",
+    "status": {
+      "on_time": "San lásìkò",
+      "late": "San pẹ́",
+      "missed": "Kò san",
+      "due": "Kò tíì san"
+    },
+    "stepsTitle": "Bí ó ṣe ń ṣiṣẹ́",
+    "steps": [
+      {
+        "title": "Bẹ̀rẹ̀ àjọ kan",
+        "body": "Pe ènìyàn 3 sí 20 pẹ̀lú àdírẹ́sì Stellar wọn, kí ẹ sì gbà lórí iye owó, ìtòlẹ́sẹẹsẹ ìsanwó àti bí ìyípo kọ̀ọ̀kan ṣe pẹ́ tó."
+      },
+      {
+        "title": "Gbogbo ènìyàn ń fi ìdáwó kan sílẹ̀",
+        "body": "Ọmọ ẹgbẹ́ kọ̀ọ̀kan ń san ìdáwó kan gẹ́gẹ́ bí ìdógò nígbà tí ó bá darapọ̀. Tí ẹnì kan bá pàdánù ìyípo kan, a ó yọ ọ́ nínú ìdógò rẹ̀, kí ẹni tí ó kan ṣì lè gba owó àpapọ̀."
+      },
+      {
+        "title": "Gbogbo ìsanwó ń lọ sórí àkọsílẹ̀ rẹ",
+        "body": "Lásìkò, pẹ́ tàbí kò san: ìyípo kọ̀ọ̀kan ni a kọ sórí àkọsílẹ̀ ìfowópamọ́ rẹ. A kò lè ṣàtúnṣe tàbí pa á rẹ́, kódà KoloCred kò lè ṣe bẹ́ẹ̀."
+      },
+      {
+        "title": "Ìwọ lo pinnu ẹni tí ó lè rí i",
+        "body": "Fún ayánilówó ní àṣẹ fún àkókò tí o bá yan, kí o sì gbà á padà nígbàkígbà. O lè rí gbogbo ìgbà tí ayánilówó wò ó."
+      }
+    ],
+    "privacyTitle": "Àwọn àlàyé rẹ wà lọ́dọ̀ rẹ",
+    "privacyBody": "KoloCred kì í béèrè fún orúkọ rẹ, nọ́ńbà fóònù tàbí káàdì ìdánimọ̀. Àkọsílẹ̀ náà ní àdírẹ́sì rẹ, iye owó àti bóyá o san lásìkò nìkan.",
+    "start": "Bẹ̀rẹ̀",
+    "open": "Ṣí àwọn àjọ mi",
+    "unconfigured": "Ìkọ́lé yìí kò tíì so pọ̀ mọ́ àwọn àdéhùn KoloCred. Fi àwọn contract id sínú .env (wo .env.example)."
+  },
+  "errors": {
+    "circle": {
+      "2": "O kò sí lórí àtòjọ ọmọ ẹgbẹ́ àjọ yìí. Sọ fún olùdarí láti pe àdírẹ́sì rẹ.",
+      "3": "O ti darapọ̀ mọ́ àjọ yìí tẹ́lẹ̀.",
+      "4": "Àjọ yìí ti bẹ̀rẹ̀ tẹ́lẹ̀, nítorí náà a kò lè darapọ̀ tàbí bẹ̀rẹ̀ rẹ̀ mọ́.",
+      "5": "Kì í ṣe gbogbo ènìyàn ló ti darapọ̀. Àjọ lè bẹ̀rẹ̀ nígbà tí gbogbo ọmọ ẹgbẹ́ bá ti san ìdógò wọn.",
+      "6": "O kì í ṣe ọmọ ẹgbẹ́ àjọ yìí.",
+      "7": "Àjọ yìí kò tíì bẹ̀rẹ̀. Olùdarí yóò bẹ̀rẹ̀ rẹ̀ nígbà tí gbogbo ènìyàn bá ti darapọ̀.",
+      "8": "O ti san fún ìyípo yìí tẹ́lẹ̀.",
+      "9": "Ìyípo yìí ti tì. A ó yọ ìsanwó tí o kò san kúrò nínú ìdógò rẹ.",
+      "10": "Ìyípo yìí ṣì ṣí sílẹ̀. A lè tì í lẹ́yìn tí àkókò ìsanwó pẹ́ bá parí.",
+      "11": "Àjọ yìí ti parí. O lè gba ohun tó kù nínú ìdógò rẹ padà.",
+      "12": "O lè gba owó padà nígbà tí ìyípo ìkẹyìn bá ti tì.",
+      "13": "Kò sí ohun tó kù fún ọ láti gbà padà nínú àjọ yìí."
+    },
+    "factory": {
+      "1": "Àjọ nílò ó kéré tán ọmọ ẹgbẹ́ 3.",
+      "2": "Àjọ kò lè ju ọmọ ẹgbẹ́ 20 lọ.",
+      "3": "Àdírẹ́sì kan náà wà ní àtòjọ ọmọ ẹgbẹ́ lẹ́ẹ̀mejì.",
+      "4": "Tẹ ìdáwó tí ó ju òdo lọ.",
+      "5": "Ìyípo gbọ́dọ̀ wà láàárín ìṣẹ́jú 1 sí ọjọ́ 90, pẹ̀lú àkókò ìsanwó pẹ́ tí ó kéré ju ìyípo lọ."
+    },
+    "fallback": "Nǹkan kan kò tọ́ (àṣìṣe {code}). Gbìyànjú lẹ́ẹ̀kan sí i; bí ó bá ń bá a lọ, sọ fún olùdarí àjọ."
+  },
+  "keys": {
+    "unlockPrompt": "Ṣí kọ́kọ́rọ́ KoloCred rẹ láti fọwọ́ sí",
+    "noLock": "Ṣètò ìtìpá ìbòjú (PIN, ìka tàbí ojú) lórí fóònù yìí kọ́kọ́. KoloCred ń pa kọ́kọ́rọ́ rẹ mọ́ lẹ́yìn rẹ̀.",
+    "cancelled": "A fagi lé ìfọwọ́sí, nítorí náà kò sí ohun tí a fi ránṣẹ́.",
+    "missing": "Kọ́kọ́rọ́ KoloCred rẹ kò sí lórí fóònù yìí mọ́."
+  },
+  "tx": {
+    "preparing": "Ń ṣàyẹ̀wò pẹ̀lú àdéhùn KoloCred…",
+    "signing": "Ṣí kọ́kọ́rọ́ rẹ láti fọwọ́ sí.",
+    "submitted": "A ti fi ránṣẹ́. Ń dúró de nẹ́tíwọ́ọ̀kì láti fìdí rẹ̀ múlẹ̀…",
+    "confirmed": "Ó ti parí.",
+    "failed": "Nẹ́tíwọ́ọ̀kì kò gba èyí. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i."
+  },
+  "circle": {
+    "units": "units",
+    "notACircle": "Èyí kì í ṣe àjọ KoloCred lórí nẹ́tíwọ́ọ̀kì yìí. Ṣàyẹ̀wò ìjápọ̀ tàbí àdírẹ́sì náà.",
+    "notEnough": "Owó rẹ kò tó láti san èyí. Fi owó kún àkáǹtì rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.",
+    "noTrustline": "Àkáǹtì rẹ kò tíì lè gba ohun-ìní àjọ yìí.",
+    "share": "Pín ìjápọ̀",
+    "shareHint": "Fi èyí ránṣẹ́ sí àwọn ọmọ ẹgbẹ́. Wọ́n yóò ṣí i nínú KoloCred láti darapọ̀.",
+    "rename": "Orúkọ lórí fóònù yìí",
+    "save": "Fi orúkọ pamọ́",
+    "forget": "Yọ kúrò lórí fóònù yìí",
+    "rules": "Àwọn òfin",
+    "rulesBody": "{amount} fún ìyípo kọ̀ọ̀kan, ìyípo {rounds}. Ìyípo ń gba {round}; ìsanwó pẹ́ wà fún {grace} lẹ́yìn àkókò ìsanwó kọ̀ọ̀kan.",
+    "organizer": "Olùdarí",
+    "you": "Ìwọ",
+    "card": "Káàdì ìdáwó",
+    "turn": "Ìyípo {round}: {who} ló gba owó àpapọ̀",
+    "pot": "Owó àpapọ̀ títí di ìsinsìnyí: {amount}",
+    "onTimeUntil": "Lásìkò títí di {time}",
+    "lateUntil": "Pẹ́ títí di {time}",
+    "closable": "Ìyípo yìí ti tì. Ẹnikẹ́ni lè tì í láti san owó àpapọ̀.",
+    "notStarted": "Ń dúró de gbogbo ènìyàn láti darapọ̀: {joined} nínú {of}.",
+    "finished": "Àjọ yìí ti parí.",
+    "yourMoney": "Owó rẹ nínú àjọ yìí",
+    "collateral": "Ìdógò: {amount}",
+    "debt": "Gbèsè láti àwọn ìyípo tí o kò san: {amount}",
+    "claimable": "Ṣetán láti gbà padà: {amount}",
+    "notMember": "O kò sí lórí àtòjọ ọmọ ẹgbẹ́ àjọ yìí.",
+    "join": "Darapọ̀ kí o sì san ìdógò",
+    "contribute": "San ìyípo yìí",
+    "start": "Bẹ̀rẹ̀ àjọ",
+    "startHint": "Gbogbo ènìyàn ti darapọ̀. Ìyípo 1 yóò bẹ̀rẹ̀ nígbà tí o bá bẹ̀rẹ̀ àjọ náà.",
+    "close": "Ti ìyípo náà",
+    "withdraw": "Gba {amount} padà",
+    "joined": "Ti darapọ̀",
+    "notJoined": "Kò tíì darapọ̀",
+    "status": {
+      "on_time": "San lásìkò",
+      "late": "San pẹ́",
+      "missed": "Kò san",
+      "due": "Kò tíì san"
+    },
+    "turnYou": "Ìyípo {round}: ìwọ lo gba owó àpapọ̀",
+    "loading": "Ń ka àjọ náà láti orí nẹ́tíwọ́ọ̀kì…"
+  },
+  "nav": {
+    "back": "Padà"
+  },
+  "setup": {
+    "title": "Ṣètò KoloCred lórí fóònù yìí",
+    "lead": "KoloCred ṣẹ̀dá àkáǹtì Stellar fún ọ lórí fóònù yìí. Kọ́kọ́rọ́ rẹ̀ dúró níbí, lẹ́yìn ìtìpá ìbòjú rẹ, a sì máa ń lò ó nígbà tí o bá fọwọ́ sí ìsanwó tàbí àṣẹ nìkan.",
+    "points": [
+      "A kì í béèrè fún orúkọ, nọ́ńbà fóònù tàbí káàdì ìdánimọ̀.",
+      "Testnet nìyí: àkáǹtì náà ń gba XLM ìdánwò ọ̀fẹ́ láti Friendbot láti dán àjọ wò.",
+      "Bí o bá pàdánù fóònù yìí, o pàdánù àkáǹtì yìí. Ìfipamọ́ kọ́kọ́rọ́ ń bọ̀ ní ẹ̀dà tó ń bọ̀."
+    ],
+    "webNote": "Nínú àwòkọ́ wẹ́ẹ̀bù yìí, a fi kọ́kọ́rọ́ pamọ́ sínú ibi ìpamọ́ aṣàwárí rẹ. Lò ó fún ìdánwò nìkan.",
+    "create": "Ṣẹ̀dá àkáǹtì mi",
+    "creating": "Ń ṣẹ̀dá kọ́kọ́rọ́ rẹ àti fífi owó sí àkáǹtì rẹ…",
+    "failed": "A kò lè ṣètò àkáǹtì náà: {reason}"
+  },
+  "home": {
+    "title": "Àwọn àjọ mi",
+    "account": "Àdírẹ́sì rẹ",
+    "balance": "Ìyókù owó: {amount}",
+    "copy": "Ṣe àdàkọ",
+    "copied": "Ti ṣe àdàkọ",
+    "empty": "Kò tíì sí àjọ lórí fóònù yìí. Ṣẹ̀dá ọ̀kan, tàbí ṣí ọ̀kan láti ìjápọ̀ tí olùdarí fi ránṣẹ́ sí ọ.",
+    "create": "Ṣẹ̀dá àjọ kan",
+    "openLabel": "Ṣí àjọ kan",
+    "openHint": "Lẹ ìjápọ̀ tàbí àdírẹ́sì àjọ náà síbí.",
+    "open": "Ṣí",
+    "openInvalid": "Ìyẹn kì í ṣe ìjápọ̀ tàbí àdírẹ́sì àjọ.",
+    "record": "Àkọsílẹ̀ ìfowópamọ́ mi",
+    "consents": "Àṣẹ ayánilówó",
+    "unnamed": "Àjọ {short}",
+    "forming": "Ń kójọ: {joined} nínú {of} ti darapọ̀",
+    "round": "Ìyípo {round} nínú {rounds}",
+    "finished": "Ti parí",
+    "paid": "O ti san ìyípo yìí",
+    "owe": "O kò tíì san ìyípo yìí",
+    "turn": "Ìwọ ló kan láti gba owó àpapọ̀",
+    "loadFailed": "A kò lè kó àjọ yìí wọlé. Fà á láti gbìyànjú lẹ́ẹ̀kan sí i.",
+    "refresh": "Sọ dọ̀tun"
+  },
+  "create": {
+    "title": "Ṣẹ̀dá àjọ kan",
+    "lead": "Ìwọ ni olùdarí. A kò lè yí àwọn òfin padà lẹ́yìn tí a bá ti ṣẹ̀dá àjọ náà.",
+    "name": "Orúkọ (tí a pamọ́ lórí fóònù rẹ nìkan)",
+    "namePlaceholder": "Àjọ Ọjà",
+    "contribution": "Ìdáwó fún ìyípo kọ̀ọ̀kan ({code})",
+    "contributionHint": "Ọmọ ẹgbẹ́ kọ̀ọ̀kan tún ń san ìdáwó kan gẹ́gẹ́ bí ìdógò nígbà tí wọ́n bá darapọ̀.",
+    "members": "Àwọn ọmọ ẹgbẹ́, ní ìtòlẹ́sẹẹsẹ ìsanwó",
+    "membersHint": "Àdírẹ́sì Stellar (G…) kan lórí ìlà kọ̀ọ̀kan. Ẹni àkọ́kọ́ yóò gba owó àpapọ̀ ìyípo 1. Ìwọ ni àkọ́kọ́ àyàfi bí o bá yí ara rẹ padà.",
+    "round": "Gígùn ìyípo",
+    "grace": "Àkókò ìsanwó pẹ́ lẹ́yìn àkókò ìsanwó kọ̀ọ̀kan",
+    "units": {
+      "minutes": "ìṣẹ́jú",
+      "hours": "wákàtí",
+      "days": "ọjọ́"
+    },
+    "summary": "Ọmọ ẹgbẹ́ {members}, ìyípo {rounds} ti {amount}. Ọmọ ẹgbẹ́ kọ̀ọ̀kan ń fi {amount} sílẹ̀ gẹ́gẹ́ bí ìdógò.",
+    "submit": "Ṣẹ̀dá àjọ",
+    "done": "A ti ṣẹ̀dá àjọ. Pín ìjápọ̀ rẹ̀ pẹ̀lú àwọn ọmọ ẹgbẹ́ kí wọ́n lè darapọ̀.",
+    "invalidAmount": "Tẹ iye owó tí ó ju òdo lọ, pẹ̀lú àmì dẹ́símà tí kò ju 7 lọ.",
+    "invalidMember": "Ìlà {line} kì í ṣe àdírẹ́sì Stellar.",
+    "invalidTime": "Tẹ nọ́ńbà odidi fún gígùn ìyípo àti àkókò ìsanwó pẹ́.",
+    "notIncluded": "Àdírẹ́sì tìrẹ kò sí nínú àtòjọ náà. Fi kún un bí o bá ń fipamọ́ nínú àjọ yìí náà."
+  },
+  "join": {
+    "title": "Darapọ̀ mọ́ {name}",
+    "lead": "Ṣàyẹ̀wò àwọn òfin kí o tó darapọ̀. A ti so wọ́n mọ́ àdéhùn àjọ náà.",
+    "contribution": "Ìdáwó ní ìyípo kọ̀ọ̀kan",
+    "collateral": "Ìdógò, tí a san báyìí",
+    "collateralHint": "Tí o bá pàdánù ìyípo kan, a ó san án láti inú ìdógò rẹ. Ohun tó kù yóò padà sí ọ nígbà tí àjọ bá parí.",
+    "rounds": "Àwọn ìyípo",
+    "yourTurn": "Ìgbà rẹ láti gba owó àpapọ̀",
+    "yourTurnValue": "Ìyípo {round}",
+    "roundLength": "Gígùn ìyípo",
+    "grace": "Àkókò ìsanwó pẹ́",
+    "members": "Àwọn ọmọ ẹgbẹ́ tí ó ti darapọ̀",
+    "balance": "Ìyókù owó rẹ: {amount}",
+    "confirm": "Darapọ̀ kí o sì san {amount}",
+    "done": "O ti darapọ̀. Olùdarí yóò bẹ̀rẹ̀ àjọ náà nígbà tí gbogbo ènìyàn bá ti darapọ̀."
+  },
+  "contribute": {
+    "title": "San ìyípo {round}",
+    "amount": "Iye owó",
+    "onTime": "Lásìkò: o ní títí di {time}.",
+    "late": "Pẹ́: àkókò ìsanwó ti kọjá. O ṣì lè san títí di {time}, a ó sì kọ ọ́ sílẹ̀ gẹ́gẹ́ bí ìsanwó pẹ́.",
+    "closed": "Ìyípo yìí ti tì.",
+    "balance": "Ìyókù owó rẹ: {amount}",
+    "confirm": "San {amount}",
+    "done": "Ti san. Ìdáwó rẹ wà lórí àkọsílẹ̀ rẹ."
+  },
+  "record": {
+    "title": "Àkọsílẹ̀ ìfowópamọ́ mi",
+    "lead": "Àwọn àjọ tí o fipamọ́ sí ló kọ ọ́. Ẹnikẹ́ni kò lè ṣàtúnṣe rẹ̀, kódà KoloCred.",
+    "onTime": "Lásìkò",
+    "late": "Pẹ́",
+    "missed": "Kò san",
+    "saved": "Owó tí a fipamọ́ nínú àwọn àjọ",
+    "completed": "Àwọn àjọ tí ó parí",
+    "defaulted": "Àwọn àjọ tí ó ní gbèsè àìsan",
+    "byCircle": "Nípasẹ̀ àjọ",
+    "empty": "Kò tíì sí ìyípo kankan lórí àkọsílẹ̀ rẹ.",
+    "share": "Pín pẹ̀lú ayánilówó"
+  },
+  "consents": {
+    "title": "Àṣẹ ayánilówó",
+    "lead": "Ayánilówó tí o fọwọ́ sí lè ka àkọsílẹ̀ ìfowópamọ́ rẹ títí di ọjọ́ tí o bá yan. O lè rí gbogbo ìgbà tí wọ́n wò ó.",
+    "noApi": "Credit API kò so pọ̀ nínú ìkọ́lé yìí, nítorí náà a kò tíì lè fún ayánilówó ní àṣẹ. Àkọsílẹ̀ rẹ ṣì wà lórí ẹ̀wọ̀n.",
+    "unreachable": "A kò lè dé ọ̀dọ̀ credit API. Gbìyànjú lẹ́ẹ̀kan sí i nígbà mìíràn.",
+    "active": "Lè ka àkọsílẹ̀ rẹ",
+    "past": "Àṣẹ àtẹ̀yìnwá",
+    "none": "Kò sí ayánilówó tí ó lè ka àkọsílẹ̀ rẹ.",
+    "until": "Títí di {date}",
+    "revoked": "Ti gbà padà ní {date}",
+    "expired": "Ti parí ní {date}",
+    "grantTitle": "Fún ayánilówó ní àṣẹ",
+    "lender": "Àdírẹ́sì Stellar ayánilówó",
+    "days": "Fún ọjọ́ mélòó (1 sí 365)",
+    "preview": "O máa fọwọ́ sí èyí:",
+    "grant": "Fọwọ́ sí kí o sì fún ní àṣẹ",
+    "granted": "A ti fún ní àṣẹ.",
+    "invalidLender": "Tẹ àdírẹ́sì Stellar ayánilówó (G…).",
+    "invalidDays": "Tẹ iye ọjọ́ láti 1 sí 365.",
+    "log": "Ta ló ka àkọsílẹ̀ mi",
+    "revokeNote": "Gbígba àṣẹ padà ní àkókò kù ń bọ̀ ní ẹ̀dà tó ń bọ̀."
+  },
+  "log": {
+    "title": "Ta ló ka àkọsílẹ̀ mi",
+    "empty": "Kò sí ayánilówó tí ó ti béèrè fún àkọsílẹ̀ rẹ.",
+    "allowed": "Ka àkọsílẹ̀ rẹ",
+    "refused": "Kọ̀: kò sí àṣẹ",
+    "at": "{time}"
+  },
+  "time": {
+    "in": "ní {span}",
+    "ago": "{span} sẹ́yìn",
+    "minutes": "ìṣẹ́jú {n}",
+    "hours": "wákàtí {n}",
+    "days": "ọjọ́ {n}",
+    "seconds": "ìṣẹ́jú-àáyá {n}"
+  },
+  "language": {
+    "title": "Èdè",
+    "system": "Èdè fóònù",
+    "en": "English",
+    "yo": "Yorùbá",
+    "pcm": "Nigerian Pidgin",
+    "note": "Iye owó, àdírẹ́sì Stellar, àti ọ̀rọ̀ àṣẹ ayánilówó tí a fọwọ́ sí dúró ní èdè Gẹ̀ẹ́sì."
+  }
+}

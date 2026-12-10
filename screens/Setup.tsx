@@ -3,12 +3,11 @@ import { Platform, Text } from "react-native";
 import { useMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { Button, Heading, Screen, useStyles } from "@/components/ui";
-import messages from "@/messages/en.json";
-
-const t = messages.setup;
+import { useMessages } from "@/components/I18nProvider";
 
 export function Setup({ next }: { next: () => void }) {
   const { s } = useStyles();
+  const t = useMessages().setup;
   const { createAccount } = useMember();
   const { back } = useNavigation();
   const [busy, setBusy] = useState(false);
