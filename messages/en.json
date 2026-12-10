@@ -184,12 +184,20 @@
     "points": [
       "No name, phone number or ID is asked for.",
       "This is testnet: the account gets free test XLM from Friendbot to try a circle.",
-      "If you lose this phone, you lose this account. Backups come in a later version."
+      "Write down your 24-word recovery phrase in My savings record so you can restore your account on a new phone."
     ],
     "webNote": "In this web preview the key is kept in your browser's storage. Use it for testing only.",
     "create": "Create my account",
     "creating": "Making your key and funding your account…",
-    "failed": "The account could not be set up: {reason}"
+    "failed": "The account could not be set up: {reason}",
+    "restoreToggle": "Restore from recovery phrase",
+    "restoreTitle": "Restore existing account",
+    "restoreLead": "Enter your 24-word SEP-5 recovery phrase. KoloCred derives your key on this phone, checks that the account exists on the network, and saves it behind your screen lock.",
+    "restoreLabel": "Recovery phrase",
+    "restoreHint": "24 words separated by spaces. Never sent anywhere.",
+    "restoreSubmit": "Restore my account",
+    "restoreCancel": "Cancel",
+    "restoring": "Deriving your key and checking the network…"
   },
   "home": {
     "title": "My circles",
@@ -276,7 +284,9 @@
     "defaulted": "Circles with unpaid debt",
     "byCircle": "By circle",
     "empty": "No rounds on your record yet.",
-    "share": "Share with a lender"
+    "share": "Share with a lender",
+    "backup": "Back up my key",
+    "backupDone": "Key backed up (view again)"
   },
   "consents": {
     "title": "Lender access",
@@ -314,5 +324,31 @@
     "hours": "{n} h",
     "days": "{n} days",
     "seconds": "{n} s"
+  },
+  "backup": {
+    "title": "Back up your key",
+    "lead": "Write down your recovery phrase on paper and keep it somewhere safe. Anyone with these words can move your money.",
+    "alreadyBackedUp": "You have confirmed your backup on this phone.",
+    "warning": "KoloCred will ask for your screen lock before showing your recovery phrase. It is never sent anywhere or kept on screen after you leave.",
+    "noScreenshots": "Do not take a screenshot or store these words in a chat or cloud note.",
+    "reveal": "Unlock and show recovery phrase",
+    "unlockFailed": "Could not unlock your key. Try again.",
+    "phraseLabel": "24-word recovery phrase",
+    "writeDown": "Write all 24 words in order (SEP-5, m/44'/148'/0'):",
+    "neverShare": "Never type these words into a website or give them to anyone, not even KoloCred.",
+    "written": "I have written it down",
+    "hide": "Hide now",
+    "confirmTitle": "Confirm your backup",
+    "confirmLead": "Enter these three words from your written copy to confirm it is right:",
+    "wordPrompt": "Word #{n}",
+    "confirmButton": "Confirm backup",
+    "showAgain": "Show words again",
+    "mismatch": "One or more words did not match. Check your written copy and try again.",
+    "done": "Backup confirmed. Your phrase has been cleared from this screen.",
+    "legacyTitle": "Secret key backup",
+    "legacyLead": "This account was created with a random key before recovery phrases were added. Write down this secret key carefully and keep it offline:",
+    "legacyConfirmLead": "Enter the last 4 characters of your written secret key to confirm:",
+    "legacyConfirmPrompt": "Last 4 characters",
+    "legacyMismatch": "Those 4 characters did not match. Check your written copy and try again."
   }
 }
