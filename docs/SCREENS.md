@@ -29,7 +29,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 
 ## Shared behaviour
 
-- **Amounts** are `bigint` in the asset's smallest unit (7 decimals; 1 USDC = 10,000,000) and never pass through floating point. Shown with at least two decimals and the asset code: `"10.00 USDC"`. Typed amounts accept a comma or a point as the decimal separator.
+- **Amounts** are `bigint` in the asset's smallest unit (read from the circle's token contract via `symbol()` and `decimals()`, cached for the session, falling back to `EXPO_PUBLIC_ASSET_CODE` and 7 decimals with a small note if the read fails) and never pass through floating point. Shown with at least two decimals and the asset code: `"10.00 USDC"`. Typed amounts accept a comma or a point as the decimal separator.
 - **Addresses** are shown shortened in lists (`GABC…WXYZ`) and in groups of four where a member compares them (`GABC DEFG …`).
 - **Times** are shown in the phone's time zone, with the time left: "Due Friday 14:00 (in 2 days)". A round shows "On time until …", then "Late until …", then "Closed".
 - **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
