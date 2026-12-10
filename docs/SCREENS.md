@@ -23,7 +23,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 | Circle detail | Round timeline (paid on time, late, missed per member and round), who receives the pot this round and when, pot so far, this member's collateral and any debt, the share link | contribute; start (organizer, once all have joined); close the round (anyone, after it closes); withdraw (after the circle finishes) | `circle` views | `contribute`, `start`, `close_round`, `withdraw` | M3 |
 | Contribute | The amount, the round, whether it is on time or late now, the member's balance | confirm and pay | `circle.due_at`, `closes_at`, the asset's `balance` | `circle.contribute` | M3 |
 | My savings record | `on_time`, `late`, `missed`, total saved, circles completed and defaulted, and each saved circle's rounds | share with a lender (opens Consents) | `record.summary`, `record.outcome` | | M3 |
-| Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3, revoke: Issue |
+| Consents | Lenders who can read the record, each with its expiry; past consents | grant (a lender's address, an expiry up to a year), revoke (with confirmation naming the lender) | credit API `GET /consents` | credit API `POST /consents` (signed SEP-53 message), `DELETE /consents/:id` | M3 |
 | Who read my record | Each lender request, allowed or refused, with its time | | credit API access log | | M3 |
 | Reminder | A notification one day before a round closes if this member has not paid | | | | Issue |
 
