@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-10: Zero-dependency screen component tests under Vitest
+
+- Status: accepted
+- Context: `lib/` has 79 unit tests, while the money screens (`Join`, `Contribute`, `CircleDetail`) had no component tests. Adding `@testing-library/react-native` or `jsdom` introduces new dependencies, whereas the repo already ships `react` and `react-dom`.
+- Decision: run screen component tests inside the same `npm test` (`vitest run`) command using `react-dom/client` (`createRoot`) + `React.act` against a minimal in-memory DOM host and React Native primitive stubs in `test/screens/harness.tsx`, mocking all RPC reads and writes at the `lib/stellar.ts` boundary.
+- Consequences: zero new dependencies, one fast `npm test` command for both `lib/` and `screens/`, and no network calls in tests.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted

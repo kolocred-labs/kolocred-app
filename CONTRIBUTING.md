@@ -16,3 +16,11 @@ npm test
 6. Open a pull request with `Closes #<issue>`, what changed, and how you tested it.
 
 Maintainers aim to review within 24 hours during Drips Wave weeks. Read [`docs/standards/05-waves-and-issues.md`](docs/standards/05-waves-and-issues.md) for how issues and complexity points work here.
+
+## Writing screen component tests
+
+Screen tests live in `test/screens/*.test.tsx` and run as part of `npm test` (`vitest run`):
+
+1. Mock `@/lib/stellar` with `vi.mock("@/lib/stellar", ...)` so reads and transactions never touch the network.
+2. Render the screen with `renderScreen(<MyScreen ... />, { session, navigation })` from `test/screens/harness`.
+3. Query text and buttons (`screen.text()`, `screen.findButton(label)`), trigger interactions with `await screen.press(label)`, and assert the rendered copy, disabled state, and mocked `lib/stellar` calls.
