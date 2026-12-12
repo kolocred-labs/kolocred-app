@@ -8,10 +8,6 @@ The mobile app of **KoloCred**, for members and organizers of savings circles (A
 
 Members save with people they know: everyone pays the same amount each round and one member takes the pot. The app keeps the contribution card on chain, where nobody can change it afterwards, and lets the member choose which lender may see their savings record.
 
-## Owner's Stellar education profile
-
-[Pafekzy's public Stellar Quest education NFT profile](https://quest.stellar.org/profile/1287193992890683463) is included as an external education reference for this Stellar project. Verify any NFT or education details on the linked page; this link does not imply an endorsement, audit, or additional credential.
-
 ## What makes KoloCred different
 
 Other savings-circle apps run the circle. KoloCred also keeps the **record**: every round, on time, late or missed, is written by the circle itself to an append-only contract that no admin can edit. The member shares it with a lender by signing a consent they can revoke, and sees every time a lender looked. See [`kolocred-contracts`](https://github.com/kolocred-labs/kolocred-contracts) and [`kolocred-credit-api`](https://github.com/kolocred-labs/kolocred-credit-api).
@@ -77,7 +73,7 @@ npx expo export --platform android --output-dir dist/android   # the native bund
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Change `docs/SCREENS.md` first, in its own commit, then the code and tests. Colours and sizes come from `lib/theme.ts` only ([`docs/DESIGN.md`](docs/DESIGN.md)). Report security problems privately through the Security tab ([`SECURITY.md`](SECURITY.md)); known attacks and open problems are in the [threat model](https://github.com/kolocred-labs/kolocred-contracts/blob/main/docs/THREAT_MODEL.md).
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Change `docs/SCREENS.md` first, in its own commit, then the code and tests. Colours and sizes come from `lib/theme.ts` only ([`docs/DESIGN.md`](docs/DESIGN.md)). Report security problems privately through the Security tab ([`SECURITY.md`](SECURITY.md)); known attacks and open problems are in the [threat model](https://github.com/kolocred-labs/kolocred-contracts/blob/main/docs/THREAT_MODEL.md).
 
 ## Documents
 
@@ -95,6 +91,11 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Change `
 
 - [`kolocred-contracts`](https://github.com/kolocred-labs/kolocred-contracts): Soroban contracts for circles and the savings record (Rust)
 - [`kolocred-credit-api`](https://github.com/kolocred-labs/kolocred-credit-api): indexes the record and serves it to lenders with the member's consent (TypeScript, Fastify, PostgreSQL)
+
+## Team
+
+- [OTimileyin](https://github.com/OTimileyin): maintainer
+- [Pafekzy](https://github.com/Pafekzy): maintainer ([Stellar Quest profile](https://quest.stellar.org/profile/1287193992890683463))
 
 ## Licence
 
