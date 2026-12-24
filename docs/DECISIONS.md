@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-24: Yoruba and Pidgin from the same message files
+
+- Status: accepted
+- Context: many members read Yoruba or Pidgin more easily than English (issue 11). All text already lives in `messages/en.json`.
+- Decision: one `messages/<code>.json` per language, read through `lib/i18n.ts`, which keeps the current language and hands every screen the same `messages` object, so a language change needs no change to the screens. The phone's language picks the start language; a choice on My savings record overrides it and is stored on the phone. Yoruba strings carry full tone marks and underdots (ẹ, ọ, ṣ) in composed (NFC) form; a test checks that every language has every key, the same placeholders, and composed text. The signed consent message is not in the message files.
+- Consequences: a missing key fails type checking and the test. Translations are drafts until a fluent speaker has checked them; the pull request says who did.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted

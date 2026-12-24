@@ -33,6 +33,7 @@ Lenders do not use the app; they use [`kolocred-credit-api`](https://github.com/
 - **Addresses** are shown shortened in lists (`GABC…WXYZ`) and in groups of four where a member compares them (`GABC DEFG …`).
 - **Times** are shown in the phone's time zone, with the time left: "Due Friday 14:00 (in 2 days)". A round shows "On time until …", then "Late until …", then "Closed".
 - **Status words** always go with their colour: "Paid on time", "Paid late", "Missed", "Your turn", "Waiting".
+- **Language.** English, Yoruba and Nigerian Pidgin, one `messages/<code>.json` each with the same keys. The app starts in the phone's language when it is Yoruba or Pidgin, otherwise English; a choice on My savings record overrides it and is kept on the phone. Amounts, addresses and the signed consent message stay as they are in every language.
 - **Testnet** is the only network until the mainnet milestone; a banner on every screen says so.
 - **No personal data.** The app never asks for a name, phone number or document. Circle names are kept on the phone only.
 - **Every write** is simulated first; a contract error is shown with its message below, never as a code alone. A write shows its state: preparing, waiting for the phone's lock, sent, confirmed.
