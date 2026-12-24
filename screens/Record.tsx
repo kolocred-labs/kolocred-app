@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { ContributionCard } from "@/components/ContributionCard";
+import { useLanguage } from "@/components/Language";
 import { useReadyMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { Button, Card, Heading, MONO_SEMIBOLD, Screen, useStyles } from "@/components/ui";
@@ -8,7 +9,7 @@ import { contributionCard } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { readCircle, readPaid, readSummary, type RecordSummary } from "@/lib/stellar";
 import { fontSize, space, type Palette } from "@/lib/theme";
-import { messages } from "@/lib/i18n";
+import { LANGUAGES, messages } from "@/lib/i18n";
 
 const t = messages.record;
 
@@ -23,6 +24,7 @@ export function Record() {
   const styles = makeStyles(p);
   const { config, signer, circles } = useReadyMember();
   const { back, go } = useNavigation();
+  const { language, choose } = useLanguage();
   const [summary, setSummary] = useState<RecordSummary | null>(null);
   const [lines, setLines] = useState<CircleLine[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -102,6 +104,14 @@ export function Record() {
       )}
 
       <Button label={t.share} onPress={() => go({ name: "consents" })} />
+
+      <Text accessibilityRole="header" style={s.h2}>
+        {t.language}
+      </Text>
+      <Text style={s.muted}>{t.languageHint}</Text>
+      {LANGUAGES.map(({ code, name }) => (
+        <Button key={code} label={name} variant={code === language ? "primary" : "outline"} selected={code === language} onPress={() => choose(code)} />
+      ))}
     </Screen>
   );
 }

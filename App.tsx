@@ -2,6 +2,7 @@ import { IBMPlexMono_400Regular, IBMPlexMono_600SemiBold, useFonts } from "@expo
 import { StatusBar } from "expo-status-bar";
 import { Platform, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { LanguageProvider, useLanguage } from "@/components/Language";
 import { MemberSessionProvider, useMember } from "@/components/MemberSession";
 import { NavigationProvider, useNavigation, type Route } from "@/components/Navigation";
 import { Screen } from "@/components/ui";
@@ -24,6 +25,8 @@ function linkedCircle(): string | null {
 }
 
 function Screens() {
+  // Draws the open screen again when the member changes the language.
+  useLanguage();
   const { session } = useMember();
   const { route, reset } = useNavigation();
   const linked = linkedCircle();
@@ -78,9 +81,11 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      <MemberSessionProvider>
-        <Start />
-      </MemberSessionProvider>
+      <LanguageProvider>
+        <MemberSessionProvider>
+          <Start />
+        </MemberSessionProvider>
+      </LanguageProvider>
     </SafeAreaProvider>
   );
 }
