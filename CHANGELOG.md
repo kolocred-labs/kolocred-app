@@ -4,6 +4,10 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+### Added (languages)
+
+- Yoruba and Nigerian Pidgin (`messages/yo.json`, `messages/pcm.json`) beside English, read through `lib/i18n.ts`. The app starts in the phone's language when it is Yoruba or Pidgin; a choice on My savings record overrides it and is kept on the phone. A test fails when a language lacks a key, changes a placeholder, or has text that is not in composed form. The translations are drafts until a fluent speaker has checked them.
+
 ### Added (M3 member app)
 
 - The member's key is made on the phone and kept in the secure store behind the screen lock; it signs transactions and SEP-53 consent messages. The web build keeps it in `localStorage` as a testnet preview.
