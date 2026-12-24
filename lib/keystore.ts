@@ -9,7 +9,7 @@
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import type { KeyStore } from "@/lib/keys";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const ADDRESS_KEY = "kolocred.member.address";
 const SECRET_KEY = "kolocred.member.secret";

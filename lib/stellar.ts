@@ -13,7 +13,7 @@ import { Client as FactoryClient } from "@/lib/contracts/factory";
 import { Client as RecordClient } from "@/lib/contracts/record";
 import { contractErrorCode, contractErrorMessage, type ErrorSource } from "@/lib/errors";
 import { KeyUnavailableError, type MemberSigner } from "@/lib/keys";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 export interface NetworkConfig {
   network: "testnet";

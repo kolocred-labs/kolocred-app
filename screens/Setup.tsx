@@ -3,7 +3,7 @@ import { Platform, Text } from "react-native";
 import { useMember } from "@/components/MemberSession";
 import { useNavigation } from "@/components/Navigation";
 import { Button, Heading, Screen, useStyles } from "@/components/ui";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.setup;
 

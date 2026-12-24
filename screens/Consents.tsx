@@ -9,7 +9,7 @@ import { KeyUnavailableError } from "@/lib/keys";
 import { isAccountId } from "@/lib/stellar";
 import { day } from "@/lib/time";
 import { space } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.consents;
 const DAY_MS = 86_400_000;

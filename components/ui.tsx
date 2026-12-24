@@ -19,7 +19,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { TxState } from "@/lib/stellar";
 import { fontSize, minTouch, paletteFor, radius, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 /** IBM Plex Mono, bundled and loaded in App.tsx before the first screen. */
 export const MONO = "IBMPlexMono_400Regular";

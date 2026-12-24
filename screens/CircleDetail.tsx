@@ -12,7 +12,7 @@ import { shareLink } from "@/lib/saved-circles";
 import { assetCode, closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
 import { span, when } from "@/lib/time";
 import { space } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.circle;
 

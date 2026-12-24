@@ -8,7 +8,7 @@ import { formatAmount, parseAmount } from "@/lib/format";
 import { createCircle, isAccountId } from "@/lib/stellar";
 import { toSeconds, type TimeUnit } from "@/lib/time";
 import { fontSize, minTouch, radius, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.create;
 const UNITS: TimeUnit[] = ["minutes", "hours", "days"];

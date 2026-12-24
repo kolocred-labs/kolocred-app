@@ -6,7 +6,7 @@ import { Button, Card, Heading, MONO, MONO_SEMIBOLD, Screen, useStyles } from "@
 import type { Cell } from "@/lib/circle";
 import { formatAmount } from "@/lib/format";
 import { fontSize, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.welcome;
 
