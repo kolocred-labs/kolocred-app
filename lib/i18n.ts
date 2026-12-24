@@ -5,14 +5,18 @@
  * its file still shows the language chosen later.
  */
 import en from "@/messages/en.json";
+import yo from "@/messages/yo.json";
 
 export type Messages = typeof en;
-export type Language = "en";
+export type Language = "en" | "yo";
 
 /** Names are shown in their own language so a member can find theirs. */
-export const LANGUAGES: readonly { code: Language; name: string }[] = [{ code: "en", name: "English" }];
+export const LANGUAGES: readonly { code: Language; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "yo", name: "Yorùbá" },
+];
 
-const catalogs: Record<Language, Messages> = { en };
+const catalogs: Record<Language, Messages> = { en, yo };
 
 let current: Language = "en";
 
