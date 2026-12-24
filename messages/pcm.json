@@ -1,0 +1,320 @@
+{
+  "site": {
+    "name": "KoloCred",
+    "testnetBanner": "Testnet only. We still dey build and test KoloCred: no real money dey move."
+  },
+  "welcome": {
+    "title": "Your Ajo, for record wey lenders fit trust",
+    "lead": "Save with people wey you know, as you dey always do am: everybody go pay the same amount for every round, one member go collect the pot. KoloCred dey keep the contribution card for you, and nobody fit change am after. When you need loan, na you go choose which lender fit see am.",
+    "exampleLabel": "Example of savings record",
+    "exampleCircle": "Market Women Ajo",
+    "exampleCircleDetail": "5 members, {amount} each week",
+    "exampleRound": "Round 4 for 5",
+    "exampleTurn": "Ada go collect the pot this round",
+    "exampleContribution": "100000000",
+    "exampleSaved": "1500000000",
+    "exampleSavedLabel": "Wetin you don save for circles",
+    "exampleMembers": [
+      {
+        "name": "You",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "late",
+          "due"
+        ]
+      },
+      {
+        "name": "Ada",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Bisi",
+        "rounds": [
+          "on_time",
+          "missed",
+          "on_time",
+          "due"
+        ]
+      },
+      {
+        "name": "Chidi",
+        "rounds": [
+          "late",
+          "on_time",
+          "on_time",
+          "on_time"
+        ]
+      },
+      {
+        "name": "Ngozi",
+        "rounds": [
+          "on_time",
+          "on_time",
+          "on_time",
+          "due"
+        ]
+      }
+    ],
+    "exampleSummary": "Pay for time for 14 of 15 rounds, 3 circles don finish",
+    "exampleNote": "Na example be this. Circles go work when KoloCred contracts don dey live for testnet.",
+    "status": {
+      "on_time": "Pay for time",
+      "late": "Pay late",
+      "missed": "Miss am",
+      "due": "Never pay"
+    },
+    "stepsTitle": "How e dey work",
+    "steps": [
+      {
+        "title": "Start a circle",
+        "body": "Invite 3 to 20 people with their Stellar address, then agree the amount, who go collect pot first and how long each round go last."
+      },
+      {
+        "title": "Everybody go put one contribution down",
+        "body": "Each member go pay one contribution as collateral when e join. If person miss round, dem go pay am from im collateral, so the member wey him turn reach go still collect the pot."
+      },
+      {
+        "title": "Every payment go enter your record",
+        "body": "For time, late or miss: dem go write every round for your savings record. Nobody fit edit am or delete am, even KoloCred no fit."
+      },
+      {
+        "title": "Na you go decide who fit see am",
+        "body": "Give lender access for as long as you want, and take am back any time. You fit see every time wey lender look am."
+      }
+    ],
+    "privacyTitle": "Your details dey with you",
+    "privacyBody": "KoloCred no dey ask for your name, phone number or ID. The record get only your address, the amounts and if you pay for time.",
+    "start": "Make we start",
+    "open": "Open my circles",
+    "unconfigured": "This build no connect to KoloCred contracts. Set the contract ids for .env (see .env.example)."
+  },
+  "errors": {
+    "circle": {
+      "2": "Your name no dey this circle member list. Ask the organizer make him invite your address.",
+      "3": "You don already join this circle.",
+      "4": "This circle don already start, so nobody fit join am or start am again.",
+      "5": "Not everybody don join yet. The circle fit start when every member don pay their collateral.",
+      "6": "You no be member of this circle.",
+      "7": "This circle never start. The organizer go start am when everybody don join.",
+      "8": "You don already pay for this round.",
+      "9": "This round don close. Dem go collect the money wey you no pay from your collateral.",
+      "10": "This round still open. Dem fit close am when im late period finish.",
+      "11": "This circle don finish. You fit withdraw wetin remain for your collateral.",
+      "12": "You fit withdraw when dem don close the last round.",
+      "13": "Nothing remain for you to withdraw from this circle."
+    },
+    "factory": {
+      "1": "Circle need at least 3 members.",
+      "2": "Circle fit get 20 members at most.",
+      "3": "Dem put the same address two times for the member list.",
+      "4": "Put contribution wey pass zero.",
+      "5": "Rounds must last between 1 minute and 90 days, and the late period must short pass one round."
+    },
+    "fallback": "Something go wrong (error {code}). Try again; if e still dey happen, tell the circle organizer."
+  },
+  "keys": {
+    "unlockPrompt": "Unlock your KoloCred key to sign",
+    "noLock": "First set screen lock (PIN, fingerprint or face) for this phone. KoloCred dey keep your key behind am.",
+    "cancelled": "Dem cancel the signing, so nothing go.",
+    "missing": "Your KoloCred key no dey this phone again."
+  },
+  "tx": {
+    "preparing": "Dey check with KoloCred contract…",
+    "signing": "Unlock your key to sign.",
+    "submitted": "E don go. Dey wait make the network confirm…",
+    "confirmed": "Done.",
+    "failed": "The network no accept this one. Check your connection and try again."
+  },
+  "circle": {
+    "units": "units",
+    "notACircle": "This no be KoloCred circle for this network. Check the link or address.",
+    "notEnough": "You no get enough to pay this. Add money to your account and try again.",
+    "noTrustline": "Your account no fit hold this circle asset yet.",
+    "share": "Share link",
+    "shareHint": "Send this to the members. Dem go open am for KoloCred to join.",
+    "rename": "Name for this phone",
+    "save": "Save name",
+    "forget": "Remove from this phone",
+    "rules": "Rules",
+    "rulesBody": "{amount} for each round, {rounds} rounds. Each round go last {round}; payment go late for {grace} after each due time.",
+    "organizer": "Organizer",
+    "you": "You",
+    "card": "Contribution card",
+    "turn": "Round {round}: {who} go collect the pot",
+    "pot": "Pot so far: {amount}",
+    "onTimeUntil": "For time until {time}",
+    "lateUntil": "Late until {time}",
+    "closable": "This round don close. Anybody fit close am to pay the pot.",
+    "notStarted": "Dey wait for everybody to join: {joined} of {of}.",
+    "finished": "This circle don finish.",
+    "yourMoney": "Your money for this circle",
+    "collateral": "Collateral: {amount}",
+    "debt": "Wetin you owe from missed rounds: {amount}",
+    "claimable": "Ready to withdraw: {amount}",
+    "notMember": "Your name no dey this circle member list.",
+    "join": "Join and pay collateral",
+    "contribute": "Pay this round",
+    "start": "Start the circle",
+    "startHint": "Everybody don join. Round 1 go start when you start the circle.",
+    "close": "Close the round",
+    "withdraw": "Withdraw {amount}",
+    "joined": "Don join",
+    "notJoined": "Never join yet",
+    "status": {
+      "on_time": "Pay for time",
+      "late": "Pay late",
+      "missed": "Miss am",
+      "due": "Never pay"
+    },
+    "turnYou": "Round {round}: na you go collect the pot",
+    "loading": "Dey read the circle from the network…"
+  },
+  "nav": {
+    "back": "Go back"
+  },
+  "setup": {
+    "title": "Set up KoloCred for this phone",
+    "lead": "KoloCred go make Stellar account for you for this phone. Im key go stay here, behind your screen lock, and dem go use am only when you confirm payment or consent.",
+    "points": [
+      "Dem no dey ask for name, phone number or ID.",
+      "This na testnet: the account go collect free test XLM from Friendbot to try a circle.",
+      "If you lose this phone, you don lose this account. Backup go come for later version."
+    ],
+    "webNote": "For this web preview, dem keep the key for your browser storage. Use am for testing only.",
+    "create": "Create my account",
+    "creating": "Dey make your key and put money for your account…",
+    "failed": "We no fit set up the account: {reason}"
+  },
+  "home": {
+    "title": "My circles",
+    "account": "Your address",
+    "balance": "Balance: {amount}",
+    "copy": "Copy",
+    "copied": "Don copy",
+    "empty": "No circle dey this phone yet. Create one, or open one from the link wey the organizer send you.",
+    "create": "Create a circle",
+    "openLabel": "Open a circle",
+    "openHint": "Paste the circle link or address.",
+    "open": "Open",
+    "openInvalid": "This no be circle link or address.",
+    "record": "My savings record",
+    "consents": "Lender access",
+    "unnamed": "Circle {short}",
+    "forming": "Dey form: {joined} of {of} don join",
+    "round": "Round {round} of {rounds}",
+    "finished": "Don finish",
+    "paid": "You don pay this round",
+    "owe": "You never pay this round",
+    "turn": "Na your turn to collect the pot",
+    "loadFailed": "We no fit load this circle. Pull down to try again.",
+    "refresh": "Refresh"
+  },
+  "create": {
+    "title": "Create a circle",
+    "lead": "Na you be the organizer. Dem no fit change the rules after dem don create the circle.",
+    "name": "Name (dey for your phone only)",
+    "namePlaceholder": "Market Ajo",
+    "contribution": "Contribution for each round ({code})",
+    "contributionHint": "Each member go also pay one contribution as collateral when e join.",
+    "members": "Members, for the order dem go collect pot",
+    "membersHint": "One Stellar address (G…) for each line. The first person go collect the pot for round 1. You dey first unless you move yourself.",
+    "round": "Round length",
+    "grace": "Late period after each due time",
+    "units": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days"
+    },
+    "summary": "{members} members, {rounds} rounds of {amount}. Each member go put {amount} down as collateral.",
+    "submit": "Create circle",
+    "done": "Circle don create. Share the link with the members make dem fit join.",
+    "invalidAmount": "Put amount wey pass zero, with 7 decimals at most.",
+    "invalidMember": "Line {line} no be Stellar address.",
+    "invalidTime": "Put whole number for the round length and the late period.",
+    "notIncluded": "Your own address no dey the list. Add am if you dey save for this circle too."
+  },
+  "join": {
+    "title": "Join {name}",
+    "lead": "Check the rules before you join. Dem don fix them for the circle contract.",
+    "contribution": "Contribution each round",
+    "collateral": "Collateral, to pay now",
+    "collateralHint": "If you miss round, dem go pay am from your collateral. Wetin remain go come back to you when the circle finish.",
+    "rounds": "Rounds",
+    "yourTurn": "Your turn to collect the pot",
+    "yourTurnValue": "Round {round}",
+    "roundLength": "Round length",
+    "grace": "Late period",
+    "members": "Members wey don join",
+    "balance": "Your balance: {amount}",
+    "confirm": "Join and pay {amount}",
+    "done": "You don join. The organizer go start the circle when everybody don join."
+  },
+  "contribute": {
+    "title": "Pay round {round}",
+    "amount": "Amount",
+    "onTime": "For time: you get until {time}.",
+    "late": "Late: the due time don pass. You fit still pay until {time}, and dem go record am as late.",
+    "closed": "This round don close.",
+    "balance": "Your balance: {amount}",
+    "confirm": "Pay {amount}",
+    "done": "Don pay. Your contribution dey your record."
+  },
+  "record": {
+    "title": "My savings record",
+    "lead": "The circles wey you save inside write am. Nobody fit edit am, even KoloCred no fit.",
+    "onTime": "For time",
+    "late": "Late",
+    "missed": "Miss am",
+    "saved": "Wetin you don save for circles",
+    "completed": "Circles wey don finish",
+    "defaulted": "Circles with debt wey no pay",
+    "byCircle": "By circle",
+    "empty": "No round dey your record yet.",
+    "share": "Share with a lender",
+    "language": "Language",
+    "languageHint": "Choose the language for the app. Wetin you choose go replace your phone language."
+  },
+  "consents": {
+    "title": "Lender access",
+    "lead": "Lender wey you approve fit read your savings record until the date wey you choose. You fit see every time wey dem look am.",
+    "noApi": "Dem no connect the credit API for this build, so you no fit give lenders access yet. Your record still dey safe for chain.",
+    "unreachable": "We no fit reach the credit API. Try again later.",
+    "active": "Fit read your record",
+    "past": "Access wey don pass",
+    "none": "No lender fit read your record.",
+    "until": "Until {date}",
+    "revoked": "Take am back {date}",
+    "expired": "E end {date}",
+    "grantTitle": "Give a lender access",
+    "lender": "Lender Stellar address",
+    "days": "For how many days (1 to 365)",
+    "preview": "You go sign this one:",
+    "grant": "Sign and give access",
+    "granted": "Access don give.",
+    "invalidLender": "Put the lender Stellar address (G…).",
+    "invalidDays": "Put number of days from 1 to 365.",
+    "log": "Who read my record",
+    "revokeNote": "To take access back early go come for later version."
+  },
+  "log": {
+    "title": "Who read my record",
+    "empty": "No lender don ask for your record.",
+    "allowed": "Read your record",
+    "refused": "Dem refuse: no access",
+    "at": "{time}"
+  },
+  "time": {
+    "in": "in {span}",
+    "ago": "{span} ago",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} days",
+    "seconds": "{n} s"
+  }
+}
