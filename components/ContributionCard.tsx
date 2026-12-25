@@ -7,7 +7,7 @@ import { StatusIcon } from "@/components/StatusIcon";
 import { useStyles } from "@/components/ui";
 import type { Cell } from "@/lib/circle";
 import { fontSize, radius, space, statusStyle, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const BOX = 36;
 

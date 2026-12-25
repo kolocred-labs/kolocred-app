@@ -9,7 +9,7 @@ import { formatAmount, shortAddress } from "@/lib/format";
 import { assetCode, joinCircle, readBalance } from "@/lib/stellar";
 import { span } from "@/lib/time";
 import { fontSize, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.join;
 

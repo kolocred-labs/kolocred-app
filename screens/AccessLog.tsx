@@ -5,7 +5,7 @@ import { useNavigation } from "@/components/Navigation";
 import { Card, Heading, MONO, Screen, useStyles } from "@/components/ui";
 import { CreditApiError, type AccessEntry } from "@/lib/credit-api";
 import { shortAddress } from "@/lib/format";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.log;
 

@@ -19,7 +19,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { TxState } from "@/lib/stellar";
 import { fontSize, minTouch, paletteFor, radius, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 /** IBM Plex Mono, bundled and loaded in App.tsx before the first screen. */
 export const MONO = "IBMPlexMono_400Regular";
@@ -133,17 +133,19 @@ interface ButtonProps {
   variant?: "primary" | "outline" | "danger";
   disabled?: boolean;
   busy?: boolean;
+  /** For a button that is one of several choices: tells a screen reader which is chosen. */
+  selected?: boolean;
 }
 
 /** A full-width button at least 48 dp tall; `busy` shows a spinner and blocks presses. */
-export function Button({ label, onPress, variant = "primary", disabled = false, busy = false }: ButtonProps) {
+export function Button({ label, onPress, variant = "primary", disabled = false, busy = false, selected }: ButtonProps) {
   const { s, p } = useStyles();
   const off = disabled || busy;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: off, busy }}
+      accessibilityState={{ disabled: off, busy, selected }}
       disabled={off}
       onPress={onPress}
       style={[s.button, s[variant], off && s.disabled]}

@@ -3,7 +3,7 @@ import { useMember } from "@/components/MemberSession";
 import { usePoll } from "@/components/usePoll";
 import type { CircleState, Outcome } from "@/lib/circle";
 import { NotACircleError, readCircle, readPaid } from "@/lib/stellar";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 export interface LoadedCircle {
   circle: CircleState;

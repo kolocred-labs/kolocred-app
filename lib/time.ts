@@ -2,7 +2,7 @@
  * Times and durations as members read them (docs/SCREENS.md, "Times"): the
  * phone's time zone, with how long until or since.
  */
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.time;
 

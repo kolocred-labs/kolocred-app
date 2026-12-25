@@ -276,7 +276,9 @@
     "defaulted": "Circles with unpaid debt",
     "byCircle": "By circle",
     "empty": "No rounds on your record yet.",
-    "share": "Share with a lender"
+    "share": "Share with a lender",
+    "language": "Language",
+    "languageHint": "Choose the language of the app. Your choice replaces your phone's language."
   },
   "consents": {
     "title": "Lender access",

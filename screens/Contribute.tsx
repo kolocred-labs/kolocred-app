@@ -10,7 +10,7 @@ import { formatAmount } from "@/lib/format";
 import { assetCode, contribute, nowSecs, readBalance } from "@/lib/stellar";
 import { when } from "@/lib/time";
 import { fontSize, space } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.contribute;
 

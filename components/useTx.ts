@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { TxFailure, type TxState } from "@/lib/stellar";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 /**
  * Runs one transaction at a time and keeps its state and error for

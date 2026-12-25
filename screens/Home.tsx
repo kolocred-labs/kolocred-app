@@ -10,7 +10,7 @@ import { formatAmount, shortAddress } from "@/lib/format";
 import { circleFromLink, type SavedCircle } from "@/lib/saved-circles";
 import { assetCode, readBalance } from "@/lib/stellar";
 import { fontSize, minTouch, space, type Palette } from "@/lib/theme";
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 const t = messages.home;
 

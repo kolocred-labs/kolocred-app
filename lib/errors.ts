@@ -4,7 +4,7 @@
  * `FactoryError` codes in kolocred-contracts/SPEC.md and never change once
  * tagged.
  */
-import messages from "@/messages/en.json";
+import { messages } from "@/lib/i18n";
 
 export type ErrorSource = "circle" | "factory";
 
