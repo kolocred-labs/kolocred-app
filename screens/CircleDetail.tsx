@@ -9,7 +9,7 @@ import { Button, Card, Field, Heading, MONO, Screen, TxLine, useStyles } from "@
 import { contributionCard, owesThisRound, phase, recipient } from "@/lib/circle";
 import { formatAmount, shortAddress } from "@/lib/format";
 import { shareLink } from "@/lib/saved-circles";
-import { assetCode, closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
+import { closeRound, nowSecs, startCircle, withdraw } from "@/lib/stellar";
 import { span, when } from "@/lib/time";
 import { space } from "@/lib/theme";
 import messages from "@/messages/en.json";
@@ -53,9 +53,8 @@ export function CircleDetail({ address }: { address: string }) {
     );
   }
 
-  const { circle, paid } = loaded;
-  const code = assetCode(config, circle.asset);
-  const money = (amount: bigint) => formatAmount(amount, code);
+  const { circle, paid, asset } = loaded;
+  const money = (amount: bigint) => formatAmount(amount, asset.code, asset.decimals);
   const me = signer.address;
   const isMember = circle.members.includes(me);
   const mine = circle.joined.get(me);
@@ -74,6 +73,11 @@ export function CircleDetail({ address }: { address: string }) {
       <Text style={[s.small, { fontFamily: MONO, marginTop: space.xs }]} selectable>
         {address}
       </Text>
+      {asset.fallback && (
+        <Text style={[s.small, { marginTop: space.xs }]}>
+          {t.assetFallback.replace("{code}", asset.code)}
+        </Text>
+      )}
 
       <Card>
         {current.kind === "forming" && (
