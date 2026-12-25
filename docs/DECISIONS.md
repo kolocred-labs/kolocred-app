@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-25: Resolve circle asset code and decimals from the token contract
+
+- Status: accepted
+- Context: circle screens previously showed `config.asset.code` for the configured asset and `"units"` for any other token contract, with a hardcoded 7-decimal scale. A circle created in a different token could display the wrong unit next to real money.
+- Decision: `readAssetInfo` in `lib/stellar.ts` simulates `symbol()` and `decimals()` on any non-configured token contract once per circle and caches the result for the session. If either read fails or returns an invalid value, it falls back to the configured asset code and 7 decimals with `fallback: true`, and circle screens display a small note stating that the token symbol could not be read.
+- Consequences: the configured asset continues to use `config.asset.code` without extra RPC calls, and circles in other tokens display their actual on-chain symbol and decimal precision.
+
 ## 2026-12-08: Public organization branding and education reference
 
 - Status: accepted

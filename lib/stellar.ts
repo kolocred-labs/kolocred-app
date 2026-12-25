@@ -12,6 +12,7 @@ import { Client as CircleClient } from "@/lib/contracts/circle";
 import { Client as FactoryClient } from "@/lib/contracts/factory";
 import { Client as RecordClient } from "@/lib/contracts/record";
 import { contractErrorCode, contractErrorMessage, type ErrorSource } from "@/lib/errors";
+import { STELLAR_DECIMALS } from "@/lib/format";
 import { KeyUnavailableError, type MemberSigner } from "@/lib/keys";
 import messages from "@/messages/en.json";
 
@@ -118,6 +119,62 @@ export function appConfig(): NetworkConfig {
 /** The code to show next to a circle's amounts: the configured one, or the raw unit. */
 export function assetCode(config: NetworkConfig, asset: string): string {
   return asset === config.asset.contract ? config.asset.code : messages.circle.units;
+}
+
+export interface AssetInfo {
+  code: string;
+  decimals: number;
+  fallback: boolean;
+}
+
+export type ContractReadFn = (config: NetworkConfig, contract: string, method: string, args: xdr.ScVal[]) => Promise<unknown>;
+
+const assetInfoCache = new Map<string, Promise<AssetInfo>>();
+
+/** Clears the in-session token metadata cache (used in tests). */
+export function clearAssetInfoCache(): void {
+  assetInfoCache.clear();
+}
+
+function parseDecimals(raw: unknown): number | null {
+  const value = typeof raw === "bigint" ? Number(raw) : raw;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > 18) {
+    return null;
+  }
+  return value;
+}
+
+/**
+ * Reads `symbol()` and `decimals()` from a circle's token contract once per
+ * session (cached in memory). The configured asset uses `config.asset.code`
+ * directly; any read failure falls back to the configured code and marks
+ * `fallback: true` so the UI can explain it.
+ */
+export function readAssetInfo(config: NetworkConfig, asset: string, read: ContractReadFn = simulateRead): Promise<AssetInfo> {
+  if (asset === config.asset.contract) {
+    return Promise.resolve({ code: config.asset.code, decimals: STELLAR_DECIMALS, fallback: false });
+  }
+
+  const key = `${config.rpcUrl}:${asset}`;
+  const cached = assetInfoCache.get(key);
+  if (cached) return cached;
+
+  const lookup = (async (): Promise<AssetInfo> => {
+    try {
+      const [rawSymbol, rawDecimals] = await Promise.all([read(config, asset, "symbol", []), read(config, asset, "decimals", [])]);
+      const code = typeof rawSymbol === "string" ? rawSymbol.trim() : "";
+      const decimals = parseDecimals(rawDecimals);
+      if (!code || decimals === null) {
+        return { code: config.asset.code, decimals: STELLAR_DECIMALS, fallback: true };
+      }
+      return { code, decimals, fallback: false };
+    } catch {
+      return { code: config.asset.code, decimals: STELLAR_DECIMALS, fallback: true };
+    }
+  })();
+
+  assetInfoCache.set(key, lookup);
+  return lookup;
 }
 
 /**

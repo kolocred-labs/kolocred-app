@@ -1,6 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { KeyUnavailableError } from "@/lib/keys";
-import { TESTNET_PASSPHRASE, TESTNET_XLM, TxFailure, assetCode, isAccountId, isContractId, readNetworkConfig, toTxFailure } from "@/lib/stellar";
+import {
+  TESTNET_PASSPHRASE,
+  TESTNET_XLM,
+  TxFailure,
+  assetCode,
+  clearAssetInfoCache,
+  isAccountId,
+  isContractId,
+  readAssetInfo,
+  readNetworkConfig,
+  toTxFailure,
+} from "@/lib/stellar";
 import messages from "@/messages/en.json";
 
 const FACTORY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
@@ -83,6 +94,67 @@ describe("asset settings", () => {
     const config = readNetworkConfig({});
     expect(assetCode(config, TESTNET_XLM)).toBe("XLM");
     expect(assetCode(config, RECORD)).toBe(messages.circle.units);
+  });
+});
+
+describe("readAssetInfo", () => {
+  beforeEach(() => {
+    clearAssetInfoCache();
+  });
+
+  it("uses the configured asset code and 7 decimals without calling RPC", async () => {
+    const config = readNetworkConfig({});
+    const read = vi.fn();
+    await expect(readAssetInfo(config, TESTNET_XLM, read)).resolves.toEqual({
+      code: "XLM",
+      decimals: 7,
+      fallback: false,
+    });
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("reads symbol() and decimals() for another token and caches them for the session", async () => {
+    const config = readNetworkConfig({});
+    const read = vi.fn((_cfg, _contract, method: string) => {
+      if (method === "symbol") return Promise.resolve("USDC");
+      if (method === "decimals") return Promise.resolve(6);
+      return Promise.resolve(null);
+    });
+
+    await expect(readAssetInfo(config, RECORD, read)).resolves.toEqual({
+      code: "USDC",
+      decimals: 6,
+      fallback: false,
+    });
+    await expect(readAssetInfo(config, RECORD, read)).resolves.toEqual({
+      code: "USDC",
+      decimals: 6,
+      fallback: false,
+    });
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls back to the configured code with fallback=true when the RPC read fails", async () => {
+    const config = readNetworkConfig({});
+    const read = vi.fn(() => Promise.reject(new Error("rpc timeout")));
+    await expect(readAssetInfo(config, RECORD, read)).resolves.toEqual({
+      code: "XLM",
+      decimals: 7,
+      fallback: true,
+    });
+  });
+
+  it("falls back with fallback=true when symbol or decimals is invalid", async () => {
+    const config = readNetworkConfig({});
+    const read = vi.fn((_cfg, _contract, method: string) => {
+      if (method === "symbol") return Promise.resolve("   ");
+      return Promise.resolve(6);
+    });
+    await expect(readAssetInfo(config, RECORD, read)).resolves.toEqual({
+      code: "XLM",
+      decimals: 7,
+      fallback: true,
+    });
   });
 });
 
